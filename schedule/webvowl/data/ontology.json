@@ -1,0 +1,810 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2002/07/owl", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/2001/XMLSchema", "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule" ],
+    "title" : {
+      "en" : "OntoCPM Schedule module"
+    },
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#",
+    "version" : "1.0.0",
+    "author" : [ "Walid Tizani", "Zigeng Fang", "Carlos Osorio-Sandoval", "Asha Palihakkara" ],
+    "description" : {
+      "en" : "The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates)."
+    },
+    "comments" : {
+      "undefined" : "The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates)."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Zigeng Fang",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Walid Tizani",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Asha Palihakkara",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Carlos Osorio-Sandoval",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "CPM-Schedule",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-07",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "University of Nottingham",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.0.0",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "OntoCPM Schedule module",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  }, {
+    "id" : "26",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "21",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "28",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "19",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "30",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "31",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "2",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "13",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "32",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "34",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "15",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "36",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "17",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "10",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "5",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "37",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "38",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "39",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "7",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Milestone"
+    },
+    "comment" : {
+      "undefined" : "A class for important zero-duration events"
+    },
+    "id" : "11"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ScheduledActivity"
+    },
+    "comment" : {
+      "undefined" : "This class represents occurrence an Activity in the context of a Schedule with its timings."
+    },
+    "id" : "1"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "DependencyType"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "Start-Start"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "Finish-Start"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "Start-Finish"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "Finish-Finish"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "An enumerated class to indicate the type of precedence relationship."
+    },
+    "id" : "24"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ScheduleType"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "BaselineSchedule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "LookAheadSchedule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "ActualSchedule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+      "labels" : {
+        "IRI-based" : "RevisedSchedule"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "Enumeration of schedule categories."
+    },
+    "id" : "25"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "26",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "21",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "28",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "19",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "30",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "31",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "2",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "13",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "32",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "34",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "15",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "36",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "17",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "10",
+    "label" : {
+      "IRI-based" : "boolean"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "5",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "37",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "38",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "39",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "instances" : 0,
+    "union" : [ "11", "1" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Schedule"
+    },
+    "comment" : {
+      "undefined" : "Represents a project schedule or timeline as a whole."
+    },
+    "id" : "8"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ActivityDependency"
+    },
+    "comment" : {
+      "undefined" : "Direct dependency between scheduled activities"
+    },
+    "id" : "4"
+  } ],
+  "property" : [ {
+    "id" : "0",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "3",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "6",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "9",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "12",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "14",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "16",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "18",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "20",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "22",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "23",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "27",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "35",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "40",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "41",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "42",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "43",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "44",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "45",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "46",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "47",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "48",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "49",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "50",
+    "type" : "owl:datatypeProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "2",
+    "label" : {
+      "IRI-based" : "scheduledActivityName"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "0"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "lagDuration"
+    },
+    "domain" : "4",
+    "comment" : {
+      "undefined" : "Numeric lag associated with an ActivityDependency."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "3"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "8",
+    "label" : {
+      "IRI-based" : "partOfSchedule"
+    },
+    "domain" : "7",
+    "comment" : {
+      "undefined" : "Links scheduled item to its schedule."
+    },
+    "attributes" : [ "object" ],
+    "id" : "6"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "10",
+    "label" : {
+      "IRI-based" : "isCritical"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Boolean flag on a ScheduledActivity indicating whether it lies on the critical path in a given Schedule."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "9"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "plannedStartDate"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Planned start timestamp of the ScheduledActivity in that Schedule."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "12"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "actualEndDate"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Actual finish timestamp recorded for the ScheduledActivity."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "17",
+    "label" : {
+      "IRI-based" : "dependencyId"
+    },
+    "domain" : "4",
+    "comment" : {
+      "undefined" : "Identifier used to reference an ActivityDependency, typically mapped from scheduling software."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "19",
+    "label" : {
+      "IRI-based" : "scheduledActivityId"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "18"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "21",
+    "label" : {
+      "IRI-based" : "totalFloat"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Numeric float (typically in days) available for a ScheduledActivity; zero indicates critical."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "20"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "milestoneAchievedBy"
+    },
+    "domain" : "11",
+    "attributes" : [ "object" ],
+    "id" : "22"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "hasMilestone"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Links a Schedule to its Milestones."
+    },
+    "attributes" : [ "object" ],
+    "id" : "23"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "dependsOn"
+    },
+    "domain" : "4",
+    "comment" : {
+      "undefined" : "Links an ActivityDependency to the predecessor ScheduledActivity it depends on."
+    },
+    "attributes" : [ "object" ],
+    "id" : "27"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "hasScheduledTask"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Links a Schedule to the ScheduledActivity instances (tasks) it contains."
+    },
+    "attributes" : [ "object" ],
+    "id" : "29"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "30",
+    "label" : {
+      "IRI-based" : "scheduleVersion"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Human-readable version label for a Schedule instance."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "25",
+    "label" : {
+      "IRI-based" : "hasScheduleType"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Links a Schedule to a ScheduleType individual indicating whether it is baseline, actual, look-ahead, etc."
+    },
+    "attributes" : [ "object" ],
+    "id" : "35"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "32",
+    "label" : {
+      "IRI-based" : "scheduleName"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Human-readable name for a Schedule instance."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "40"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "hasDependency"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links a ScheduledActivity to an ActivityDependency that expresses one of its predecessors."
+    },
+    "attributes" : [ "object" ],
+    "id" : "41"
+  }, {
+    "range" : "1",
+    "domain" : "11",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "42"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "24",
+    "label" : {
+      "IRI-based" : "hasDependencyType"
+    },
+    "domain" : "4",
+    "comment" : {
+      "undefined" : "Links an ActivityDependency to a DependencyType individual."
+    },
+    "attributes" : [ "object" ],
+    "id" : "43"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "plannedEndDate"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Planned finish timestamp of the ScheduledActivity in that Schedule."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "44"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "34",
+    "label" : {
+      "IRI-based" : "scheduleIssueDate"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Date a Schedule version was issued or exported."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "45"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "36",
+    "label" : {
+      "IRI-based" : "actualStartDate"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Actual start timestamp recorded for the ScheduledActivity."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "46"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "38",
+    "label" : {
+      "IRI-based" : "milestonePlannedDate"
+    },
+    "domain" : "11",
+    "comment" : {
+      "undefined" : "Planned date for a Milestone."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#topDataProperty",
+    "baseIri" : "http://www.w3.org/2002/07/owl",
+    "range" : "28",
+    "label" : {
+      "IRI-based" : "topDataProperty"
+    },
+    "domain" : "26",
+    "attributes" : [ "external", "datatype" ],
+    "id" : "48"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "31",
+    "label" : {
+      "IRI-based" : "scheduledDuration"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "49"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "range" : "37",
+    "label" : {
+      "IRI-based" : "milestoneAchievedDate"
+    },
+    "domain" : "11",
+    "comment" : {
+      "undefined" : "Actual date for a Milestone."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "50"
+  } ]
+}

@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Product module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/8/Product#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/8/Product#","name":"OntoCPM Product module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/8/Product#", "dateReleased":"Mon Dec 07 16:42:18 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Product module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Product module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#BuildingElement"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">
+         <span>Building Element</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Product"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product">
+         <span>Product</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SpatialElement"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">
+         <span>Spatial Element</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#attachedTo"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo">
+         <span>attached To</span>
+      </a>
+   </li>
+   <li>
+      <a href="#connectedTo"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo">
+         <span>connected To</span>
+      </a>
+   </li>
+   <li>
+      <a href="#coveredBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy">
+         <span>covered By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#covering"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering">
+         <span>covering</span>
+      </a>
+   </li>
+   <li>
+      <a href="#embeddedIn"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn">
+         <span>embedded In</span>
+      </a>
+   </li>
+   <li>
+      <a href="#embeddedInNonStructural"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural">
+         <span>embedded In Non Structural</span>
+      </a>
+   </li>
+   <li>
+      <a href="#embeddedInStructural"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural">
+         <span>embedded In Structural</span>
+      </a>
+   </li>
+   <li>
+      <a href="#enclosedBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy">
+         <span>enclosed By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#enclosing"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing">
+         <span>enclosing</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasAttached"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached">
+         <span>has Attached</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasComponent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent">
+         <span>has Component</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isComponentOf"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf">
+         <span>is Component Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#locatedIn"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn">
+         <span>located In</span>
+      </a>
+   </li>
+   <li>
+      <a href="#supportedBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy">
+         <span>supported By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#supporting"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting">
+         <span>supporting</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#actualArea"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea">
+         <span>actual Area</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualHeight"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight">
+         <span>actual Height</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualLength"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength">
+         <span>actual Length</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity">
+         <span>actual Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualVolume"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume">
+         <span>actual Volume</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualWidth"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth">
+         <span>actual Width</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designArea"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea">
+         <span>design Area</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designHeight"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight">
+         <span>design Height</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designLength"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength">
+         <span>design Length</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity">
+         <span>design Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designVolume"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume">
+         <span>design Volume</span>
+      </a>
+   </li>
+   <li>
+      <a href="#designWidth"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth">
+         <span>design Width</span>
+      </a>
+   </li>
+   <li>
+      <a href="#elementId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId">
+         <span>element Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#elementName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName">
+         <span>element Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ifcGuid"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid">
+         <span>ifc Guid</span>
+      </a>
+   </li>
+   <li>
+      <a href="#nativeBimId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId">
+         <span>native Bim Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#spaceId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId">
+         <span>space Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#spaceName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName">
+         <span>space Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#unitOfMeasurement"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement">
+         <span>unit Of Measurement</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Product module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Define physical entities in the project (spaces and elements) and their relationships.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Product module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Product module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement"> <span>Building Element</span> </a></li>
+  <li><a href="#Product" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product"> <span>Product</span> </a></li>
+  <li><a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement"> <span>Spatial Element</span> </a></li>
+ </ul>
+ <div class="entity" id="BuildingElement">
+  <h3>Building Element<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement</p>
+  <div class="comment">
+   <span class="markdown">A general class for any physical building element (walls, columns, etc)</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    <a href="https://pi.pauwel.be/voc/buildingelement#BuildingElement" target="_blank" title="https://pi.pauwel.be/voc/buildingelement#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="https://w3id.org/bot#Element" target="_blank" title="https://w3id.org/bot#Element">Element</a> <sup class="type-c" title="class">c</sup>, <a href="#Product" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product">Product</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#actualArea" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea">actual Area</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualHeight" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight">actual Height</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualLength" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength">actual Length</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity">actual Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualVolume" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume">actual Volume</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualWidth" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth">actual Width</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#attachedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo">attached To</a> <sup class="type-op" title="object property">op</sup>, <a href="#connectedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo">connected To</a> <sup class="type-op" title="object property">op</sup>, <a href="#coveredBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy">covered By</a> <sup class="type-op" title="object property">op</sup>, <a href="#covering" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering">covering</a> <sup class="type-op" title="object property">op</sup>, <a href="#designArea" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea">design Area</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#designHeight" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight">design Height</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#designLength" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength">design Length</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#designQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity">design Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#designVolume" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume">design Volume</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#designWidth" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth">design Width</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#elementName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName">element Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#embeddedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn">embedded In</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedInNonStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural">embedded In Non Structural</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedInStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural">embedded In Structural</a> <sup class="type-op" title="object property">op</sup>, <a href="#enclosedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy">enclosed By</a> <sup class="type-op" title="object property">op</sup>, <a href="#enclosing" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing">enclosing</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasAttached" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached">has Attached</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasComponent" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>, <a href="#isComponentOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf">is Component Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#locatedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn">located In</a> <sup class="type-op" title="object property">op</sup>, <a href="#supportedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy">supported By</a> <sup class="type-op" title="object property">op</sup>, <a href="#supporting" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting">supporting</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#attachedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo">attached To</a> <sup class="type-op" title="object property">op</sup>, <a href="#connectedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo">connected To</a> <sup class="type-op" title="object property">op</sup>, <a href="#coveredBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy">covered By</a> <sup class="type-op" title="object property">op</sup>, <a href="#covering" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering">covering</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn">embedded In</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedInNonStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural">embedded In Non Structural</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedInStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural">embedded In Structural</a> <sup class="type-op" title="object property">op</sup>, <a href="#enclosedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy">enclosed By</a> <sup class="type-op" title="object property">op</sup>, <a href="#enclosing" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing">enclosing</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasAttached" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached">has Attached</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasComponent" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>, <a href="#isComponentOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf">is Component Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#supportedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy">supported By</a> <sup class="type-op" title="object property">op</sup>, <a href="#supporting" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting">supporting</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Product">
+  <h3>Product<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product</p>
+  <div class="comment">
+   <span class="markdown">High-level class (abstract) for any physical thing/entity in the project. This class will not be instantiated.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>, <a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SpatialElement">
+  <h3>Spatial Element<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement</p>
+  <div class="comment">
+   <span class="markdown">A general class for any spatial location or volumetric spaces in the project. This acts as a unified concept for locations where work occurs.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    <a href="https://w3id.org/bot#Zone" target="_blank" title="https://w3id.org/bot#Zone">Zone</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Product" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product">Product</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#spaceId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId">space Id</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#spaceName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName">space Name</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#locatedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn">located In</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#attachedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo"> <span>attached To</span> </a></li>
+  <li><a href="#connectedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo"> <span>connected To</span> </a></li>
+  <li><a href="#coveredBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy"> <span>covered By</span> </a></li>
+  <li><a href="#covering" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering"> <span>covering</span> </a></li>
+  <li><a href="#embeddedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn"> <span>embedded In</span> </a></li>
+  <li><a href="#embeddedInNonStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural"> <span>embedded In Non Structural</span> </a></li>
+  <li><a href="#embeddedInStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural"> <span>embedded In Structural</span> </a></li>
+  <li><a href="#enclosedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy"> <span>enclosed By</span> </a></li>
+  <li><a href="#enclosing" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing"> <span>enclosing</span> </a></li>
+  <li><a href="#hasAttached" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached"> <span>has Attached</span> </a></li>
+  <li><a href="#hasComponent" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent"> <span>has Component</span> </a></li>
+  <li><a href="#isComponentOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf"> <span>is Component Of</span> </a></li>
+  <li><a href="#locatedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn"> <span>located In</span> </a></li>
+  <li><a href="#supportedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy"> <span>supported By</span> </a></li>
+  <li><a href="#supporting" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting"> <span>supporting</span> </a></li>
+ </ul>
+ <div class="entity" id="attachedTo">
+  <h3>attached To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo</p>
+  <div class="comment">
+   <span class="markdown">Links an element that is mechanically or physically attached to another (e.g. electrical box attached to wall). Direction indicates dependency, attached element requires supporting element to be complete first.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasAttached" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached">has Attached</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="connectedTo">
+  <h3>connected To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo</p>
+  <div class="comment">
+   <span class="markdown">Elements are functionally interconnected at a point or along one face. Symmetric relationship - both elements are mutually dependent.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> symmetric</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="coveredBy">
+  <h3>covered By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy</p>
+  <div class="comment">
+   <span class="markdown">Links an element that is covered by another layer or finish (e.g. wall covered by waterproofing or cladding).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#covering" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering">covering</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="covering">
+  <h3>covering<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering</p>
+  <div class="comment">
+   <span class="markdown">Element covers or protects another element</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#coveredBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy">covered By</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="embeddedIn">
+  <h3>embedded In<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn</p>
+  <div class="comment">
+   <span class="markdown">Links an element that is cast into or placed inside another element (e.g. anchor bolt or conduit embedded in concrete wall).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has sub-properties
+    </dt>
+    <dd>
+     <a href="#embeddedInNonStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural">embedded In Non Structural</a> <sup class="type-op" title="object property">op</sup>, <a href="#embeddedInStructural" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural">embedded In Structural</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="embeddedInNonStructural">
+  <h3>embedded In Non Structural<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural</p>
+  <div class="comment">
+   <span class="markdown">Non-structural element embedded in another (e.g., conduit in wall).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="#embeddedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn">embedded In</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="embeddedInStructural">
+  <h3>embedded In Structural<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural</p>
+  <div class="comment">
+   <span class="markdown">Structural element embedded in another (e.g., anchor bolts in foundation.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="#embeddedIn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn">embedded In</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="enclosedBy">
+  <h3>enclosed By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy</p>
+  <div class="comment">
+   <span class="markdown">Links an element or system that is enclosed by another spatial or physical element (e.g. MEP system enclosed by a floor or ceiling build-up).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#enclosing" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing">enclosing</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="enclosing">
+  <h3>enclosing<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing</p>
+  <div class="comment">
+   <span class="markdown">Element contains another element within its open space</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#enclosedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy">enclosed By</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasAttached">
+  <h3>has Attached<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#attachedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo">attached To</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasComponent">
+  <h3>has Component<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent</p>
+  <div class="comment">
+   <span class="markdown">Part–whole relation linking a composite BuildingElement or system to its component elements.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="https://w3id.org/bot#hasSubElement" target="_blank" title="https://w3id.org/bot#hasSubElement">has Sub Element</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isComponentOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf">is Component Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isComponentOf">
+  <h3>is Component Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf</p>
+  <div class="comment">
+   <span class="markdown">Inverse of hasComponent; links a component element to the larger element or system it belongs to.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasComponent" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent">has Component</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="locatedIn">
+  <h3>located In<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn</p>
+  <div class="comment">
+   <span class="markdown">Links a BuildingElement to the SpatialElement (room, storey, building, site, zone) in which it is primarily located.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="supportedBy">
+  <h3>supported By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy</p>
+  <div class="comment">
+   <span class="markdown">Links an element to another element that structurally supports it (e.g. wall supported by footing).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#supporting" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting">supporting</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="supporting">
+  <h3>supporting<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting</p>
+  <div class="comment">
+   <span class="markdown">Element provides physical support to another element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#supportedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy">supported By</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#actualArea" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea"> <span>actual Area</span> </a></li>
+  <li><a href="#actualHeight" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight"> <span>actual Height</span> </a></li>
+  <li><a href="#actualLength" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength"> <span>actual Length</span> </a></li>
+  <li><a href="#actualQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity"> <span>actual Quantity</span> </a></li>
+  <li><a href="#actualVolume" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume"> <span>actual Volume</span> </a></li>
+  <li><a href="#actualWidth" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth"> <span>actual Width</span> </a></li>
+  <li><a href="#designArea" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea"> <span>design Area</span> </a></li>
+  <li><a href="#designHeight" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight"> <span>design Height</span> </a></li>
+  <li><a href="#designLength" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength"> <span>design Length</span> </a></li>
+  <li><a href="#designQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity"> <span>design Quantity</span> </a></li>
+  <li><a href="#designVolume" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume"> <span>design Volume</span> </a></li>
+  <li><a href="#designWidth" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth"> <span>design Width</span> </a></li>
+  <li><a href="#elementId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId"> <span>element Id</span> </a></li>
+  <li><a href="#elementName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName"> <span>element Name</span> </a></li>
+  <li><a href="#ifcGuid" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid"> <span>ifc Guid</span> </a></li>
+  <li><a href="#nativeBimId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId"> <span>native Bim Id</span> </a></li>
+  <li><a href="#spaceId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId"> <span>space Id</span> </a></li>
+  <li><a href="#spaceName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName"> <span>space Name</span> </a></li>
+  <li><a href="#unitOfMeasurement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement"> <span>unit Of Measurement</span> </a></li>
+ </ul>
+ <div class="entity" id="actualArea">
+  <h3>actual Area<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualHeight">
+  <h3>actual Height<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualLength">
+  <h3>actual Length<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualQuantity">
+  <h3>actual Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualVolume">
+  <h3>actual Volume<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualWidth">
+  <h3>actual Width<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth</p>
+  <div class="comment">
+   <span class="markdown">Measured or verified as-built dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designArea">
+  <h3>design Area<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designHeight">
+  <h3>design Height<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designLength">
+  <h3>design Length<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designQuantity">
+  <h3>design Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designVolume">
+  <h3>design Volume<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="designWidth">
+  <h3>design Width<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth</p>
+  <div class="comment">
+   <span class="markdown">Designed dimensional or quantity attributes of an element.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="elementId">
+  <h3>element Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId</p>
+  <div class="comment">
+   <span class="markdown">Project-specific identifier of a BuildingElement.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="https://pi.pauwel.be/voc/buildingelement#BuildingElement" target="_blank" title="https://pi.pauwel.be/voc/buildingelement#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="elementName">
+  <h3>element Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName</p>
+  <div class="comment">
+   <span class="markdown">Human-readable name or label of a BuildingElement.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#BuildingElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="ifcGuid">
+  <h3>ifc Guid<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid</p>
+  <div class="comment">
+   <span class="markdown">Stable GUID of the element in the IFC/BIM model.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="https://pi.pauwel.be/voc/buildingelement#BuildingElement" target="_blank" title="https://pi.pauwel.be/voc/buildingelement#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="nativeBimId">
+  <h3>native Bim Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId</p>
+  <div class="comment">
+   <span class="markdown">Identifier of the element in the native authoring tool (e.g. Revit ID).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="https://pi.pauwel.be/voc/buildingelement#BuildingElement" target="_blank" title="https://pi.pauwel.be/voc/buildingelement#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="spaceId">
+  <h3>space Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId</p>
+  <div class="comment">
+   <span class="markdown">Identifiers for SpatialElement instances.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="spaceName">
+  <h3>space Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName</p>
+  <div class="comment">
+   <span class="markdown">Names for SpatialElement instances.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#SpatialElement" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="unitOfMeasurement">
+  <h3>unit Of Measurement<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement</p>
+  <div class="comment">
+   <span class="markdown">Unit in which a numeric quantity (area, volume, length, count) is expressed (e.g. m², m³, m, number).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="https://pi.pauwel.be/voc/buildingelement#BuildingElement" target="_blank" title="https://pi.pauwel.be/voc/buildingelement#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

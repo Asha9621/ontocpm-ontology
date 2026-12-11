@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Core module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/10/Core#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/10/Core#","name":"OntoCPM Core module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/10/Core#", "dateReleased":"Mon Dec 07 16:42:09 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Core module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Core module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Alert"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">
+         <span>Alert</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AlertSeverity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity">
+         <span>Alert Severity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Deviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">
+         <span>Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DeviationType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">
+         <span>Deviation Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InferenceMethod"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">
+         <span>Inference Method</span>
+      </a>
+   </li>
+   <li>
+      <a href="#KPI"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">
+         <span>K P I</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ProgressInference"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">
+         <span>Progress Inference</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ProgressStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">
+         <span>Progress Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ReadinessState"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState">
+         <span>Readiness State</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ScheduleAdherenceStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus">
+         <span>Schedule Adherence Status</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#alertAbout"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout">
+         <span>alert About</span>
+      </a>
+   </li>
+   <li>
+      <a href="#alertedTo"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo">
+         <span>alerted To</span>
+      </a>
+   </li>
+   <li>
+      <a href="#allocatedToActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity">
+         <span>allocated To Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#calculatedFrom"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom">
+         <span>calculated From</span>
+      </a>
+   </li>
+   <li>
+      <a href="#capturedInLocation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation">
+         <span>captured In Location</span>
+      </a>
+   </li>
+   <li>
+      <a href="#constructs"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs">
+         <span>constructs</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasDeviationIn"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn">
+         <span>has Deviation In</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasDeviationType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType">
+         <span>has Deviation Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasInferredStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus">
+         <span>has Inferred Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasModelRepresentation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation">
+         <span>has Model Representation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasObservedStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus">
+         <span>has Observed Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasProgressStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus">
+         <span>has Progress Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasReadinessState"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState">
+         <span>has Readiness State</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasResourceAllocation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation">
+         <span>has Resource Allocation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasScheduleData"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData">
+         <span>has Schedule Data</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasScheduleStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus">
+         <span>has Schedule Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasSeverity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity">
+         <span>has Severity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#inferProgressFor"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor">
+         <span>infer Progress For</span>
+      </a>
+   </li>
+   <li>
+      <a href="#inferredFrom"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom">
+         <span>inferred From</span>
+      </a>
+   </li>
+   <li>
+      <a href="#inferredFromRelated"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated">
+         <span>inferred From Related</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isReferring"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring">
+         <span>is Referring</span>
+      </a>
+   </li>
+   <li>
+      <a href="#latestEvidence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence">
+         <span>latest Evidence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#latestEvidenceFor"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor">
+         <span>latest Evidence For</span>
+      </a>
+   </li>
+   <li>
+      <a href="#mapsFrom"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom">
+         <span>maps From</span>
+      </a>
+   </li>
+   <li>
+      <a href="#mapsTo"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo">
+         <span>maps To</span>
+      </a>
+   </li>
+   <li>
+      <a href="#measures"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures">
+         <span>measures</span>
+      </a>
+   </li>
+   <li>
+      <a href="#observesActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity">
+         <span>observes Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#observesElement"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement">
+         <span>observes Element</span>
+      </a>
+   </li>
+   <li>
+      <a href="#occursAt"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt">
+         <span>occurs At</span>
+      </a>
+   </li>
+   <li>
+      <a href="#refersTo"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo">
+         <span>refers To</span>
+      </a>
+   </li>
+   <li>
+      <a href="#representsAsset"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset">
+         <span>represents Asset</span>
+      </a>
+   </li>
+   <li>
+      <a href="#representsPersonnel"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel">
+         <span>represents Personnel</span>
+      </a>
+   </li>
+   <li>
+      <a href="#representsSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule">
+         <span>represents Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduledPrecedence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence">
+         <span>scheduled Precedence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#usesInferenceMethod"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod">
+         <span>uses Inference Method</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#acknowledgementStatus"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus">
+         <span>acknowledgement Status</span>
+      </a>
+   </li>
+   <li>
+      <a href="#alertTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp">
+         <span>alert Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#assessmentWindow"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow">
+         <span>assessment Window</span>
+      </a>
+   </li>
+   <li>
+      <a href="#deviationMagnitude"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude">
+         <span>deviation Magnitude</span>
+      </a>
+   </li>
+   <li>
+      <a href="#deviationTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp">
+         <span>deviation Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#deviationUnit"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit">
+         <span>deviation Unit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#inferenceConfidence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence">
+         <span>inference Confidence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#inferenceTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp">
+         <span>inference Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#kpiTarget"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget">
+         <span>kpi Target</span>
+      </a>
+   </li>
+   <li>
+      <a href="#kpiTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp">
+         <span>kpi Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#kpiValue"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue">
+         <span>kpi Value</span>
+      </a>
+   </li>
+   <li>
+      <a href="#progressPercentage"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage">
+         <span>progress Percentage</span>
+      </a>
+   </li>
+   <li>
+      <a href="#usesRelationship"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship">
+         <span>uses Relationship</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Accepted"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted">
+         <span>Accepted</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ActivityProgressRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule">
+         <span>Activity Progress Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ActivityToElementRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule">
+         <span>Activity To Element Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AheadOfSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule">
+         <span>Ahead Of Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#AtRisk"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk">
+         <span>At Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#BehindSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule">
+         <span>Behind Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Blocked"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked">
+         <span>Blocked</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Completed"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed">
+         <span>Completed</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ConservativeDefaultRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule">
+         <span>Conservative Default Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#CriticalAlert"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert">
+         <span>Critical Alert</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DependencyDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation">
+         <span>Dependency Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DurationDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation">
+         <span>Duration Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ElementRelationRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule">
+         <span>Element Relation Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FinishDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation">
+         <span>Finish Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InProgress"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress">
+         <span>In Progress</span>
+      </a>
+   </li>
+   <li>
+      <a href="#IndustrySequenceRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule">
+         <span>Industry Sequence Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InfoAlert"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert">
+         <span>Info Alert</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MultiActivityCompletionRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule">
+         <span>Multi Activity Completion Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MultiSourceAgreementRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule">
+         <span>Multi Source Agreement Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MultiSourceFusionRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule">
+         <span>Multi Source Fusion Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NotStarted"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted">
+         <span>Not Started</span>
+      </a>
+   </li>
+   <li>
+      <a href="#OnTrack"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack">
+         <span>On Track</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrecedenceRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule">
+         <span>Precedence Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrerequisitePendingRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule">
+         <span>Prerequisite Pending Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrerequisiteSatisfactionRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule">
+         <span>Prerequisite Satisfaction Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#QualityDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation">
+         <span>Quality Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#QuantityDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation">
+         <span>Quantity Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ReadyToStart"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart">
+         <span>Ready To Start</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ResourceDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation">
+         <span>Resource Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SingleSourceRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule">
+         <span>Single Source Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SpatialDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation">
+         <span>Spatial Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#StartDeviation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation">
+         <span>Start Deviation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#TemporalPrecedenceRule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule">
+         <span>Temporal Precedence Rule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#WarningAlert"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert">
+         <span>Warning Alert</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Core module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Core module that brings together the Product, Process, Schedule, Resource and Data modules and defines the progress monitoring concepts: progress inference, progress and readiness states, deviations, alerts and KPIs.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Core module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Core module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert"> <span>Alert</span> </a></li>
+  <li><a href="#AlertSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity"> <span>Alert Severity</span> </a></li>
+  <li><a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation"> <span>Deviation</span> </a></li>
+  <li><a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType"> <span>Deviation Type</span> </a></li>
+  <li><a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod"> <span>Inference Method</span> </a></li>
+  <li><a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI"> <span>K P I</span> </a></li>
+  <li><a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference"> <span>Progress Inference</span> </a></li>
+  <li><a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus"> <span>Progress Status</span> </a></li>
+  <li><a href="#ReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState"> <span>Readiness State</span> </a></li>
+  <li><a href="#ScheduleAdherenceStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus"> <span>Schedule Adherence Status</span> </a></li>
+ </ul>
+ <div class="entity" id="Alert">
+  <h3>Alert<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert</p>
+  <div class="comment">
+   <span class="markdown">A notification raised to stakeholders when a significant condition occurs (e.g. critical delay, missing inspection, quality issue).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#acknowledgementStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus">acknowledgement Status</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#alertAbout" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout">alert About</a> <sup class="type-op" title="object property">op</sup>, <a href="#alertTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp">alert Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#alertedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo">alerted To</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity">has Severity</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>, <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>, <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AlertSeverity">
+  <h3>Alert Severity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity</p>
+  <div class="comment">
+   <span class="markdown">Enumeration of alert severity levels.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#CriticalAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert">Critical Alert</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#InfoAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert">Info Alert</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#WarningAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert">Warning Alert</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity">has Severity</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#CriticalAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert">Critical Alert</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InfoAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert">Info Alert</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#WarningAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert">Warning Alert</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Deviation">
+  <h3>Deviation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation</p>
+  <div class="comment">
+   <span class="markdown">Represents a deviation between planned and actual states (schedule, quantity, quality, spatial, resource, dependency).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#deviationMagnitude" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude">deviation Magnitude</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#deviationTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp">deviation Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#deviationUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit">deviation Unit</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasDeviationIn" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn">has Deviation In</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType">has Deviation Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#alertAbout" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout">alert About</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>, <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DeviationType">
+  <h3>Deviation Type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType</p>
+  <div class="comment">
+   <span class="markdown">Enumeration of deviation categories.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#DependencyDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation">Dependency Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#DurationDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation">Duration Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#FinishDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation">Finish Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#QualityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation">Quality Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#QuantityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation">Quantity Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#ResourceDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation">Resource Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#SpatialDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation">Spatial Deviation</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#StartDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation">Start Deviation</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasDeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType">has Deviation Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DependencyDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation">Dependency Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#DurationDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation">Duration Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#FinishDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation">Finish Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#QualityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation">Quality Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#QuantityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation">Quantity Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#ResourceDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation">Resource Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#SpatialDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation">Spatial Deviation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#StartDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation">Start Deviation</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InferenceMethod">
+  <h3>Inference Method<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod</p>
+  <div class="comment">
+   <span class="markdown">Enumeration of rule / reasoning mechanisms used to derive a ProgressInference.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#ActivityProgressRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule">Activity Progress Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#ActivityToElementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule">Activity To Element Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#ConservativeDefaultRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule">Conservative Default Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#ElementRelationRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule">Element Relation Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#IndustrySequenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule">Industry Sequence Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#MultiActivityCompletionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule">Multi Activity Completion Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#MultiSourceAgreementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule">Multi Source Agreement Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#MultiSourceFusionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule">Multi Source Fusion Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule">Precedence Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PrerequisitePendingRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule">Prerequisite Pending Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PrerequisiteSatisfactionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule">Prerequisite Satisfaction Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#SingleSourceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule">Single Source Rule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#TemporalPrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule">Temporal Precedence Rule</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#usesInferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod">uses Inference Method</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#ActivityProgressRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule">Activity Progress Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#ActivityToElementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule">Activity To Element Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#ConservativeDefaultRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule">Conservative Default Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#ElementRelationRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule">Element Relation Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#IndustrySequenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule">Industry Sequence Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MultiActivityCompletionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule">Multi Activity Completion Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MultiSourceAgreementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule">Multi Source Agreement Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MultiSourceFusionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule">Multi Source Fusion Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule">Precedence Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PrerequisitePendingRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule">Prerequisite Pending Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PrerequisiteSatisfactionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule">Prerequisite Satisfaction Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#SingleSourceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule">Single Source Rule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#TemporalPrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule">Temporal Precedence Rule</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="KPI">
+  <h3>K P I<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI</p>
+  <div class="comment">
+   <span class="markdown">Performance measurement for project monitoring and decision-making.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#calculatedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom">calculated From</a> <sup class="type-op" title="object property">op</sup>, <a href="#kpiTarget" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget">kpi Target</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#kpiTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp">kpi Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#kpiValue" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue">kpi Value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#measures" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures">measures</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#alertAbout" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout">alert About</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>, <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ProgressInference">
+  <h3>Progress Inference<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference</p>
+  <div class="comment">
+   <span class="markdown">Represents an inferred progress statement derived from evidence and rules.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#assessmentWindow" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow">assessment Window</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasInferredStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus">has Inferred Status</a> <sup class="type-op" title="object property">op</sup>, <a href="#inferProgressFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor">infer Progress For</a> <sup class="type-op" title="object property">op</sup>, <a href="#inferenceConfidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence">inference Confidence</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#inferenceTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp">inference Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#inferredFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom">inferred From</a> <sup class="type-op" title="object property">op</sup>, <a href="#inferredFromRelated" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated">inferred From Related</a> <sup class="type-op" title="object property">op</sup>, <a href="#latestEvidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence">latest Evidence</a> <sup class="type-op" title="object property">op</sup>, <a href="#latestEvidenceFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor">latest Evidence For</a> <sup class="type-op" title="object property">op</sup>, <a href="#progressPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage">progress Percentage</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#usesInferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod">uses Inference Method</a> <sup class="type-op" title="object property">op</sup>, <a href="#usesRelationship" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship">uses Relationship</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#alertAbout" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout">alert About</a> <sup class="type-op" title="object property">op</sup>, <a href="#calculatedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom">calculated From</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>, <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ProgressStatus">
+  <h3>Progress Status<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus</p>
+  <div class="comment">
+   <span class="markdown">Enumeration of progress states for activities or elements.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#Accepted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted">Accepted</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Completed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed">Completed</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#InProgress" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress">In Progress</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#NotStarted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted">Not Started</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasInferredStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus">has Inferred Status</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasObservedStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus">has Observed Status</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus">has Progress Status</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#Accepted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted">Accepted</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Completed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed">Completed</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InProgress" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress">In Progress</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NotStarted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted">Not Started</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ReadinessState">
+  <h3>Readiness State<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState</p>
+  <div class="comment">
+   <span class="markdown">A forward-looking classification indicating whether an activity is ready to proceed, expressing its execution readiness based on prerequisite completion rather than its physical progress or schedule performance.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#AtRisk" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk">At Risk</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Blocked" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked">Blocked</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#ReadyToStart" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart">Ready To Start</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState">has Readiness State</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#AtRisk" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk">At Risk</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Blocked" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked">Blocked</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#ReadyToStart" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart">Ready To Start</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ScheduleAdherenceStatus">
+  <h3>Schedule Adherence Status<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus</p>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#AheadOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule">Ahead Of Schedule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#BehindSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule">Behind Schedule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#OnTrack" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack">On Track</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasScheduleStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus">has Schedule Status</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#AheadOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule">Ahead Of Schedule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#BehindSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule">Behind Schedule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#OnTrack" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack">On Track</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#alertAbout" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout"> <span>alert About</span> </a></li>
+  <li><a href="#alertedTo" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo"> <span>alerted To</span> </a></li>
+  <li><a href="#allocatedToActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity"> <span>allocated To Activity</span> </a></li>
+  <li><a href="#calculatedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom"> <span>calculated From</span> </a></li>
+  <li><a href="#capturedInLocation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation"> <span>captured In Location</span> </a></li>
+  <li><a href="#constructs" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs"> <span>constructs</span> </a></li>
+  <li><a href="#hasDeviationIn" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn"> <span>has Deviation In</span> </a></li>
+  <li><a href="#hasDeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType"> <span>has Deviation Type</span> </a></li>
+  <li><a href="#hasInferredStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus"> <span>has Inferred Status</span> </a></li>
+  <li><a href="#hasModelRepresentation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation"> <span>has Model Representation</span> </a></li>
+  <li><a href="#hasObservedStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus"> <span>has Observed Status</span> </a></li>
+  <li><a href="#hasProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus"> <span>has Progress Status</span> </a></li>
+  <li><a href="#hasReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState"> <span>has Readiness State</span> </a></li>
+  <li><a href="#hasResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation"> <span>has Resource Allocation</span> </a></li>
+  <li><a href="#hasScheduleData" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData"> <span>has Schedule Data</span> </a></li>
+  <li><a href="#hasScheduleStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus"> <span>has Schedule Status</span> </a></li>
+  <li><a href="#hasSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity"> <span>has Severity</span> </a></li>
+  <li><a href="#inferProgressFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor"> <span>infer Progress For</span> </a></li>
+  <li><a href="#inferredFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom"> <span>inferred From</span> </a></li>
+  <li><a href="#inferredFromRelated" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated"> <span>inferred From Related</span> </a></li>
+  <li><a href="#isReferring" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring"> <span>is Referring</span> </a></li>
+  <li><a href="#latestEvidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence"> <span>latest Evidence</span> </a></li>
+  <li><a href="#latestEvidenceFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor"> <span>latest Evidence For</span> </a></li>
+  <li><a href="#mapsFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom"> <span>maps From</span> </a></li>
+  <li><a href="#mapsTo" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo"> <span>maps To</span> </a></li>
+  <li><a href="#measures" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures"> <span>measures</span> </a></li>
+  <li><a href="#observesActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity"> <span>observes Activity</span> </a></li>
+  <li><a href="#observesElement" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement"> <span>observes Element</span> </a></li>
+  <li><a href="#occursAt" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt"> <span>occurs At</span> </a></li>
+  <li><a href="#refersTo" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo"> <span>refers To</span> </a></li>
+  <li><a href="#representsAsset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset"> <span>represents Asset</span> </a></li>
+  <li><a href="#representsPersonnel" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel"> <span>represents Personnel</span> </a></li>
+  <li><a href="#representsSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule"> <span>represents Schedule</span> </a></li>
+  <li><a href="#scheduledPrecedence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence"> <span>scheduled Precedence</span> </a></li>
+  <li><a href="#usesInferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod"> <span>uses Inference Method</span> </a></li>
+ </ul>
+ <div class="entity" id="alertAbout">
+  <h3>alert About<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout</p>
+  <div class="comment">
+   <span class="markdown">What the alert concerns or was triggered by.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="alertedTo">
+  <h3>alerted To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo</p>
+  <div class="comment">
+   <span class="markdown">Person responsible for responding to the alert.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel">Project Personnel</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="allocatedToActivity">
+  <h3>allocated To Activity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation">has Resource Allocation</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="calculatedFrom">
+  <h3>calculated From<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom</p>
+  <div class="comment">
+   <span class="markdown">Links a KPI to the underlying data it is computed from.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="capturedInLocation">
+  <h3>captured In Location<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog">Sensor Log</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture">Visual Capture</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="constructs">
+  <h3>constructs<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDeviationIn">
+  <h3>has Deviation In<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn</p>
+  <div class="comment">
+   <span class="markdown">The entity about which the deviation has been detected.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDeviationType">
+  <h3>has Deviation Type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType</p>
+  <div class="comment">
+   <span class="markdown">Specifies the type of deviation: schedule, quantity, spatial, quality, etc.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasInferredStatus">
+  <h3>has Inferred Status<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus</p>
+  <div class="comment">
+   <span class="markdown">Specifies the progress status resulting from the inference.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasModelRepresentation">
+  <h3>has Model Representation<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product">Product</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D">Model3 D</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasObservedStatus">
+  <h3>has Observed Status<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasProgressStatus">
+  <h3>has Progress Status<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus</p>
+  <div class="comment">
+   <span class="markdown">Assigns the current progress status to any monitored entity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasReadinessState">
+  <h3>has Readiness State<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState">Readiness State</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasResourceAllocation">
+  <h3>has Resource Allocation<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#allocatedToActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity">allocated To Activity</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasScheduleData">
+  <h3>has Schedule Data<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData">Schedule Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#representsSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule">represents Schedule</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasScheduleStatus">
+  <h3>has Schedule Status<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ScheduleAdherenceStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus">Schedule Adherence Status</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSeverity">
+  <h3>has Severity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity</p>
+  <div class="comment">
+   <span class="markdown">Links an Alert to an AlertSeverity level.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#AlertSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity">Alert Severity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inferProgressFor">
+  <h3>infer Progress For<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor</p>
+  <div class="comment">
+   <span class="markdown">Links a ProgressInference to the Activity or BuildingElement whose progress state is being inferred.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inferredFrom">
+  <h3>inferred From<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom</p>
+  <div class="comment">
+   <span class="markdown">Links a ProgressInference to the Evidence or DataFusionRecord it is based on.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inferredFromRelated">
+  <h3>inferred From Related<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isReferring">
+  <h3>is Referring<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#refersTo" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo">refers To</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="latestEvidence">
+  <h3>latest Evidence<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence</p>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="latestEvidenceFor">
+  <h3>latest Evidence For<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor</p>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mapsFrom">
+  <h3>maps From<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom</p>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mapsTo">
+  <h3>maps To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo</p>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="measures">
+  <h3>measures<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures</p>
+  <div class="comment">
+   <span class="markdown">The entity for which the KPI is calculated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="observesActivity">
+  <h3>observes Activity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="observesElement">
+  <h3>observes Element<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement">Building Element</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="occursAt">
+  <h3>occurs At<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement">Spatial Element</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="refersTo">
+  <h3>refers To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isReferring" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring">is Referring</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="representsAsset">
+  <h3>represents Asset<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D">Model3 D</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product">Product</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="representsPersonnel">
+  <h3>represents Personnel<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent">Human Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel">Project Personnel</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="representsSchedule">
+  <h3>represents Schedule<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData">Schedule Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasScheduleData" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData">has Schedule Data</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduledPrecedence">
+  <h3>scheduled Precedence<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence</p>
+  <div class="comment">
+   <span class="markdown">Connects a logical precedence constraint to the schedule dependency instance that materialises it in a specific schedule, preserving dependency type and lag semantics.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="usesInferenceMethod">
+  <h3>uses Inference Method<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod</p>
+  <div class="comment">
+   <span class="markdown">Links a ProgressInference to the InferenceMethod (rule type) used to derive it.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#acknowledgementStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus"> <span>acknowledgement Status</span> </a></li>
+  <li><a href="#alertTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp"> <span>alert Timestamp</span> </a></li>
+  <li><a href="#assessmentWindow" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow"> <span>assessment Window</span> </a></li>
+  <li><a href="#deviationMagnitude" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude"> <span>deviation Magnitude</span> </a></li>
+  <li><a href="#deviationTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp"> <span>deviation Timestamp</span> </a></li>
+  <li><a href="#deviationUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit"> <span>deviation Unit</span> </a></li>
+  <li><a href="#inferenceConfidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence"> <span>inference Confidence</span> </a></li>
+  <li><a href="#inferenceTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp"> <span>inference Timestamp</span> </a></li>
+  <li><a href="#kpiTarget" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget"> <span>kpi Target</span> </a></li>
+  <li><a href="#kpiTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp"> <span>kpi Timestamp</span> </a></li>
+  <li><a href="#kpiValue" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue"> <span>kpi Value</span> </a></li>
+  <li><a href="#progressPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage"> <span>progress Percentage</span> </a></li>
+  <li><a href="#usesRelationship" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship"> <span>uses Relationship</span> </a></li>
+ </ul>
+ <div class="entity" id="acknowledgementStatus">
+  <h3>acknowledgement Status<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus</p>
+  <div class="comment">
+   <span class="markdown">Boolean flag indicating whether the Alert has been acknowledged by a responsible person/system.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="alertTimestamp">
+  <h3>alert Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp</p>
+  <div class="comment">
+   <span class="markdown">Timestamp when an Alert was generated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Alert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert">Alert</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="assessmentWindow">
+  <h3>assessment Window<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow</p>
+  <div class="comment">
+   <span class="markdown">Identifies the monitoring assessment cycle to which an observation or inference relates</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence" target="_blank" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="deviationMagnitude">
+  <h3>deviation Magnitude<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="deviationTimestamp">
+  <h3>deviation Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp</p>
+  <div class="comment">
+   <span class="markdown">Timestamp when the Deviation was identified or recorded.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="deviationUnit">
+  <h3>deviation Unit<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit</p>
+  <div class="comment">
+   <span class="markdown">Unit used for deviationMagnitude (days, %, m³, etc.).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Deviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation">Deviation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inferenceConfidence">
+  <h3>inference Confidence<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence</p>
+  <div class="comment">
+   <span class="markdown">Numeric confidence (0–1) in a ProgressInference, after considering evidence quality and fusion rules.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="inferenceTimestamp">
+  <h3>inference Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="kpiTarget">
+  <h3>kpi Target<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget</p>
+  <div class="comment">
+   <span class="markdown">get or benchmark value a KPI is expected to reach.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="kpiTimestamp">
+  <h3>kpi Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp</p>
+  <div class="comment">
+   <span class="markdown">Timestamp when the KPI value was calculated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="kpiValue">
+  <h3>kpi Value<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue</p>
+  <div class="comment">
+   <span class="markdown">Current numeric value of a KPI.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#KPI" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI">K P I</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="progressPercentage">
+  <h3>progress Percentage<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="usesRelationship">
+  <h3>uses Relationship<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProgressInference" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference">Progress Inference</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#Accepted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted"> <span>Accepted</span> </a></li>
+  <li><a href="#ActivityProgressRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule"> <span>Activity Progress Rule</span> </a></li>
+  <li><a href="#ActivityToElementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule"> <span>Activity To Element Rule</span> </a></li>
+  <li><a href="#AheadOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule"> <span>Ahead Of Schedule</span> </a></li>
+  <li><a href="#AtRisk" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk"> <span>At Risk</span> </a></li>
+  <li><a href="#BehindSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule"> <span>Behind Schedule</span> </a></li>
+  <li><a href="#Blocked" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked"> <span>Blocked</span> </a></li>
+  <li><a href="#Completed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed"> <span>Completed</span> </a></li>
+  <li><a href="#ConservativeDefaultRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule"> <span>Conservative Default Rule</span> </a></li>
+  <li><a href="#CriticalAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert"> <span>Critical Alert</span> </a></li>
+  <li><a href="#DependencyDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation"> <span>Dependency Deviation</span> </a></li>
+  <li><a href="#DurationDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation"> <span>Duration Deviation</span> </a></li>
+  <li><a href="#ElementRelationRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule"> <span>Element Relation Rule</span> </a></li>
+  <li><a href="#FinishDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation"> <span>Finish Deviation</span> </a></li>
+  <li><a href="#InProgress" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress"> <span>In Progress</span> </a></li>
+  <li><a href="#IndustrySequenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule"> <span>Industry Sequence Rule</span> </a></li>
+  <li><a href="#InfoAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert"> <span>Info Alert</span> </a></li>
+  <li><a href="#MultiActivityCompletionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule"> <span>Multi Activity Completion Rule</span> </a></li>
+  <li><a href="#MultiSourceAgreementRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule"> <span>Multi Source Agreement Rule</span> </a></li>
+  <li><a href="#MultiSourceFusionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule"> <span>Multi Source Fusion Rule</span> </a></li>
+  <li><a href="#NotStarted" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted"> <span>Not Started</span> </a></li>
+  <li><a href="#OnTrack" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack"> <span>On Track</span> </a></li>
+  <li><a href="#PrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule"> <span>Precedence Rule</span> </a></li>
+  <li><a href="#PrerequisitePendingRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule"> <span>Prerequisite Pending Rule</span> </a></li>
+  <li><a href="#PrerequisiteSatisfactionRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule"> <span>Prerequisite Satisfaction Rule</span> </a></li>
+  <li><a href="#QualityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation"> <span>Quality Deviation</span> </a></li>
+  <li><a href="#QuantityDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation"> <span>Quantity Deviation</span> </a></li>
+  <li><a href="#ReadyToStart" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart"> <span>Ready To Start</span> </a></li>
+  <li><a href="#ResourceDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation"> <span>Resource Deviation</span> </a></li>
+  <li><a href="#SingleSourceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule"> <span>Single Source Rule</span> </a></li>
+  <li><a href="#SpatialDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation"> <span>Spatial Deviation</span> </a></li>
+  <li><a href="#StartDeviation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation"> <span>Start Deviation</span> </a></li>
+  <li><a href="#TemporalPrecedenceRule" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule"> <span>Temporal Precedence Rule</span> </a></li>
+  <li><a href="#WarningAlert" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert"> <span>Warning Alert</span> </a></li>
+ </ul>
+ <div class="entity" id="Accepted">
+  <h3>Accepted<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ActivityProgressRule">
+  <h3>Activity Progress Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ActivityToElementRule">
+  <h3>Activity To Element Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AheadOfSchedule">
+  <h3>Ahead Of Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleAdherenceStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus">Schedule Adherence Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AtRisk">
+  <h3>At Risk<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState">Readiness State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="BehindSchedule">
+  <h3>Behind Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleAdherenceStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus">Schedule Adherence Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Blocked">
+  <h3>Blocked<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState">Readiness State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Completed">
+  <h3>Completed<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ConservativeDefaultRule">
+  <h3>Conservative Default Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CriticalAlert">
+  <h3>Critical Alert<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#AlertSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity">Alert Severity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DependencyDeviation">
+  <h3>Dependency Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DurationDeviation">
+  <h3>Duration Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ElementRelationRule">
+  <h3>Element Relation Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FinishDeviation">
+  <h3>Finish Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InProgress">
+  <h3>In Progress<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IndustrySequenceRule">
+  <h3>Industry Sequence Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InfoAlert">
+  <h3>Info Alert<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#AlertSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity">Alert Severity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MultiActivityCompletionRule">
+  <h3>Multi Activity Completion Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MultiSourceAgreementRule">
+  <h3>Multi Source Agreement Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MultiSourceFusionRule">
+  <h3>Multi Source Fusion Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NotStarted">
+  <h3>Not Started<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ProgressStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus">Progress Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="OnTrack">
+  <h3>On Track<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleAdherenceStatus" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus">Schedule Adherence Status</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrecedenceRule">
+  <h3>Precedence Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrerequisitePendingRule">
+  <h3>Prerequisite Pending Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrerequisiteSatisfactionRule">
+  <h3>Prerequisite Satisfaction Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="QualityDeviation">
+  <h3>Quality Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="QuantityDeviation">
+  <h3>Quantity Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ReadyToStart">
+  <h3>Ready To Start<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ReadinessState" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState">Readiness State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ResourceDeviation">
+  <h3>Resource Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SingleSourceRule">
+  <h3>Single Source Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SpatialDeviation">
+  <h3>Spatial Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="StartDeviation">
+  <h3>Start Deviation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DeviationType" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType">Deviation Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="TemporalPrecedenceRule">
+  <h3>Temporal Precedence Rule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InferenceMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod">Inference Method</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="WarningAlert">
+  <h3>Warning Alert<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#AlertSeverity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity">Alert Severity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

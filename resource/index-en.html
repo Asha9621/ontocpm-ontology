@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Resource module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#","name":"OntoCPM Resource module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#", "dateReleased":"Mon Dec 07 16:42:22 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Resource module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Resource module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Crew"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">
+         <span>Crew</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Equipment"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">
+         <span>Equipment</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Labour"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour">
+         <span>Labour</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Material"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">
+         <span>Material</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MaterialBatch"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">
+         <span>Material Batch</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ProjectPersonnel"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel">
+         <span>Project Personnel</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Resource"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">
+         <span>Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ResourceAllocation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">
+         <span>Resource Allocation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Role"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role">
+         <span>Role</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Trade"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade">
+         <span>Trade</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#allocatedResource"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource">
+         <span>allocated Resource</span>
+      </a>
+   </li>
+   <li>
+      <a href="#batchOf"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf">
+         <span>batch Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasMember"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember">
+         <span>has Member</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasRole"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole">
+         <span>has Role</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasTrade"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade">
+         <span>has Trade</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isMemberOf"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf">
+         <span>is Member Of</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#allocatedDuration"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration">
+         <span>allocated Duration</span>
+      </a>
+   </li>
+   <li>
+      <a href="#allocatedQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity">
+         <span>allocated Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#availableQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity">
+         <span>available Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#batchDeliveryDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate">
+         <span>batch Delivery Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#batchSize"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize">
+         <span>batch Size</span>
+      </a>
+   </li>
+   <li>
+      <a href="#batchUnit"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit">
+         <span>batch Unit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#capacity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity">
+         <span>capacity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#capacityUnit"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit">
+         <span>capacity Unit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#crewSize"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize">
+         <span>crew Size</span>
+      </a>
+   </li>
+   <li>
+      <a href="#crewType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType">
+         <span>crew Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#equipmentName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName">
+         <span>equipment Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#equipmentType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType">
+         <span>equipment Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#materialName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName">
+         <span>material Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#materialQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity">
+         <span>material Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#materialType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType">
+         <span>material Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#resourceId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId">
+         <span>resource Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#resourceQuantity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity">
+         <span>resource Quantity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#resourceUnit"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit">
+         <span>resource Unit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#roleName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName">
+         <span>role Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#tradeName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName">
+         <span>trade Name</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Resource module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Defines resources associated with a construction project.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Resource module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Resource module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew"> <span>Crew</span> </a></li>
+  <li><a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment"> <span>Equipment</span> </a></li>
+  <li><a href="#Labour" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour"> <span>Labour</span> </a></li>
+  <li><a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material"> <span>Material</span> </a></li>
+  <li><a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch"> <span>Material Batch</span> </a></li>
+  <li><a href="#ProjectPersonnel" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel"> <span>Project Personnel</span> </a></li>
+  <li><a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource"> <span>Resource</span> </a></li>
+  <li><a href="#ResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation"> <span>Resource Allocation</span> </a></li>
+  <li><a href="#Role" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role"> <span>Role</span> </a></li>
+  <li><a href="#Trade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade"> <span>Trade</span> </a></li>
+ </ul>
+ <div class="entity" id="Crew">
+  <h3>Crew<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew</p>
+  <div class="comment">
+   <span class="markdown">Represent a team or group of workers that commonly work together</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#crewSize" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize">crew Size</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#crewType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType">crew Type</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasMember" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember">has Member</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasTrade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade">has Trade</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#isMemberOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf">is Member Of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Equipment">
+  <h3>Equipment<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment</p>
+  <div class="comment">
+   <span class="markdown">A subclass of Resource for any machinery or equipment used in construction</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#capacity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity">capacity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#capacityUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit">capacity Unit</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#equipmentName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName">equipment Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#equipmentType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType">equipment Type</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Labour">
+  <h3>Labour<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour</p>
+  <div class="comment">
+   <span class="markdown">Represents an individual worker as a resource unit. These are filed workers.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasTrade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade">has Trade</a> <sup class="type-op" title="object property">op</sup>, <a href="#isMemberOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf">is Member Of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasMember" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember">has Member</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Material">
+  <h3>Material<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material</p>
+  <div class="comment">
+   <span class="markdown">Represent different types of construction materials.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">Material Batch</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#materialName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName">material Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#materialQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity">material Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#materialType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType">material Type</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#batchOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf">batch Of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MaterialBatch">
+  <h3>Material Batch<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch</p>
+  <div class="comment">
+   <span class="markdown">A subclass of Resource representing a quantity of material or a batch delivery.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#batchDeliveryDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate">batch Delivery Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#batchOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf">batch Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#batchSize" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize">batch Size</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#batchUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit">batch Unit</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ProjectPersonnel">
+  <h3>Project Personnel<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel</p>
+  <div class="comment">
+   <span class="markdown">A subclass of Resource for human individuals who are part of the project in a professional capacity</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasRole" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole">has Role</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Resource">
+  <h3>Resource<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource</p>
+  <div class="comment">
+   <span class="markdown">A high-level class representing any resource entity associated with construction projects.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup>, <a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">Equipment</a> <sup class="type-c" title="class">c</sup>, <a href="#Labour" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour">Labour</a> <sup class="type-c" title="class">c</sup>, <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>, <a href="#ProjectPersonnel" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel">Project Personnel</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#availableQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity">available Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#resourceId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId">resource Id</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#resourceQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity">resource Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#resourceUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit">resource Unit</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#allocatedResource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource">allocated Resource</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ResourceAllocation">
+  <h3>Resource Allocation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation</p>
+  <div class="comment">
+   <span class="markdown">Represents the allocation of resources to an activity.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#allocatedDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration">allocated Duration</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#allocatedQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity">allocated Quantity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#allocatedResource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource">allocated Resource</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Role">
+  <h3>Role<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role</p>
+  <div class="comment">
+   <span class="markdown">Defines roles played by ProjectPersonnel such as construction manager, structural engineer etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#roleName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName">role Name</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasRole" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole">has Role</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Trade">
+  <h3>Trade<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade</p>
+  <div class="comment">
+   <span class="markdown">Different trades involve in a construction project such as Eletricians, Carpenters, etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#tradeName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName">trade Name</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasTrade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade">has Trade</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#allocatedResource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource"> <span>allocated Resource</span> </a></li>
+  <li><a href="#batchOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf"> <span>batch Of</span> </a></li>
+  <li><a href="#hasMember" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember"> <span>has Member</span> </a></li>
+  <li><a href="#hasRole" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole"> <span>has Role</span> </a></li>
+  <li><a href="#hasTrade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade"> <span>has Trade</span> </a></li>
+  <li><a href="#isMemberOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf"> <span>is Member Of</span> </a></li>
+ </ul>
+ <div class="entity" id="allocatedResource">
+  <h3>allocated Resource<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource</p>
+  <div class="comment">
+   <span class="markdown">Links the allocation to the resource being allocated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="batchOf">
+  <h3>batch Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf</p>
+  <div class="comment">
+   <span class="markdown">Material batch is of specific material type.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">Material Batch</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasMember">
+  <h3>has Member<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember</p>
+  <div class="comment">
+   <span class="markdown">This lists the individual members of a crew.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Labour" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour">Labour</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isMemberOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf">is Member Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasRole">
+  <h3>has Role<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ProjectPersonnel" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel">Project Personnel</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Role" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role">Role</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTrade">
+  <h3>has Trade<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Labour" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour">Labour</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Trade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade">Trade</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isMemberOf">
+  <h3>is Member Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf</p>
+  <div class="comment">
+   <span class="markdown">This shows to what crew the each labourer belongs to.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Labour" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour">Labour</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasMember" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember">has Member</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#allocatedDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration"> <span>allocated Duration</span> </a></li>
+  <li><a href="#allocatedQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity"> <span>allocated Quantity</span> </a></li>
+  <li><a href="#availableQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity"> <span>available Quantity</span> </a></li>
+  <li><a href="#batchDeliveryDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate"> <span>batch Delivery Date</span> </a></li>
+  <li><a href="#batchSize" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize"> <span>batch Size</span> </a></li>
+  <li><a href="#batchUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit"> <span>batch Unit</span> </a></li>
+  <li><a href="#capacity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity"> <span>capacity</span> </a></li>
+  <li><a href="#capacityUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit"> <span>capacity Unit</span> </a></li>
+  <li><a href="#crewSize" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize"> <span>crew Size</span> </a></li>
+  <li><a href="#crewType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType"> <span>crew Type</span> </a></li>
+  <li><a href="#equipmentName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName"> <span>equipment Name</span> </a></li>
+  <li><a href="#equipmentType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType"> <span>equipment Type</span> </a></li>
+  <li><a href="#materialName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName"> <span>material Name</span> </a></li>
+  <li><a href="#materialQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity"> <span>material Quantity</span> </a></li>
+  <li><a href="#materialType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType"> <span>material Type</span> </a></li>
+  <li><a href="#resourceId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId"> <span>resource Id</span> </a></li>
+  <li><a href="#resourceQuantity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity"> <span>resource Quantity</span> </a></li>
+  <li><a href="#resourceUnit" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit"> <span>resource Unit</span> </a></li>
+  <li><a href="#roleName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName"> <span>role Name</span> </a></li>
+  <li><a href="#tradeName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName"> <span>trade Name</span> </a></li>
+ </ul>
+ <div class="entity" id="allocatedDuration">
+  <h3>allocated Duration<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration</p>
+  <div class="comment">
+   <span class="markdown">Duration resource is needed.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="allocatedQuantity">
+  <h3>allocated Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity</p>
+  <div class="comment">
+   <span class="markdown">Indicates how many units of the resource are allocated to the task.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ResourceAllocation" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation">Resource Allocation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="availableQuantity">
+  <h3>available Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity</p>
+  <div class="comment">
+   <span class="markdown">Availability of material at site.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="batchDeliveryDate">
+  <h3>batch Delivery Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate</p>
+  <div class="comment">
+   <span class="markdown">The date this batch was delivered or available.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">Material Batch</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="batchSize">
+  <h3>batch Size<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize</p>
+  <div class="comment">
+   <span class="markdown">Quantity of material in that batch.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">Material Batch</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="batchUnit">
+  <h3>batch Unit<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit</p>
+  <div class="comment">
+   <span class="markdown">The unit of measure for the batch</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MaterialBatch" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch">Material Batch</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="capacity">
+  <h3>capacity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity</p>
+  <div class="comment">
+   <span class="markdown">capacity of equipment</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">Equipment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="capacityUnit">
+  <h3>capacity Unit<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit</p>
+  <div class="comment">
+   <span class="markdown">Measuring unit for the capacity of the equipment.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">Equipment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="crewSize">
+  <h3>crew Size<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize</p>
+  <div class="comment">
+   <span class="markdown">The number of labourers in the crew</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="crewType">
+  <h3>crew Type<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType</p>
+  <div class="comment">
+   <span class="markdown">Type of the crew involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Crew" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew">Crew</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="equipmentName">
+  <h3>equipment Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName</p>
+  <div class="comment">
+   <span class="markdown">Name of the Equipment Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">Equipment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="equipmentType">
+  <h3>equipment Type<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType</p>
+  <div class="comment">
+   <span class="markdown">Type of the Equipment Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Equipment" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment">Equipment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="materialName">
+  <h3>material Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName</p>
+  <div class="comment">
+   <span class="markdown">Name of the Material Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="materialQuantity">
+  <h3>material Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity</p>
+  <div class="comment">
+   <span class="markdown">Quantity of the Material Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="materialType">
+  <h3>material Type<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType</p>
+  <div class="comment">
+   <span class="markdown">Type classification of the Material Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Material" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material">Material</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="resourceId">
+  <h3>resource Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId</p>
+  <div class="comment">
+   <span class="markdown">An identifier for a certain resource.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="resourceQuantity">
+  <h3>resource Quantity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity</p>
+  <div class="comment">
+   <span class="markdown">Quantity of the Resource Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="resourceUnit">
+  <h3>resource Unit<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit</p>
+  <div class="comment">
+   <span class="markdown">Unit of measurement of the Resource Involved.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Resource" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource">Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="roleName">
+  <h3>role Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName</p>
+  <div class="comment">
+   <span class="markdown">Human-readable name of a role</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Role" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role">Role</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="tradeName">
+  <h3>trade Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName</p>
+  <div class="comment">
+   <span class="markdown">Human-readable name of a trade</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Trade" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade">Trade</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

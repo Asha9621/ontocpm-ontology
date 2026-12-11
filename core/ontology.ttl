@@ -1,0 +1,793 @@
+@prefix : <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ns: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix terms: <http://purl.org/dc/terms/> .
+@prefix CPM-Core: <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@base <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Core> rdf:type owl:Ontology ;
+                                                            owl:imports <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> ,
+                                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> ,
+                                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#> ,
+                                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> ,
+                                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout
+CPM-Core:alertAbout rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Core:Alert ;
+                    rdfs:range [ rdf:type owl:Class ;
+                                 owl:unionOf ( CPM-Core:Deviation
+                                               CPM-Core:KPI
+                                               CPM-Core:ProgressInference
+                                               <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                             )
+                               ] ;
+                    rdfs:comment "What the alert concerns or was triggered by." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo
+CPM-Core:alertedTo rdf:type owl:ObjectProperty ;
+                   rdfs:domain CPM-Core:Alert ;
+                   rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> ;
+                   rdfs:comment "Person responsible for responding to the alert." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity
+CPM-Core:allocatedToActivity rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf owl:topObjectProperty ;
+                             owl:inverseOf CPM-Core:hasResourceAllocation ;
+                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> ;
+                             rdfs:range [ rdf:type owl:Class ;
+                                          owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                      )
+                                        ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom
+CPM-Core:calculatedFrom rdf:type owl:ObjectProperty ;
+                        rdfs:domain CPM-Core:KPI ;
+                        rdfs:range CPM-Core:ProgressInference ;
+                        rdfs:comment "Links a KPI to the underlying data it is computed from." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation
+CPM-Core:capturedInLocation rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf owl:topObjectProperty ;
+                            rdfs:domain [ rdf:type owl:Class ;
+                                          owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog>
+                                                        <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture>
+                                                      )
+                                        ] ;
+                            rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs
+CPM-Core:constructs rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                    rdfs:range [ rdf:type owl:Class ;
+                                 owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                             )
+                               ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn
+CPM-Core:hasDeviationIn rdf:type owl:ObjectProperty ;
+                        rdfs:domain CPM-Core:Deviation ;
+                        rdfs:range [ rdf:type owl:Class ;
+                                     owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation>
+                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                 )
+                                   ] ;
+                        rdfs:comment "The entity about which the deviation has been detected." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType
+CPM-Core:hasDeviationType rdf:type owl:ObjectProperty ;
+                          rdfs:domain CPM-Core:Deviation ;
+                          rdfs:range CPM-Core:DeviationType ;
+                          rdfs:comment "Specifies the type of deviation: schedule, quantity, spatial, quality, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus
+CPM-Core:hasInferredStatus rdf:type owl:ObjectProperty ,
+                                    owl:FunctionalProperty ;
+                           rdfs:domain CPM-Core:ProgressInference ;
+                           rdfs:range CPM-Core:ProgressStatus ;
+                           rdfs:comment "Specifies the progress status resulting from the inference." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation
+CPM-Core:hasModelRepresentation rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> ;
+                                rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus
+CPM-Core:hasObservedStatus rdf:type owl:ObjectProperty ;
+                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                           rdfs:range CPM-Core:ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus
+CPM-Core:hasProgressStatus rdf:type owl:ObjectProperty ;
+                           rdfs:domain [ rdf:type owl:Class ;
+                                         owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                       <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                       <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                                     )
+                                       ] ;
+                           rdfs:range CPM-Core:ProgressStatus ;
+                           rdfs:comment "Assigns the current progress status to any monitored entity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState
+CPM-Core:hasReadinessState rdf:type owl:ObjectProperty ;
+                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                           rdfs:range CPM-Core:ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation
+CPM-Core:hasResourceAllocation rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain [ rdf:type owl:Class ;
+                                             owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                         )
+                                           ] ;
+                               rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData
+CPM-Core:hasScheduleData rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf owl:topObjectProperty ;
+                         owl:inverseOf CPM-Core:representsSchedule ;
+                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus
+CPM-Core:hasScheduleStatus rdf:type owl:ObjectProperty ;
+                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                           rdfs:range CPM-Core:ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity
+CPM-Core:hasSeverity rdf:type owl:ObjectProperty ;
+                     rdfs:domain CPM-Core:Alert ;
+                     rdfs:range CPM-Core:AlertSeverity ;
+                     rdfs:comment "Links an Alert to an AlertSeverity level." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor
+CPM-Core:inferProgressFor rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf owl:topObjectProperty ;
+                          rdfs:domain CPM-Core:ProgressInference ;
+                          rdfs:range [ rdf:type owl:Class ;
+                                       owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                                   )
+                                     ] ;
+                          rdfs:comment "Links a ProgressInference to the Activity or BuildingElement whose progress state is being inferred." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom
+CPM-Core:inferredFrom rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf owl:topObjectProperty ;
+                      rdfs:domain CPM-Core:ProgressInference ;
+                      rdfs:range [ rdf:type owl:Class ;
+                                   owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                                 <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                               )
+                                 ] ;
+                      rdfs:comment "Links a ProgressInference to the Evidence or DataFusionRecord it is based on." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated
+CPM-Core:inferredFromRelated rdf:type owl:ObjectProperty ;
+                             rdfs:domain CPM-Core:ProgressInference ;
+                             rdfs:range [ rdf:type owl:Class ;
+                                          owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                      )
+                                        ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring
+CPM-Core:isReferring rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     owl:inverseOf CPM-Core:refersTo ;
+                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                     rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence
+CPM-Core:latestEvidence rdf:type owl:ObjectProperty ,
+                                 owl:FunctionalProperty ;
+                        rdfs:domain CPM-Core:ProgressInference ;
+                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor
+CPM-Core:latestEvidenceFor rdf:type owl:ObjectProperty ,
+                                    owl:FunctionalProperty ;
+                           rdfs:domain CPM-Core:ProgressInference ;
+                           rdfs:range [ rdf:type owl:Class ;
+                                        owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                      <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                      <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                                    )
+                                      ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom
+CPM-Core:mapsFrom rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                           )
+                             ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo
+CPM-Core:mapsTo rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                rdfs:range [ rdf:type owl:Class ;
+                             owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                         )
+                           ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures
+CPM-Core:measures rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain CPM-Core:KPI ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                           )
+                             ] ;
+                  rdfs:comment "The entity for which the KPI is calculated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity
+CPM-Core:observesActivity rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf owl:topObjectProperty ;
+                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                          rdfs:range [ rdf:type owl:Class ;
+                                       owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                   )
+                                     ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement
+CPM-Core:observesElement rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf owl:topObjectProperty ;
+                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                         rdfs:range [ rdf:type owl:Class ;
+                                      owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                                    <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                                  )
+                                    ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt
+CPM-Core:occursAt rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo
+CPM-Core:refersTo rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset
+CPM-Core:representsAsset rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf owl:topObjectProperty ;
+                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> ;
+                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel
+CPM-Core:representsPersonnel rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf owl:topObjectProperty ;
+                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> ;
+                             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule
+CPM-Core:representsSchedule rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf owl:topObjectProperty ;
+                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> ;
+                            rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence
+CPM-Core:scheduledPrecedence rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf owl:topObjectProperty ;
+                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite> ;
+                             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                             rdfs:comment "Connects a logical precedence constraint to the schedule dependency instance that materialises it in a specific schedule, preserving dependency type and lag semantics." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod
+CPM-Core:usesInferenceMethod rdf:type owl:ObjectProperty ;
+                             rdfs:domain CPM-Core:ProgressInference ;
+                             rdfs:range CPM-Core:InferenceMethod ;
+                             rdfs:comment "Links a ProgressInference to the InferenceMethod (rule type) used to derive it." .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus
+CPM-Core:acknowledgementStatus rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Core:Alert ;
+                               rdfs:range xsd:boolean ;
+                               rdfs:comment "Boolean flag indicating whether the Alert has been acknowledged by a responsible person/system." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp
+CPM-Core:alertTimestamp rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Core:Alert ;
+                        rdfs:range xsd:dateTime ;
+                        rdfs:comment "Timestamp when an Alert was generated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow
+CPM-Core:assessmentWindow rdf:type owl:DatatypeProperty ;
+                          rdfs:domain [ rdf:type owl:Class ;
+                                        owl:unionOf ( CPM-Core:ProgressInference
+                                                      <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                                      <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                                    )
+                                      ] ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Identifies the monitoring assessment cycle to which an observation or inference relates" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude
+CPM-Core:deviationMagnitude rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Core:Deviation ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp
+CPM-Core:deviationTimestamp rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Core:Deviation ;
+                            rdfs:range xsd:dateTime ;
+                            rdfs:comment "Timestamp when the Deviation was identified or recorded." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit
+CPM-Core:deviationUnit rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Core:Deviation ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Unit used for deviationMagnitude (days, %, m³, etc.)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence
+CPM-Core:inferenceConfidence rdf:type owl:DatatypeProperty ;
+                             rdfs:domain CPM-Core:ProgressInference ;
+                             rdfs:range xsd:decimal ;
+                             rdfs:comment "Numeric confidence (0–1) in a ProgressInference, after considering evidence quality and fusion rules." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp
+CPM-Core:inferenceTimestamp rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Core:ProgressInference ;
+                            rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget
+CPM-Core:kpiTarget rdf:type owl:DatatypeProperty ;
+                   rdfs:domain CPM-Core:KPI ;
+                   rdfs:range xsd:decimal ;
+                   rdfs:comment "get or benchmark value a KPI is expected to reach." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp
+CPM-Core:kpiTimestamp rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Core:KPI ;
+                      rdfs:range xsd:dateTime ;
+                      rdfs:comment "Timestamp when the KPI value was calculated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue
+CPM-Core:kpiValue rdf:type owl:DatatypeProperty ;
+                  rdfs:domain CPM-Core:KPI ;
+                  rdfs:range xsd:decimal ;
+                  rdfs:comment "Current numeric value of a KPI." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage
+CPM-Core:progressPercentage rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Core:ProgressInference ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship
+CPM-Core:usesRelationship rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Core:ProgressInference ;
+                          rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert
+CPM-Core:Alert rdf:type owl:Class ;
+               rdfs:comment "A notification raised to stakeholders when a significant condition occurs (e.g. critical delay, missing inspection, quality issue)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity
+CPM-Core:AlertSeverity rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( CPM-Core:CriticalAlert
+                                                         CPM-Core:InfoAlert
+                                                         CPM-Core:WarningAlert
+                                                       )
+                                           ] ;
+                       rdfs:comment "Enumeration of alert severity levels." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation
+CPM-Core:Deviation rdf:type owl:Class ;
+                   rdfs:comment "Represents a deviation between planned and actual states (schedule, quantity, quality, spatial, resource, dependency)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType
+CPM-Core:DeviationType rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( CPM-Core:DependencyDeviation
+                                                         CPM-Core:DurationDeviation
+                                                         CPM-Core:FinishDeviation
+                                                         CPM-Core:QualityDeviation
+                                                         CPM-Core:QuantityDeviation
+                                                         CPM-Core:ResourceDeviation
+                                                         CPM-Core:SpatialDeviation
+                                                         CPM-Core:StartDeviation
+                                                       )
+                                           ] ;
+                       rdfs:comment "Enumeration of deviation categories." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod
+CPM-Core:InferenceMethod rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:oneOf ( CPM-Core:ActivityProgressRule
+                                                           CPM-Core:ActivityToElementRule
+                                                           CPM-Core:ConservativeDefaultRule
+                                                           CPM-Core:ElementRelationRule
+                                                           CPM-Core:IndustrySequenceRule
+                                                           CPM-Core:MultiActivityCompletionRule
+                                                           CPM-Core:MultiSourceAgreementRule
+                                                           CPM-Core:MultiSourceFusionRule
+                                                           CPM-Core:PrecedenceRule
+                                                           CPM-Core:PrerequisitePendingRule
+                                                           CPM-Core:PrerequisiteSatisfactionRule
+                                                           CPM-Core:SingleSourceRule
+                                                           CPM-Core:TemporalPrecedenceRule
+                                                         )
+                                             ] ;
+                         rdfs:comment "Enumeration of rule / reasoning mechanisms used to derive a ProgressInference." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI
+CPM-Core:KPI rdf:type owl:Class ;
+             rdfs:comment "Performance measurement for project monitoring and decision-making." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference
+CPM-Core:ProgressInference rdf:type owl:Class ;
+                           rdfs:comment "Represents an inferred progress statement derived from evidence and rules." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus
+CPM-Core:ProgressStatus rdf:type owl:Class ;
+                        owl:equivalentClass [ rdf:type owl:Class ;
+                                              owl:oneOf ( CPM-Core:Accepted
+                                                          CPM-Core:Completed
+                                                          CPM-Core:InProgress
+                                                          CPM-Core:NotStarted
+                                                        )
+                                            ] ;
+                        rdfs:comment "Enumeration of progress states for activities or elements." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState
+CPM-Core:ReadinessState rdf:type owl:Class ;
+                        owl:equivalentClass [ rdf:type owl:Class ;
+                                              owl:oneOf ( CPM-Core:AtRisk
+                                                          CPM-Core:Blocked
+                                                          CPM-Core:ReadyToStart
+                                                        )
+                                            ] ;
+                        rdfs:comment "A forward-looking classification indicating whether an activity is ready to proceed, expressing its execution readiness based on prerequisite completion rather than its physical progress or schedule performance." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus
+CPM-Core:ScheduleAdherenceStatus rdf:type owl:Class ;
+                                 owl:equivalentClass [ rdf:type owl:Class ;
+                                                       owl:oneOf ( CPM-Core:AheadOfSchedule
+                                                                   CPM-Core:BehindSchedule
+                                                                   CPM-Core:OnTrack
+                                                                 )
+                                                     ] .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted
+CPM-Core:Accepted rdf:type owl:NamedIndividual ,
+                           CPM-Core:ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule
+CPM-Core:ActivityProgressRule rdf:type owl:NamedIndividual ,
+                                       CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule
+CPM-Core:ActivityToElementRule rdf:type owl:NamedIndividual ,
+                                        CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule
+CPM-Core:AheadOfSchedule rdf:type owl:NamedIndividual ,
+                                  CPM-Core:ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk
+CPM-Core:AtRisk rdf:type owl:NamedIndividual ,
+                         CPM-Core:ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule
+CPM-Core:BehindSchedule rdf:type owl:NamedIndividual ,
+                                 CPM-Core:ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked
+CPM-Core:Blocked rdf:type owl:NamedIndividual ,
+                          CPM-Core:ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed
+CPM-Core:Completed rdf:type owl:NamedIndividual ,
+                            CPM-Core:ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule
+CPM-Core:ConservativeDefaultRule rdf:type owl:NamedIndividual ,
+                                          CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert
+CPM-Core:CriticalAlert rdf:type owl:NamedIndividual ,
+                                CPM-Core:AlertSeverity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation
+CPM-Core:DependencyDeviation rdf:type owl:NamedIndividual ,
+                                      CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation
+CPM-Core:DurationDeviation rdf:type owl:NamedIndividual ,
+                                    CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule
+CPM-Core:ElementRelationRule rdf:type owl:NamedIndividual ,
+                                      CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation
+CPM-Core:FinishDeviation rdf:type owl:NamedIndividual ,
+                                  CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress
+CPM-Core:InProgress rdf:type owl:NamedIndividual ,
+                             CPM-Core:ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule
+CPM-Core:IndustrySequenceRule rdf:type owl:NamedIndividual ,
+                                       CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert
+CPM-Core:InfoAlert rdf:type owl:NamedIndividual ,
+                            CPM-Core:AlertSeverity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule
+CPM-Core:MultiActivityCompletionRule rdf:type owl:NamedIndividual ,
+                                              CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule
+CPM-Core:MultiSourceAgreementRule rdf:type owl:NamedIndividual ,
+                                           CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule
+CPM-Core:MultiSourceFusionRule rdf:type owl:NamedIndividual ,
+                                        CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted
+CPM-Core:NotStarted rdf:type owl:NamedIndividual ,
+                             CPM-Core:ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack
+CPM-Core:OnTrack rdf:type owl:NamedIndividual ,
+                          CPM-Core:ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule
+CPM-Core:PrecedenceRule rdf:type owl:NamedIndividual ,
+                                 CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule
+CPM-Core:PrerequisitePendingRule rdf:type owl:NamedIndividual ,
+                                          CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule
+CPM-Core:PrerequisiteSatisfactionRule rdf:type owl:NamedIndividual ,
+                                               CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation
+CPM-Core:QualityDeviation rdf:type owl:NamedIndividual ,
+                                   CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation
+CPM-Core:QuantityDeviation rdf:type owl:NamedIndividual ,
+                                    CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart
+CPM-Core:ReadyToStart rdf:type owl:NamedIndividual ,
+                               CPM-Core:ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation
+CPM-Core:ResourceDeviation rdf:type owl:NamedIndividual ,
+                                    CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule
+CPM-Core:SingleSourceRule rdf:type owl:NamedIndividual ,
+                                   CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation
+CPM-Core:SpatialDeviation rdf:type owl:NamedIndividual ,
+                                   CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation
+CPM-Core:StartDeviation rdf:type owl:NamedIndividual ,
+                                 CPM-Core:DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule
+CPM-Core:TemporalPrecedenceRule rdf:type owl:NamedIndividual ,
+                                         CPM-Core:InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert
+CPM-Core:WarningAlert rdf:type owl:NamedIndividual ,
+                               CPM-Core:AlertSeverity .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( CPM-Core:Alert
+                CPM-Core:Deviation
+                CPM-Core:KPI
+                CPM-Core:ProgressInference
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( CPM-Core:Accepted
+                        CPM-Core:Completed
+                        CPM-Core:InProgress
+                        CPM-Core:NotStarted
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( CPM-Core:AheadOfSchedule
+                        CPM-Core:BehindSchedule
+                        CPM-Core:OnTrack
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( CPM-Core:AtRisk
+                        CPM-Core:Blocked
+                        CPM-Core:ReadyToStart
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( CPM-Core:CriticalAlert
+                        CPM-Core:InfoAlert
+                        CPM-Core:WarningAlert
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    Ontology metadata (documentation annotations only)
+#################################################################
+
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Core>
+    <http://purl.org/dc/terms/title> "OntoCPM Core module"@en ;
+    <http://purl.org/dc/terms/description> "Core module that brings together the Product, Process, Schedule, Resource and Data modules and defines the progress monitoring concepts: progress inference, progress and readiness states, deviations, alerts and KPIs."@en ;
+    <http://purl.org/dc/terms/creator> "Asha Palihakkara" ;
+    <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" ;
+    <http://purl.org/dc/terms/creator> "Walid Tizani" ;
+    <http://purl.org/dc/terms/creator> "Zigeng Fang" ;
+    <http://purl.org/dc/terms/publisher> "University of Nottingham" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+    <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" ;
+    <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Core" ;
+    <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#" ;
+    <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .

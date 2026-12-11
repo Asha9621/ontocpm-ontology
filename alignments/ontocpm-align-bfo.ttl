@@ -1,0 +1,124 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix obo:   <http://purl.obolibrary.org/obo/> .
+@prefix core:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix data:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+@prefix proc:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@prefix prod:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#> .
+@prefix res:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@prefix sch:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> .
+
+# OntoCPM to BFO 2020 (ISO/IEC 21838-2) and IAO alignment.
+# Key BFO IRIs: BFO_0000015 process; BFO_0000030 object; BFO_0000040 material
+# entity; BFO_0000027 object aggregate; BFO_0000023 role; IAO_0000030
+# information content entity (a generically dependent continuant).
+# Rule of thumb used: physical things are continuants, work is a process,
+# and every record, plan, status value and conclusion is information content.
+# Classes whose members fall under different BFO categories (DataEntity,
+# MonitoringAgent, Resource, Labour, SpatialElement, Trade, SoftwareAgent) are
+# deliberately not mapped logically.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/bfo>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - BFO 2020 / IAO alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Checked for consistency and class satisfiability with HermiT together with the six OntoCPM modules and BFO 2020 (bfo-iso-2020.owl)." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+obo:BFO_0000015 a owl:Class .  obo:BFO_0000030 a owl:Class .  obo:BFO_0000040 a owl:Class .
+obo:BFO_0000027 a owl:Class .  obo:BFO_0000023 a owl:Class .  obo:BFO_0000029 a owl:Class .
+obo:IAO_0000030 a owl:Class ; rdfs:label "information content entity" ;
+    rdfs:subClassOf obo:BFO_0000031 .
+obo:BFO_0000031 a owl:Class .
+obo:BFO_0000057 a owl:ObjectProperty .  obo:BFO_0000117 a owl:ObjectProperty .
+obo:BFO_0000132 a owl:ObjectProperty .  obo:BFO_0000171 a owl:ObjectProperty .
+obo:BFO_0000176 a owl:ObjectProperty .  obo:BFO_0000178 a owl:ObjectProperty .
+obo:IAO_0000136 a owl:ObjectProperty ; rdfs:label "is about" .
+
+# ---------- Processes ----------
+proc:Process        rdfs:subClassOf obo:BFO_0000015 .
+proc:Activity       rdfs:subClassOf obo:BFO_0000015 .
+proc:Phase          rdfs:subClassOf obo:BFO_0000015 .
+data:DataProcessing rdfs:subClassOf obo:BFO_0000015 .
+
+# ---------- Material continuants ----------
+prod:Product        align:closeMatch obo:BFO_0000040 ;
+    rdfs:comment "Only a match: Product includes SpatialElement, whose members (storeys, spaces) are better treated as sites than as material entities." .
+prod:BuildingElement rdfs:subClassOf obo:BFO_0000040 ;
+    rdfs:comment "Material entity rather than object: a building element may be a single object, an assembly or another material entity." .
+prod:SpatialElement align:closeMatch obo:BFO_0000029 ;
+    rdfs:comment "IFC spatial elements mix objects (a building) and sites (a space); only a match is asserted." .
+res:Equipment       rdfs:subClassOf obo:BFO_0000030 .
+res:Material        rdfs:subClassOf obo:BFO_0000040 .
+res:MaterialBatch   rdfs:subClassOf obo:BFO_0000040 .
+res:Crew            rdfs:subClassOf obo:BFO_0000027 .
+res:ProjectPersonnel rdfs:subClassOf obo:BFO_0000030 .
+data:HumanAgent     rdfs:subClassOf obo:BFO_0000030 .
+data:SensorAgent    rdfs:subClassOf obo:BFO_0000030 .
+data:File           rdfs:subClassOf obo:BFO_0000040 ;
+    rdfs:comment "Follows OntoCPM's own model, where File is a subclass of DataCarrier, and DiCon, where File is a material entity: the file is treated as the bearer of information, with DataContent as the information. Drop this axiom if files are to be treated as information content instead." .
+
+# ---------- Roles ----------
+res:Role            rdfs:subClassOf obo:BFO_0000023 .
+
+# ---------- Information content ----------
+core:ProgressInference  rdfs:subClassOf obo:IAO_0000030 .
+core:Deviation          rdfs:subClassOf obo:IAO_0000030 .
+core:KPI                rdfs:subClassOf obo:IAO_0000030 .
+core:Alert              rdfs:subClassOf obo:IAO_0000030 .
+core:InferenceMethod    rdfs:subClassOf obo:IAO_0000030 .
+core:ProgressStatus     rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:comment "Status values are assessments attributed by the system (value specifications), not qualities of the element." .
+core:ScheduleAdherenceStatus rdfs:subClassOf obo:IAO_0000030 .
+core:ReadinessState     rdfs:subClassOf obo:IAO_0000030 .
+core:DeviationType      rdfs:subClassOf obo:IAO_0000030 .
+core:AlertSeverity      rdfs:subClassOf obo:IAO_0000030 .
+proc:Prerequisite       rdfs:subClassOf obo:IAO_0000030 .
+proc:PrerequisiteState  rdfs:subClassOf obo:IAO_0000030 .
+sch:Schedule            rdfs:subClassOf obo:IAO_0000030 .
+sch:ScheduledActivity   rdfs:subClassOf obo:IAO_0000030 ;
+    rdfs:comment "The schedule entry (plan content) that is about an Activity." .
+sch:ActivityDependency  rdfs:subClassOf obo:IAO_0000030 .
+sch:Milestone           rdfs:subClassOf obo:IAO_0000030 .
+sch:DependencyType      rdfs:subClassOf obo:IAO_0000030 .
+sch:ScheduleType        rdfs:subClassOf obo:IAO_0000030 .
+res:ResourceAllocation  rdfs:subClassOf obo:IAO_0000030 .
+res:Trade               align:relatedMatch obo:BFO_0000023 , obo:IAO_0000030 ;
+    rdfs:comment "Left unmapped: a trade can be read as a role, a capability or a classification label, depending on use." .
+data:Evidence           rdfs:subClassOf obo:IAO_0000030 .
+data:DataContent        rdfs:subClassOf obo:IAO_0000030 .
+data:DataContainer      rdfs:subClassOf obo:IAO_0000030 .
+data:DataFusionRecord   rdfs:subClassOf obo:IAO_0000030 .
+data:IdentifierMapping  rdfs:subClassOf obo:IAO_0000030 .
+data:DataContext        rdfs:subClassOf obo:IAO_0000030 .
+data:VersionInformation rdfs:subClassOf obo:IAO_0000030 .
+data:SoftwareAgent      rdfs:comment "Left unmapped: the software specification is information content, but the executing software agent is not; OntoCPM does not separate the two." .
+
+# ---------- Relations ----------
+proc:hasSubActivity   rdfs:subPropertyOf obo:BFO_0000117 .   # has occurrent part
+proc:isSubActivityOf  rdfs:subPropertyOf obo:BFO_0000132 .   # occurrent part of
+prod:hasComponent     rdfs:subPropertyOf obo:BFO_0000178 .   # has continuant part at some time
+prod:isComponentOf    rdfs:subPropertyOf obo:BFO_0000176 .   # continuant part of at some time
+prod:locatedIn        rdfs:subPropertyOf obo:BFO_0000171 .   # located in at some time
+core:constructs       align:relatedMatch obo:BFO_0000057 ;   # has participant at some time
+    rdfs:comment "Only a match: the range of constructs includes SpatialElement, and a space or zone need not participate in the work." .
+core:observesElement  rdfs:subPropertyOf obo:IAO_0000136 .   # is about
+core:observesActivity rdfs:subPropertyOf obo:IAO_0000136 .
+core:inferProgressFor rdfs:subPropertyOf obo:IAO_0000136 .
+core:isReferring      rdfs:subPropertyOf obo:IAO_0000136 .

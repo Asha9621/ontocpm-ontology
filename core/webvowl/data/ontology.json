@@ -1,0 +1,1717 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.semanticweb.org/ashad/ontologies/2025/10/Core", "http://www.w3.org/2002/07/owl", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/2001/XMLSchema", "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule", "http://www.semanticweb.org/ashad/ontologies/2025/8/Product", "http://www.semanticweb.org/ashad/ontologies/2025/10/Data", "http://www.semanticweb.org/ashad/ontologies/2025/8/Process", "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource" ],
+    "title" : {
+      "en" : "OntoCPM Core module"
+    },
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "version" : "1.0.0",
+    "author" : [ "Walid Tizani", "Zigeng Fang", "Carlos Osorio-Sandoval", "Asha Palihakkara" ],
+    "description" : {
+      "en" : "Core module that brings together the Product, Process, Schedule, Resource and Data modules and defines the progress monitoring concepts: progress inference, progress and readiness states, deviations, alerts and KPIs."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Asha Palihakkara",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Walid Tizani",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Carlos Osorio-Sandoval",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Zigeng Fang",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "CPM-Core",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "University of Nottingham",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-07",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.0.0",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "OntoCPM Core module",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "3",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "17",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "18",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "37",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "38",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "40",
+    "type" : "owl:Class"
+  }, {
+    "id" : "44",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "45",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "46",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "48",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "50",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "49",
+    "type" : "owl:Class"
+  }, {
+    "id" : "53",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "39",
+    "type" : "owl:Class"
+  }, {
+    "id" : "55",
+    "type" : "owl:Class"
+  }, {
+    "id" : "43",
+    "type" : "owl:Class"
+  }, {
+    "id" : "56",
+    "type" : "owl:Class"
+  }, {
+    "id" : "64",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "63",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "42",
+    "type" : "owl:Class"
+  }, {
+    "id" : "65",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "68",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "69",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "70",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "58",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "71",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "72",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "73",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "78",
+    "type" : "owl:Class"
+  }, {
+    "id" : "54",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "52",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "62",
+    "type" : "owl:Class"
+  }, {
+    "id" : "83",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "84",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "85",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "60",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "66",
+    "type" : "owl:Class"
+  }, {
+    "id" : "89",
+    "type" : "owl:Class"
+  }, {
+    "id" : "90",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "96",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  }, {
+    "id" : "82",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "77",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "91",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "95",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "94",
+    "type" : "owl:Class"
+  }, {
+    "id" : "110",
+    "type" : "owl:Class"
+  }, {
+    "id" : "81",
+    "type" : "owl:Class"
+  }, {
+    "id" : "47",
+    "type" : "owl:Class"
+  }, {
+    "id" : "79",
+    "type" : "owl:Class"
+  }, {
+    "id" : "16",
+    "type" : "owl:Class"
+  }, {
+    "id" : "15",
+    "type" : "owl:Class"
+  }, {
+    "id" : "5",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "3",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ResourceAllocation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "6"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "17",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "18",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "37",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "instances" : 0,
+    "union" : [ "39", "2", "1" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ScheduleData"
+    },
+    "attributes" : [ "external" ],
+    "id" : "40"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "44",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "45",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "47" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "46"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "48"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "50",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ScheduledActivity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "49"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "53",
+    "label" : {
+      "IRI-based" : "boolean"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "DataFusionRecord"
+    },
+    "attributes" : [ "external" ],
+    "id" : "39"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "KPI"
+    },
+    "comment" : {
+      "undefined" : "Performance measurement for project monitoring and decision-making."
+    },
+    "id" : "55"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "AlertSeverity"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "InfoAlert"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "WarningAlert"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "CriticalAlert"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "Enumeration of alert severity levels."
+    },
+    "id" : "43"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ReadinessState"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "AtRisk"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ReadyToStart"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "Blocked"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "A forward-looking classification indicating whether an activity is ready to proceed, expressing its execution readiness based on prerequisite completion rather than its physical progress or schedule performance."
+    },
+    "id" : "56"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "15", "47", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "64"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "15", "47", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "63"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Alert"
+    },
+    "comment" : {
+      "undefined" : "A notification raised to stakeholders when a significant condition occurs (e.g. critical delay, missing inspection, quality issue)."
+    },
+    "id" : "42"
+  }, {
+    "instances" : 0,
+    "union" : [ "6", "54", "66", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "65"
+  }, {
+    "instances" : 0,
+    "union" : [ "39", "2" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "68"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "47", "66" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "69"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "47", "66" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "70"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "47" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "58"
+  }, {
+    "instances" : 0,
+    "union" : [ "6", "47", "66", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "71"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "72"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "47", "66" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "73"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Evidence"
+    },
+    "attributes" : [ "external" ],
+    "id" : "2"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Process",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PrecedencePrerequisite"
+    },
+    "attributes" : [ "external" ],
+    "id" : "78"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Schedule"
+    },
+    "attributes" : [ "external" ],
+    "id" : "54"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Deviation"
+    },
+    "comment" : {
+      "undefined" : "Represents a deviation between planned and actual states (schedule, quantity, quality, spatial, resource, dependency)."
+    },
+    "id" : "8"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "19",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "52",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "IdentifierMapping"
+    },
+    "attributes" : [ "external" ],
+    "id" : "62"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "83",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "84",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "85",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "60",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Milestone"
+    },
+    "attributes" : [ "external" ],
+    "id" : "66"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ProjectPersonnel"
+    },
+    "attributes" : [ "external" ],
+    "id" : "89"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "VisualCapture"
+    },
+    "attributes" : [ "external" ],
+    "id" : "90"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "DeviationType"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "FinishDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "DurationDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "QuantityDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "StartDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "QualityDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ResourceDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "DependencyDeviation"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "SpatialDeviation"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "Enumeration of deviation categories."
+    },
+    "id" : "9"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ProgressInference"
+    },
+    "comment" : {
+      "undefined" : "Represents an inferred progress statement derived from evidence and rules."
+    },
+    "id" : "1"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SensorLog"
+    },
+    "attributes" : [ "external" ],
+    "id" : "96"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Product"
+    },
+    "attributes" : [ "external" ],
+    "id" : "12"
+  }, {
+    "instances" : 0,
+    "union" : [ "39", "55", "1", "8" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "82"
+  }, {
+    "instances" : 0,
+    "union" : [ "15", "49" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "77"
+  }, {
+    "instances" : 0,
+    "union" : [ "90", "96" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "91"
+  }, {
+    "instances" : 0,
+    "union" : [ "16", "47" ],
+    "attributes" : [ "anonymous", "union" ],
+    "id" : "95"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Model3D"
+    },
+    "attributes" : [ "external" ],
+    "id" : "11"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ScheduleAdherenceStatus"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "OnTrack"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "BehindSchedule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "AheadOfSchedule"
+      }
+    } ],
+    "id" : "94"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Data",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "HumanAgent"
+    },
+    "attributes" : [ "external" ],
+    "id" : "110"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "InferenceMethod"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ActivityToElementRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ElementRelationRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ActivityProgressRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "MultiSourceAgreementRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "PrecedenceRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "PrerequisitePendingRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "ConservativeDefaultRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "MultiSourceFusionRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "TemporalPrecedenceRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "PrerequisiteSatisfactionRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "SingleSourceRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "IndustrySequenceRule"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "MultiActivityCompletionRule"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "Enumeration of rule / reasoning mechanisms used to derive a ProgressInference."
+    },
+    "id" : "81"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "BuildingElement"
+    },
+    "attributes" : [ "external" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ActivityDependency"
+    },
+    "attributes" : [ "external" ],
+    "id" : "79"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SpatialElement"
+    },
+    "attributes" : [ "external" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Process",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Activity"
+    },
+    "attributes" : [ "external" ],
+    "id" : "15"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ProgressStatus"
+    },
+    "individuals" : [ {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "Accepted"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "Completed"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "NotStarted"
+      }
+    }, {
+      "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress",
+      "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+      "labels" : {
+        "IRI-based" : "InProgress"
+      }
+    } ],
+    "comment" : {
+      "undefined" : "Enumeration of progress states for activities or elements."
+    },
+    "id" : "5"
+  } ],
+  "property" : [ {
+    "id" : "0",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "4",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "7",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "10",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "14",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "13",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "41",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "51",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "23",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "57",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "30",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "67",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "74",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "75",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "76",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "24",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "80",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "28",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "21",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "86",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "87",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "88",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "27",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "92",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "93",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "34",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "97",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "98",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "26",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "99",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "20",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "22",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "100",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "101",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "102",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "103",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "104",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "105",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "25",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "106",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "107",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "108",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "109",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "35",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "36",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "111",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "112",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "113",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "32",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "114",
+    "type" : "owl:datatypeProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "2",
+    "label" : {
+      "IRI-based" : "latestEvidence"
+    },
+    "domain" : "1",
+    "attributes" : [ "object", "functional" ],
+    "id" : "0"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "hasObservedStatus"
+    },
+    "domain" : "2",
+    "attributes" : [ "object" ],
+    "id" : "4"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "hasDeviationType"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Specifies the type of deviation: schedule, quantity, spatial, quality, etc."
+    },
+    "attributes" : [ "object" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "representsAsset"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "11",
+    "attributes" : [ "object" ],
+    "id" : "10"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "16",
+    "label" : {
+      "IRI-based" : "occursAt"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "15",
+    "attributes" : [ "object" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#topObjectProperty",
+    "baseIri" : "http://www.w3.org/2002/07/owl",
+    "range" : "19",
+    "label" : {
+      "IRI-based" : "topObjectProperty"
+    },
+    "domain" : "19",
+    "subproperty" : [ "20", "21", "22", "23", "24", "25", "10", "26", "14", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36" ],
+    "attributes" : [ "object", "external" ],
+    "id" : "13"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "43",
+    "label" : {
+      "IRI-based" : "hasSeverity"
+    },
+    "domain" : "42",
+    "comment" : {
+      "undefined" : "Links an Alert to an AlertSeverity level."
+    },
+    "attributes" : [ "object" ],
+    "id" : "41"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "52",
+    "label" : {
+      "IRI-based" : "usesRelationship"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "51"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "54",
+    "label" : {
+      "IRI-based" : "representsSchedule"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "40",
+    "attributes" : [ "object" ],
+    "id" : "23"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "58",
+    "label" : {
+      "IRI-based" : "inferredFromRelated"
+    },
+    "domain" : "1",
+    "attributes" : [ "object" ],
+    "id" : "57"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "60",
+    "label" : {
+      "IRI-based" : "kpiValue"
+    },
+    "domain" : "55",
+    "comment" : {
+      "undefined" : "Current numeric value of a KPI."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "63",
+    "label" : {
+      "IRI-based" : "mapsFrom"
+    },
+    "domain" : "62",
+    "attributes" : [ "object", "functional" ],
+    "id" : "61"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "46",
+    "label" : {
+      "IRI-based" : "observesElement"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "2",
+    "attributes" : [ "object" ],
+    "id" : "30"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "56",
+    "label" : {
+      "IRI-based" : "hasReadinessState"
+    },
+    "domain" : "15",
+    "attributes" : [ "object" ],
+    "id" : "67"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "44",
+    "label" : {
+      "IRI-based" : "deviationTimestamp"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Timestamp when the Deviation was identified or recorded."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "74"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "calculatedFrom"
+    },
+    "domain" : "55",
+    "comment" : {
+      "undefined" : "Links a KPI to the underlying data it is computed from."
+    },
+    "attributes" : [ "object" ],
+    "id" : "75"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "inferenceTimestamp"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "76"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity",
+    "inverse" : "31",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "77",
+    "label" : {
+      "IRI-based" : "allocatedToActivity"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "6",
+    "attributes" : [ "object" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "79",
+    "label" : {
+      "IRI-based" : "scheduledPrecedence"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "78",
+    "comment" : {
+      "undefined" : "Connects a logical precedence constraint to the schedule dependency instance that materialises it in a specific schedule, preserving dependency type and lag semantics."
+    },
+    "attributes" : [ "object" ],
+    "id" : "24"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "81",
+    "label" : {
+      "IRI-based" : "usesInferenceMethod"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links a ProgressInference to the InferenceMethod (rule type) used to derive it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "80"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "69",
+    "label" : {
+      "IRI-based" : "inferProgressFor"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links a ProgressInference to the Activity or BuildingElement whose progress state is being inferred."
+    },
+    "attributes" : [ "object" ],
+    "id" : "28"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "82",
+    "label" : {
+      "IRI-based" : "alertAbout"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "42",
+    "comment" : {
+      "undefined" : "What the alert concerns or was triggered by."
+    },
+    "attributes" : [ "object" ],
+    "id" : "29"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "49",
+    "label" : {
+      "IRI-based" : "refersTo"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "15",
+    "attributes" : [ "object" ],
+    "id" : "21"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "84",
+    "label" : {
+      "IRI-based" : "kpiTarget"
+    },
+    "domain" : "55",
+    "comment" : {
+      "undefined" : "get or benchmark value a KPI is expected to reach."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "86"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "64",
+    "label" : {
+      "IRI-based" : "mapsTo"
+    },
+    "domain" : "62",
+    "attributes" : [ "object", "functional" ],
+    "id" : "87"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "50",
+    "label" : {
+      "IRI-based" : "alertTimestamp"
+    },
+    "domain" : "42",
+    "comment" : {
+      "undefined" : "Timestamp when an Alert was generated."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "88"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "16",
+    "label" : {
+      "IRI-based" : "capturedInLocation"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "91",
+    "attributes" : [ "object" ],
+    "id" : "27"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "18",
+    "label" : {
+      "IRI-based" : "deviationUnit"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "Unit used for deviationMagnitude (days, %, m³, etc.)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "92"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "94",
+    "label" : {
+      "IRI-based" : "hasScheduleStatus"
+    },
+    "domain" : "49",
+    "attributes" : [ "object" ],
+    "id" : "93"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "hasResourceAllocation"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "72",
+    "attributes" : [ "object" ],
+    "id" : "31"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "95",
+    "label" : {
+      "IRI-based" : "constructs"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "15",
+    "attributes" : [ "object" ],
+    "id" : "34"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "17",
+    "label" : {
+      "IRI-based" : "inferenceConfidence"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Numeric confidence (0–1) in a ProgressInference, after considering evidence quality and fusion rules."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "97"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "hasInferredStatus"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Specifies the progress status resulting from the inference."
+    },
+    "attributes" : [ "object", "functional" ],
+    "id" : "98"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "65",
+    "label" : {
+      "IRI-based" : "measures"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "55",
+    "comment" : {
+      "undefined" : "The entity for which the KPI is calculated."
+    },
+    "attributes" : [ "object" ],
+    "id" : "26"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "85",
+    "label" : {
+      "IRI-based" : "progressPercentage"
+    },
+    "domain" : "1",
+    "attributes" : [ "datatype" ],
+    "id" : "99"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "68",
+    "label" : {
+      "IRI-based" : "inferredFrom"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links a ProgressInference to the Evidence or DataFusionRecord it is based on."
+    },
+    "attributes" : [ "object" ],
+    "id" : "20"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "hasModelRepresentation"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "12",
+    "attributes" : [ "object" ],
+    "id" : "22"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "53",
+    "label" : {
+      "IRI-based" : "acknowledgementStatus"
+    },
+    "domain" : "42",
+    "comment" : {
+      "undefined" : "Boolean flag indicating whether the Alert has been acknowledged by a responsible person/system."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "100"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "45",
+    "label" : {
+      "IRI-based" : "deviationMagnitude"
+    },
+    "domain" : "8",
+    "attributes" : [ "datatype" ],
+    "id" : "101"
+  }, {
+    "range" : "1",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "102"
+  }, {
+    "range" : "55",
+    "domain" : "8",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "103"
+  }, {
+    "range" : "1",
+    "domain" : "8",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "104"
+  }, {
+    "range" : "1",
+    "domain" : "55",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "105"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "48",
+    "label" : {
+      "IRI-based" : "observesActivity"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "2",
+    "attributes" : [ "object" ],
+    "id" : "25"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "83",
+    "label" : {
+      "IRI-based" : "kpiTimestamp"
+    },
+    "domain" : "55",
+    "comment" : {
+      "undefined" : "Timestamp when the KPI value was calculated."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "106"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "71",
+    "label" : {
+      "IRI-based" : "hasDeviationIn"
+    },
+    "domain" : "8",
+    "comment" : {
+      "undefined" : "The entity about which the deviation has been detected."
+    },
+    "attributes" : [ "object" ],
+    "id" : "107"
+  }, {
+    "range" : "8",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "108"
+  }, {
+    "range" : "55",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "109"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "89",
+    "label" : {
+      "IRI-based" : "representsPersonnel"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "110",
+    "attributes" : [ "object" ],
+    "id" : "35"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData",
+    "inverse" : "23",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "40",
+    "label" : {
+      "IRI-based" : "hasScheduleData"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "54",
+    "attributes" : [ "object" ],
+    "id" : "36"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "89",
+    "label" : {
+      "IRI-based" : "alertedTo"
+    },
+    "domain" : "42",
+    "comment" : {
+      "undefined" : "Person responsible for responding to the alert."
+    },
+    "attributes" : [ "object" ],
+    "id" : "111"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "70",
+    "label" : {
+      "IRI-based" : "latestEvidenceFor"
+    },
+    "domain" : "1",
+    "attributes" : [ "object", "functional" ],
+    "id" : "112"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "hasProgressStatus"
+    },
+    "domain" : "73",
+    "comment" : {
+      "undefined" : "Assigns the current progress status to any monitored entity."
+    },
+    "attributes" : [ "object" ],
+    "id" : "113"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring",
+    "inverse" : "21",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "isReferring"
+    },
+    "superproperty" : [ "13" ],
+    "domain" : "49",
+    "attributes" : [ "object" ],
+    "id" : "32"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/10/Core",
+    "range" : "37",
+    "label" : {
+      "IRI-based" : "assessmentWindow"
+    },
+    "domain" : "38",
+    "comment" : {
+      "undefined" : "Identifies the monitoring assessment cycle to which an observation or inference relates"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "114"
+  } ]
+}

@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Schedule module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#","name":"OntoCPM Schedule module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#", "dateReleased":"Mon Dec 07 16:42:24 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Schedule module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Schedule module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#ActivityDependency"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">
+         <span>Activity Dependency</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DependencyType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">
+         <span>Dependency Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Milestone"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">
+         <span>Milestone</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Schedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">
+         <span>Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ScheduleType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">
+         <span>Schedule Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ScheduledActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">
+         <span>Scheduled Activity</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#dependsOn"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn">
+         <span>depends On</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasDependency"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency">
+         <span>has Dependency</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasDependencyType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType">
+         <span>has Dependency Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasMilestone"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone">
+         <span>has Milestone</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasScheduleType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType">
+         <span>has Schedule Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasScheduledTask"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask">
+         <span>has Scheduled Task</span>
+      </a>
+   </li>
+   <li>
+      <a href="#milestoneAchievedBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy">
+         <span>milestone Achieved By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#partOfSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule">
+         <span>part Of Schedule</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#actualEndDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate">
+         <span>actual End Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#actualStartDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate">
+         <span>actual Start Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#dependencyId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId">
+         <span>dependency Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isCritical"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical">
+         <span>is Critical</span>
+      </a>
+   </li>
+   <li>
+      <a href="#lagDuration"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration">
+         <span>lag Duration</span>
+      </a>
+   </li>
+   <li>
+      <a href="#milestoneAchievedDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate">
+         <span>milestone Achieved Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#milestonePlannedDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate">
+         <span>milestone Planned Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#plannedEndDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate">
+         <span>planned End Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#plannedStartDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate">
+         <span>planned Start Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduleIssueDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate">
+         <span>schedule Issue Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduleName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName">
+         <span>schedule Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduleVersion"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion">
+         <span>schedule Version</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduledActivityId"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId">
+         <span>scheduled Activity Id</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduledActivityName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName">
+         <span>scheduled Activity Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#scheduledDuration"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration">
+         <span>scheduled Duration</span>
+      </a>
+   </li>
+   <li>
+      <a href="#totalFloat"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat">
+         <span>total Float</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#ActualSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule">
+         <span>Actual Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#BaselineSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule">
+         <span>Baseline Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Finish-Finish"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish">
+         <span>Finish Finish</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Finish-Start"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start">
+         <span>Finish Start</span>
+      </a>
+   </li>
+   <li>
+      <a href="#LookAheadSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule">
+         <span>Look Ahead Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RevisedSchedule"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule">
+         <span>Revised Schedule</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Start-Finish"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish">
+         <span>Start Finish</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Start-Start"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start">
+         <span>Start Start</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Schedule module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates).</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Schedule module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Schedule module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"> <span>Activity Dependency</span> </a></li>
+  <li><a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"> <span>Dependency Type</span> </a></li>
+  <li><a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"> <span>Milestone</span> </a></li>
+  <li><a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"> <span>Schedule</span> </a></li>
+  <li><a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"> <span>Schedule Type</span> </a></li>
+  <li><a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"> <span>Scheduled Activity</span> </a></li>
+ </ul>
+ <div class="entity" id="ActivityDependency">
+  <h3>Activity Dependency<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency</p>
+  <div class="comment">
+   <span class="markdown">Direct dependency between scheduled activities</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#dependencyId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId">dependency Id</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#dependsOn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn">depends On</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType">has Dependency Type</a> <sup class="type-op" title="object property">op</sup>, <a href="#lagDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration">lag Duration</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency">has Dependency</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DependencyType">
+  <h3>Dependency Type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType</p>
+  <div class="comment">
+   <span class="markdown">An enumerated class to indicate the type of precedence relationship.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#Finish-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish">Finish Finish</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Finish-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start">Finish Start</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Start-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish">Start Finish</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Start-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start">Start Start</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasDependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType">has Dependency Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#Finish-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish">Finish Finish</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Finish-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start">Finish Start</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Start-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish">Start Finish</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Start-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start">Start Start</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Milestone">
+  <h3>Milestone<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone</p>
+  <div class="comment">
+   <span class="markdown">A class for important zero-duration events</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#milestoneAchievedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy">milestone Achieved By</a> <sup class="type-op" title="object property">op</sup>, <a href="#milestoneAchievedDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate">milestone Achieved Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#milestonePlannedDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate">milestone Planned Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#partOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule">part Of Schedule</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasMilestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone">has Milestone</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Schedule">
+  <h3>Schedule<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule</p>
+  <div class="comment">
+   <span class="markdown">Represents a project schedule or timeline as a whole.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasMilestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone">has Milestone</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType">has Schedule Type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasScheduledTask" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask">has Scheduled Task</a> <sup class="type-op" title="object property">op</sup>, <a href="#scheduleIssueDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate">schedule Issue Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#scheduleName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName">schedule Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#scheduleVersion" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion">schedule Version</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#partOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule">part Of Schedule</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ScheduleType">
+  <h3>Schedule Type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType</p>
+  <div class="comment">
+   <span class="markdown">Enumeration of schedule categories.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#ActualSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule">Actual Schedule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#BaselineSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule">Baseline Schedule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#LookAheadSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule">Look Ahead Schedule</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#RevisedSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule">Revised Schedule</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType">has Schedule Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#ActualSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule">Actual Schedule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#BaselineSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule">Baseline Schedule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#LookAheadSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule">Look Ahead Schedule</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#RevisedSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule">Revised Schedule</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ScheduledActivity">
+  <h3>Scheduled Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity</p>
+  <div class="comment">
+   <span class="markdown">This class represents occurrence an Activity in the context of a Schedule with its timings.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#actualEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate">actual End Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#actualStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate">actual Start Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency">has Dependency</a> <sup class="type-op" title="object property">op</sup>, <a href="#isCritical" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical">is Critical</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#partOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule">part Of Schedule</a> <sup class="type-op" title="object property">op</sup>, <a href="#plannedEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate">planned End Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#plannedStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate">planned Start Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#scheduledActivityId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId">scheduled Activity Id</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#scheduledActivityName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName">scheduled Activity Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#scheduledDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration">scheduled Duration</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#totalFloat" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat">total Float</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#dependsOn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn">depends On</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasScheduledTask" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask">has Scheduled Task</a> <sup class="type-op" title="object property">op</sup>, <a href="#milestoneAchievedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy">milestone Achieved By</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#dependsOn" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn"> <span>depends On</span> </a></li>
+  <li><a href="#hasDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency"> <span>has Dependency</span> </a></li>
+  <li><a href="#hasDependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType"> <span>has Dependency Type</span> </a></li>
+  <li><a href="#hasMilestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone"> <span>has Milestone</span> </a></li>
+  <li><a href="#hasScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType"> <span>has Schedule Type</span> </a></li>
+  <li><a href="#hasScheduledTask" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask"> <span>has Scheduled Task</span> </a></li>
+  <li><a href="#milestoneAchievedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy"> <span>milestone Achieved By</span> </a></li>
+  <li><a href="#partOfSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule"> <span>part Of Schedule</span> </a></li>
+ </ul>
+ <div class="entity" id="dependsOn">
+  <h3>depends On<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn</p>
+  <div class="comment">
+   <span class="markdown">Links an ActivityDependency to the predecessor ScheduledActivity it depends on.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDependency">
+  <h3>has Dependency<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency</p>
+  <div class="comment">
+   <span class="markdown">Links a ScheduledActivity to an ActivityDependency that expresses one of its predecessors.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDependencyType">
+  <h3>has Dependency Type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType</p>
+  <div class="comment">
+   <span class="markdown">Links an ActivityDependency to a DependencyType individual.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">Dependency Type</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasMilestone">
+  <h3>has Milestone<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone</p>
+  <div class="comment">
+   <span class="markdown">Links a Schedule to its Milestones.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasScheduleType">
+  <h3>has Schedule Type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType</p>
+  <div class="comment">
+   <span class="markdown">Links a Schedule to a ScheduleType individual indicating whether it is baseline, actual, look-ahead, etc.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">Schedule Type</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasScheduledTask">
+  <h3>has Scheduled Task<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask</p>
+  <div class="comment">
+   <span class="markdown">Links a Schedule to the ScheduledActivity instances (tasks) it contains.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="milestoneAchievedBy">
+  <h3>milestone Achieved By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="partOfSchedule">
+  <h3>part Of Schedule<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule</p>
+  <div class="comment">
+   <span class="markdown">Links scheduled item to its schedule.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#actualEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate"> <span>actual End Date</span> </a></li>
+  <li><a href="#actualStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate"> <span>actual Start Date</span> </a></li>
+  <li><a href="#dependencyId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId"> <span>dependency Id</span> </a></li>
+  <li><a href="#isCritical" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical"> <span>is Critical</span> </a></li>
+  <li><a href="#lagDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration"> <span>lag Duration</span> </a></li>
+  <li><a href="#milestoneAchievedDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate"> <span>milestone Achieved Date</span> </a></li>
+  <li><a href="#milestonePlannedDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate"> <span>milestone Planned Date</span> </a></li>
+  <li><a href="#plannedEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate"> <span>planned End Date</span> </a></li>
+  <li><a href="#plannedStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate"> <span>planned Start Date</span> </a></li>
+  <li><a href="#scheduleIssueDate" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate"> <span>schedule Issue Date</span> </a></li>
+  <li><a href="#scheduleName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName"> <span>schedule Name</span> </a></li>
+  <li><a href="#scheduleVersion" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion"> <span>schedule Version</span> </a></li>
+  <li><a href="#scheduledActivityId" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId"> <span>scheduled Activity Id</span> </a></li>
+  <li><a href="#scheduledActivityName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName"> <span>scheduled Activity Name</span> </a></li>
+  <li><a href="#scheduledDuration" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration"> <span>scheduled Duration</span> </a></li>
+  <li><a href="#totalFloat" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat"> <span>total Float</span> </a></li>
+ </ul>
+ <div class="entity" id="actualEndDate">
+  <h3>actual End Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate</p>
+  <div class="comment">
+   <span class="markdown">Actual finish timestamp recorded for the ScheduledActivity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="actualStartDate">
+  <h3>actual Start Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate</p>
+  <div class="comment">
+   <span class="markdown">Actual start timestamp recorded for the ScheduledActivity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="dependencyId">
+  <h3>dependency Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId</p>
+  <div class="comment">
+   <span class="markdown">Identifier used to reference an ActivityDependency, typically mapped from scheduling software.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isCritical">
+  <h3>is Critical<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical</p>
+  <div class="comment">
+   <span class="markdown">Boolean flag on a ScheduledActivity indicating whether it lies on the critical path in a given Schedule.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="lagDuration">
+  <h3>lag Duration<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration</p>
+  <div class="comment">
+   <span class="markdown">Numeric lag associated with an ActivityDependency.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ActivityDependency" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">Activity Dependency</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="milestoneAchievedDate">
+  <h3>milestone Achieved Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate</p>
+  <div class="comment">
+   <span class="markdown">Actual date for a Milestone.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="milestonePlannedDate">
+  <h3>milestone Planned Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate</p>
+  <div class="comment">
+   <span class="markdown">Planned date for a Milestone.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Milestone" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">Milestone</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="plannedEndDate">
+  <h3>planned End Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate</p>
+  <div class="comment">
+   <span class="markdown">Planned finish timestamp of the ScheduledActivity in that Schedule.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="plannedStartDate">
+  <h3>planned Start Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate</p>
+  <div class="comment">
+   <span class="markdown">Planned start timestamp of the ScheduledActivity in that Schedule.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduleIssueDate">
+  <h3>schedule Issue Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate</p>
+  <div class="comment">
+   <span class="markdown">Date a Schedule version was issued or exported.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduleName">
+  <h3>schedule Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName</p>
+  <div class="comment">
+   <span class="markdown">Human-readable name for a Schedule instance.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduleVersion">
+  <h3>schedule Version<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion</p>
+  <div class="comment">
+   <span class="markdown">Human-readable version label for a Schedule instance.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Schedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">Schedule</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduledActivityId">
+  <h3>scheduled Activity Id<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduledActivityName">
+  <h3>scheduled Activity Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="scheduledDuration">
+  <h3>scheduled Duration<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="totalFloat">
+  <h3>total Float<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat</p>
+  <div class="comment">
+   <span class="markdown">Numeric float (typically in days) available for a ScheduledActivity; zero indicates critical.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ScheduledActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">Scheduled Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#ActualSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule"> <span>Actual Schedule</span> </a></li>
+  <li><a href="#BaselineSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule"> <span>Baseline Schedule</span> </a></li>
+  <li><a href="#Finish-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish"> <span>Finish Finish</span> </a></li>
+  <li><a href="#Finish-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start"> <span>Finish Start</span> </a></li>
+  <li><a href="#LookAheadSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule"> <span>Look Ahead Schedule</span> </a></li>
+  <li><a href="#RevisedSchedule" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule"> <span>Revised Schedule</span> </a></li>
+  <li><a href="#Start-Finish" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish"> <span>Start Finish</span> </a></li>
+  <li><a href="#Start-Start" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start"> <span>Start Start</span> </a></li>
+ </ul>
+ <div class="entity" id="ActualSchedule">
+  <h3>Actual Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">Schedule Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="BaselineSchedule">
+  <h3>Baseline Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">Schedule Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Finish-Finish">
+  <h3>Finish Finish<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">Dependency Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Finish-Start">
+  <h3>Finish Start<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">Dependency Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LookAheadSchedule">
+  <h3>Look Ahead Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">Schedule Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RevisedSchedule">
+  <h3>Revised Schedule<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ScheduleType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">Schedule Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Start-Finish">
+  <h3>Start Finish<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">Dependency Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Start-Start">
+  <h3>Start Start<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DependencyType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">Dependency Type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

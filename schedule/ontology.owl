@@ -1,0 +1,624 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#"
+     xml:base="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#">
+        <terms:bibliographicCitation>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</terms:bibliographicCitation>
+        <terms:creator>Asha Palihakkara</terms:creator>
+        <terms:creator>Carlos Osorio-Sandoval</terms:creator>
+        <terms:creator>Walid Tizani</terms:creator>
+        <terms:creator>Zigeng Fang</terms:creator>
+        <terms:description xml:lang="en">The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates).</terms:description>
+        <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-07</terms:modified>
+        <terms:publisher>University of Nottingham</terms:publisher>
+        <terms:title xml:lang="en">OntoCPM Schedule module</terms:title>
+        <vann:preferredNamespacePrefix>CPM-Schedule</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#</vann:preferredNamespaceUri>
+        <rdfs:comment>The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates).</rdfs:comment>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:comment>Links an ActivityDependency to the predecessor ScheduledActivity it depends on.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"/>
+        <rdfs:comment>Links a ScheduledActivity to an ActivityDependency that expresses one of its predecessors.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"/>
+        <rdfs:comment>Links an ActivityDependency to a DependencyType individual.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"/>
+        <rdfs:comment>Links a Schedule to its Milestones.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+        <rdfs:comment>Links a Schedule to a ScheduleType individual indicating whether it is baseline, actual, look-ahead, etc.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:comment>Links a Schedule to the ScheduledActivity instances (tasks) it contains.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:comment>Links scheduled item to its schedule.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Actual finish timestamp recorded for the ScheduledActivity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Actual start timestamp recorded for the ScheduledActivity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Identifier used to reference an ActivityDependency, typically mapped from scheduling software.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Boolean flag on a ScheduledActivity indicating whether it lies on the critical path in a given Schedule.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+        <rdfs:comment>Numeric lag associated with an ActivityDependency.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Actual date for a Milestone.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Planned date for a Milestone.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Planned finish timestamp of the ScheduledActivity in that Schedule.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Planned start timestamp of the ScheduledActivity in that Schedule.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Date a Schedule version was issued or exported.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Human-readable name for a Schedule instance.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Human-readable version label for a Schedule instance.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>Numeric float (typically in days) available for a ScheduledActivity; zero indicates critical.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency">
+        <rdfs:comment>Direct dependency between scheduled activities</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>An enumerated class to indicate the type of precedence relationship.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone">
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity"/>
+        <rdfs:comment>A class for important zero-duration events</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Represents a project schedule or timeline as a whole.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>Enumeration of schedule categories.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity">
+        <rdfs:comment>This class represents occurrence an Activity in the context of a Schedule with its timings.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+

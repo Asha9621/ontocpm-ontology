@@ -1,0 +1,134 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dice:  <https://w3id.org/digitalconstruction/0.5/Entities#> .
+@prefix dicp:  <https://w3id.org/digitalconstruction/0.5/Processes#> .
+@prefix dici:  <https://w3id.org/digitalconstruction/0.5/Information#> .
+@prefix dica:  <https://w3id.org/digitalconstruction/0.5/Agents#> .
+@prefix dicc:  <https://w3id.org/digitalconstruction/0.5/Contexts#> .
+@prefix core:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix data:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+@prefix proc:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@prefix prod:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#> .
+@prefix res:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@prefix sch:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> .
+
+# OntoCPM to DiCon 0.5 (Digital Construction Ontologies, Zheng et al.).
+# Namespaces are the versioned 0.5 IRIs used in the DiCon module files
+# (Entities, Processes, Information, Agents, Contexts). Some DiCon alignment
+# files use unversioned IRIs; check against the version you cite.
+# Subclass and subproperty axioms are used only where DiCon's domain and range
+# fit OntoCPM's; other correspondences are non-entailing
+# annotation matches.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/dicon>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - DiCon 0.5 alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Checked for consistency and class satisfiability with HermiT together with the six OntoCPM modules and the five DiCon 0.5 module files." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+dice:Process a owl:Class .  dice:BuildingObject a owl:Class .  dice:Location a owl:Class .
+dice:Equipment a owl:Class .  dice:Role a owl:Class .  dice:Sensor a owl:Class .
+dice:EntityState a owl:Class .
+dicp:Activity a owl:Class .  dicp:Resource a owl:Class .  dicp:Observation a owl:Class .
+dici:InformationContentEntity a owl:Class .  dici:InformationContainer a owl:Class .
+dici:Dataset a owl:Class .  dici:Linkset a owl:Class .  dici:File a owl:Class .
+dici:Plan a owl:Class .  dici:LookaheadPlan a owl:Class .  dici:MasterPlan a owl:Class .
+dici:PerformanceIndicator a owl:Class .  dici:Notification a owl:Class .
+dici:ExecutionDelay a owl:Class .  dici:PreconditionIssue a owl:Class .
+dici:BuildingInformationModel a owl:Class .  dici:Image a owl:Class .  dici:PointCloud a owl:Class .
+dici:SoftwareApplication a owl:Class .
+dica:Agent a owl:Class .  dica:Person a owl:Class .  dica:Team a owl:Class .
+dicc:Context a owl:Class .
+dicp:hasSubActivity a owl:ObjectProperty .  dicp:isSubActivityOf a owl:ObjectProperty .
+dicp:hasObject a owl:ObjectProperty .  dicp:hasOutputObject a owl:ObjectProperty .
+dicp:hasCondition a owl:ObjectProperty .  dicp:hasAssignedResource a owl:ObjectProperty .
+dici:isAbout a owl:ObjectProperty .  dici:hasPlannedActivity a owl:ObjectProperty .
+dici:isCreatedBy a owl:ObjectProperty .  dicc:hasContext a owl:ObjectProperty .
+dice:locatedIn a owl:ObjectProperty .  dice:hasContinuantPart a owl:ObjectProperty .
+
+# ---------- Process ----------
+proc:Process   rdfs:subClassOf dice:Process .
+proc:Activity  rdfs:subClassOf dicp:Activity ;
+    rdfs:comment "DiCon: an activity is a process intentionally performed by an agent. Construction activities qualify." .
+proc:hasSubActivity  rdfs:subPropertyOf dicp:hasSubActivity .
+proc:isSubActivityOf rdfs:subPropertyOf dicp:isSubActivityOf .
+core:constructs      rdfs:subPropertyOf dicp:hasObject ;
+    align:relatedMatch dicp:hasOutputObject ;
+    rdfs:comment "Mapped to hasObject, not hasOutputObject: OntoCPM links finishing tasks to elements that already exist, so the element is the object acted on, not always an output. This is the task-element granularity issue discussed in the thesis." .
+proc:Prerequisite    align:relatedMatch dici:PreconditionIssue .
+proc:hasPrerequisite align:closeMatch dicp:hasCondition ;
+    rdfs:comment "dicp:hasCondition ranges over DiCon Variables#Constraint, which is not loaded here; only a match is asserted." .
+
+# ---------- Product ----------
+prod:BuildingElement rdfs:subClassOf dice:BuildingObject .
+prod:SpatialElement  align:closeMatch dice:Location .
+prod:locatedIn       align:closeMatch dice:locatedIn .
+prod:hasComponent    align:closeMatch dice:hasContinuantPart .
+
+# ---------- Schedule ----------
+sch:Schedule          rdfs:subClassOf dici:Plan .
+sch:ScheduledActivity rdfs:subClassOf dici:InformationContentEntity .
+sch:hasScheduledTask  align:closeMatch dici:hasPlannedActivity .
+core:isReferring      rdfs:subPropertyOf dici:isAbout .
+# Schedule types are OntoCPM individuals; LookaheadPlan and MasterPlan are DiCon
+# classes, so no direct match is asserted. As a transformation rule: a Schedule
+# with hasScheduleType LookAheadSchedule may be classified as a dici:LookaheadPlan.
+# A baseline schedule is related to, but not necessarily the same as, a master plan.
+
+# ---------- Evidence, inference and records ----------
+data:Evidence          rdfs:subClassOf dici:InformationContentEntity ;
+    align:relatedMatch dicp:Observation ;
+    rdfs:comment "DiCon Observation is the act of observing; OntoCPM Evidence is the resulting record." .
+core:observesElement   rdfs:subPropertyOf dici:isAbout .
+core:observesActivity  rdfs:subPropertyOf dici:isAbout .
+core:ProgressInference rdfs:subClassOf dici:InformationContentEntity .
+core:inferProgressFor  rdfs:subPropertyOf dici:isAbout .
+data:DataFusionRecord  rdfs:subClassOf dici:InformationContentEntity .
+core:ProgressStatus    align:relatedMatch dice:EntityState .
+core:Deviation         rdfs:subClassOf dici:InformationContentEntity ;
+    align:relatedMatch dici:ExecutionDelay .
+core:KPI               rdfs:subClassOf dici:PerformanceIndicator .
+core:Alert             rdfs:subClassOf dici:Notification .
+
+# ---------- Data module ----------
+data:DataContent   rdfs:subClassOf dici:InformationContentEntity .
+data:DataContainer rdfs:subClassOf dici:InformationContainer .
+data:Dataset       rdfs:subClassOf dici:Dataset .
+data:Linkset       rdfs:subClassOf dici:Linkset .
+data:File          rdfs:subClassOf dici:File .
+data:Model3D       align:closeMatch dici:BuildingInformationModel .
+data:VisualCapture align:relatedMatch dici:Image , dici:PointCloud .
+data:DataContext   rdfs:subClassOf dicc:Context .
+data:hasContext    align:closeMatch dicc:hasContext ;
+    rdfs:comment "dicc:hasContext has domain ContextFramework; only a match is asserted." .
+data:capturedBy    align:closeMatch dici:isCreatedBy .
+
+# ---------- Agents and resources ----------
+data:HumanAgent      rdfs:subClassOf dica:Person .
+data:SensorAgent     rdfs:subClassOf dice:Sensor .
+data:MonitoringAgent align:closeMatch dica:Agent ;
+    rdfs:comment "Not a subclass: DiCon agents are material entities, while OntoCPM monitoring agents include software." .
+data:SoftwareAgent   align:closeMatch dici:SoftwareApplication .
+res:Equipment        rdfs:subClassOf dice:Equipment .
+res:Role             rdfs:subClassOf dice:Role .
+res:Crew             rdfs:subClassOf dica:Team .
+res:Resource         align:closeMatch dicp:Resource .
+# ResourceAllocation (a class) has no direct DiCon class. As a transformation:
+# Activity hasResourceAllocation ?a . ?a allocatedResource ?r  =>  Activity dicp:hasAssignedResource ?r .

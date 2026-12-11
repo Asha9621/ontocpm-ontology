@@ -1,0 +1,61 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix void:  <http://rdfs.org/ns/void#> .
+@prefix data:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+
+# OntoCPM to DCAT (W3C DCAT 3) alignment.
+# DCAT describes datasets and how they are distributed; it does not describe
+# the meaning of individual records, so only the Data module is aligned.
+# Properties whose DCAT counterpart has a different domain or value model are
+# given as annotation matches only, to avoid retyping OntoCPM individuals.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/dcat>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - DCAT alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Lets OntoCPM source datasets and link sets be listed in a DCAT catalogue. Checked for consistency with HermiT together with the six OntoCPM modules (DCAT itself not loaded)." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+dcat:Dataset a owl:Class .  dcat:Distribution a owl:Class .  dcat:DataService a owl:Class .
+dcat:Resource a owl:Class .  void:Linkset a owl:Class .
+
+# ---------- Classes ----------
+data:Dataset  rdfs:subClassOf dcat:Dataset .
+data:Linkset  rdfs:subClassOf dcat:Dataset ;
+    align:closeMatch void:Linkset ;
+    rdfs:comment "A set of links between datasets (for example activity-element links) is itself a dataset, as in VoID." .
+data:File     align:relatedMatch dcat:Distribution ;
+    rdfs:comment "Only a match: an OntoCPM File is any stored file (photo, PDF, IFC); a DCAT distribution is specifically a representation through which a dataset is made available. A narrower class (for example DatasetDistributionFile) could be made a subclass of dcat:Distribution." .
+data:DataContainer align:relatedMatch dcat:Resource .
+data:DataSource    align:relatedMatch dcat:DataService ;
+    rdfs:comment "The system a dataset comes from (scanner pipeline, event log, scheduling software)." .
+data:DataStream    align:relatedMatch dcat:DataService .
+
+# ---------- Properties (matches only) ----------
+data:storedAsFile     align:relatedMatch dcat:distribution ;
+    rdfs:comment "dcat:distribution has domain dcat:Dataset; OntoCPM uses this link from data content, so only a match is asserted." .
+data:fileFormat       align:relatedMatch dcat:mediaType , dct:format .
+data:datasetName      align:closeMatch dct:title .
+data:creationDate     align:closeMatch dct:created .
+data:versionNumber    align:relatedMatch dcat:version .
+data:spatialCoverage  align:relatedMatch dct:spatial .
+data:collectionStartDate align:relatedMatch dcat:startDate .
+data:collectionEndDate   align:relatedMatch dcat:endDate .
+data:hasVersionInformation align:relatedMatch dcat:hasVersion .

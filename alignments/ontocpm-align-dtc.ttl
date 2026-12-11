@@ -1,0 +1,101 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dtc:   <https://dtc-ontology.cms.ed.tum.de/ontology#> .
+@prefix core:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix proc:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@prefix prod:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#> .
+@prefix res:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@prefix sch:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> .
+
+# OntoCPM to DTC (Digital Twin Construction ontology, TUM; release modified
+# 2023-11). Term names verified against the published ontology.ttl.
+# DTC and OntoCPM's Product module both import BOT 0.3.2 and the BEO building
+# element vocabulary, so OntoCPM BuildingElement (equivalent to
+# beo:BuildingElement and a subclass of bot:Element in the Product module) is
+# already a valid target of dtc:hasTarget and dtc:progress. No product mapping
+# is needed.
+#
+# DTC separates planned processes (WorkPackage, Activity, Task) from executed
+# ones (Construction, Operation, Action). OntoCPM's Activity is the work being
+# assessed, neither purely planned nor executed, so it is placed under
+# dtc:Process with a closeMatch to dtc:Activity. DTC's Task and Action (one
+# step for one element) correspond to the ActivityElementExecution pattern
+# proposed as future work.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/dtc>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - DTC alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Checked for consistency with HermiT together with the six OntoCPM modules (DTC itself not loaded)." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+dtc:Process a owl:Class .  dtc:Activity a owl:Class .  dtc:Task a owl:Class .  dtc:Action a owl:Class .
+dtc:ConstructionSchedule a owl:Class .  dtc:Precondition a owl:Class .
+dtc:ProcessPrecondition a owl:Class .  dtc:Resource a owl:Class .  dtc:ResourceAssignment a owl:Class .
+dtc:WorkingZone a owl:Class .  dtc:Defect a owl:Class .
+dtc:AsPlannedWorkerCrew a owl:Class .  dtc:AsPlannedEquipment a owl:Class .  dtc:AsPlannedMaterial a owl:Class .
+dtc:hasPrecondition a owl:ObjectProperty .  dtc:requiresProcess a owl:ObjectProperty .
+dtc:hasSubprocess a owl:ObjectProperty .  dtc:hasSequenceType a owl:ObjectProperty .
+dtc:hasStatusType a owl:ObjectProperty .  dtc:hasTarget a owl:ObjectProperty .
+dtc:progress a owl:DatatypeProperty .  dtc:startTime a owl:DatatypeProperty .  dtc:endTime a owl:DatatypeProperty .
+
+# ---------- Process ----------
+proc:Activity rdfs:subClassOf dtc:Process ;
+    align:closeMatch dtc:Activity ;
+    align:relatedMatch dtc:Task , dtc:Action .
+proc:hasSubActivity rdfs:subPropertyOf dtc:hasSubprocess .
+core:constructs     align:relatedMatch dtc:hasTarget ;
+    rdfs:comment "dtc:hasTarget links a task to the element that results from its completion (one element each); OntoCPM constructs links an activity to many elements, including elements it only works on." .
+
+# ---------- Prerequisites ----------
+proc:Prerequisite           rdfs:subClassOf dtc:Precondition .
+proc:PrecedencePrerequisite rdfs:subClassOf dtc:ProcessPrecondition .
+proc:hasPrerequisite        rdfs:subPropertyOf dtc:hasPrecondition .
+proc:precedenceFromActivity rdfs:subPropertyOf dtc:requiresProcess .
+sch:hasDependencyType       align:relatedMatch dtc:hasSequenceType ;
+    rdfs:comment "DTC puts the sequence type on the precondition; OntoCPM puts it on the schedule dependency." .
+sch:Finish-Start  align:closeMatch dtc:EndStart .
+sch:Start-Start   align:closeMatch dtc:StartStart .
+sch:Finish-Finish align:closeMatch dtc:EndEnd .
+sch:Start-Finish  align:closeMatch dtc:StartEnd .
+
+# ---------- Status and progress ----------
+core:hasProgressStatus  align:relatedMatch dtc:hasStatusType .
+core:Completed  align:closeMatch dtc:Finished .
+core:InProgress align:closeMatch dtc:InWork .
+core:NotStarted align:closeMatch dtc:NotStarted .
+core:progressPercentage align:relatedMatch dtc:progress ;
+    rdfs:comment "DTC stores progress as a value on the element. OntoCPM stores conclusions as reified inference records with evidence, method, confidence and window." .
+core:Deviation  align:relatedMatch dtc:Defect ;
+    rdfs:comment "Kept as a weak match because DTC defines Defect as 'A damage, violation of a regulation or any sort of deviation from the plan'. OntoCPM deviations cover only the last part." .
+
+# ---------- Schedule ----------
+sch:Schedule         align:closeMatch dtc:ConstructionSchedule .
+sch:plannedStartDate align:relatedMatch dtc:startTime .
+sch:plannedEndDate   align:relatedMatch dtc:endTime .
+sch:actualStartDate  align:relatedMatch dtc:startTime .
+sch:actualEndDate    align:relatedMatch dtc:endTime .
+
+# ---------- Resources and location ----------
+res:Resource           rdfs:subClassOf dtc:Resource .
+res:ResourceAllocation align:closeMatch dtc:ResourceAssignment .
+res:Crew               align:relatedMatch dtc:AsPlannedWorkerCrew .
+res:Equipment          align:relatedMatch dtc:AsPlannedEquipment .
+res:Material           align:relatedMatch dtc:AsPlannedMaterial .
+prod:SpatialElement    align:relatedMatch dtc:WorkingZone .

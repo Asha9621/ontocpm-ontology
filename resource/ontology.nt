@@ -1,0 +1,301 @@
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/creator> "Asha Palihakkara" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/creator> "Walid Tizani" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/creator> "Zigeng Fang" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/description> "Defines resources associated with a construction project."@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/publisher> "University of Nottingham" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/dc/terms/title> "OntoCPM Resource module"@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Resource" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://www.w3.org/2000/01/rdf-schema#comment> "Defines resources associated with a construction project." .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Links the allocation to the resource being allocated." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf> <http://www.w3.org/2000/01/rdf-schema#comment> "Material batch is of specific material type." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> <http://www.w3.org/2000/01/rdf-schema#comment> "This lists the individual members of a crew." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#unionOf> _:genid3 .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid2 .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> <http://www.w3.org/2000/01/rdf-schema#comment> "This shows to what crew the each labourer belongs to." .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration> <http://www.w3.org/2000/01/rdf-schema#comment> "Duration resource is needed." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates how many units of the resource are allocated to the task." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Availability of material at site." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate> <http://www.w3.org/2000/01/rdf-schema#comment> "The date this batch was delivered or available." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity of material in that batch." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "The unit of measure for the batch" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity> <http://www.w3.org/2000/01/rdf-schema#comment> "capacity of equipment" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Measuring unit for the capacity of the equipment." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize> <http://www.w3.org/2000/01/rdf-schema#comment> "The number of labourers in the crew" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType> <http://www.w3.org/2000/01/rdf-schema#comment> "Type of the crew involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName> <http://www.w3.org/2000/01/rdf-schema#comment> "Name of the Equipment Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType> <http://www.w3.org/2000/01/rdf-schema#comment> "Type of the Equipment Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName> <http://www.w3.org/2000/01/rdf-schema#comment> "Name of the Material Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity of the Material Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType> <http://www.w3.org/2000/01/rdf-schema#comment> "Type classification of the Material Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId> <http://www.w3.org/2000/01/rdf-schema#comment> "An identifier for a certain resource." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity of the Resource Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit> <http://www.w3.org/2000/01/rdf-schema#comment> "Unit of measurement of the Resource Involved." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName> <http://www.w3.org/2000/01/rdf-schema#comment> "Human-readable name of a role" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName> <http://www.w3.org/2000/01/rdf-schema#comment> "Human-readable name of a trade" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> <http://www.w3.org/2000/01/rdf-schema#comment> "Represent a team or group of workers that commonly work together" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> <http://www.w3.org/2000/01/rdf-schema#comment> "A subclass of Resource for any machinery or equipment used in construction" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents an individual worker as a resource unit. These are filed workers." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> <http://www.w3.org/2000/01/rdf-schema#comment> "Represent different types of construction materials." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> <http://www.w3.org/2000/01/rdf-schema#comment> "A subclass of Resource representing a quantity of material or a batch delivery." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> <http://www.w3.org/2000/01/rdf-schema#comment> "A subclass of Resource for human individuals who are part of the project in a professional capacity" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents management staff within the project" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> <http://www.w3.org/2000/01/rdf-schema#comment> "A high-level class representing any resource entity associated with construction projects." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents the allocation of resources to an activity." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> <http://www.w3.org/2000/01/rdf-schema#comment> "Defines roles played by ProjectPersonnel such as construction manager, structural engineer etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> <http://www.w3.org/2000/01/rdf-schema#comment> "Different trades involve in a construction project such as Eletricians, Carpenters, etc." .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

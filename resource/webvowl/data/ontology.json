@@ -1,0 +1,910 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/2001/XMLSchema", "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource" ],
+    "title" : {
+      "en" : "OntoCPM Resource module"
+    },
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#",
+    "version" : "1.0.0",
+    "author" : [ "Walid Tizani", "Zigeng Fang", "Carlos Osorio-Sandoval", "Asha Palihakkara" ],
+    "description" : {
+      "en" : "Defines resources associated with a construction project."
+    },
+    "comments" : {
+      "undefined" : "Defines resources associated with a construction project."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Asha Palihakkara",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Carlos Osorio-Sandoval",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Walid Tizani",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Zigeng Fang",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "CPM-Resource",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-07",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "University of Nottingham",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.0.0",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "OntoCPM Resource module",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "18",
+    "type" : "owl:Class"
+  }, {
+    "id" : "30",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "31",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "32",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "34",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "37",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "40",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "41",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "39",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "3",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "27",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "21",
+    "type" : "owl:Class"
+  }, {
+    "id" : "46",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "10",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "48",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "15",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "23",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "5",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "49",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "50",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "52",
+    "type" : "owl:unionOf"
+  }, {
+    "id" : "53",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "7",
+    "type" : "owl:Class"
+  }, {
+    "id" : "44",
+    "type" : "owl:Class"
+  }, {
+    "id" : "36",
+    "type" : "owl:Class"
+  }, {
+    "id" : "14",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ResourceAllocation"
+    },
+    "comment" : {
+      "undefined" : "Represents the allocation of resources to an activity."
+    },
+    "id" : "0"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ProjectPersonnel"
+    },
+    "comment" : {
+      "undefined" : "Represents management staff within the project"
+    },
+    "id" : "6",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Equipment"
+    },
+    "comment" : {
+      "undefined" : "A subclass of Resource for any machinery or equipment used in construction"
+    },
+    "id" : "2",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "19",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Material"
+    },
+    "subClasses" : [ "14" ],
+    "comment" : {
+      "undefined" : "Represent different types of construction materials."
+    },
+    "id" : "18",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "30",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "31",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "32",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "34",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "37",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "40",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "41",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "39",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "3",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "27",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Labour"
+    },
+    "comment" : {
+      "undefined" : "Represents an individual worker as a resource unit. These are filed workers."
+    },
+    "id" : "21",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "46",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "10",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "48",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "15",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "23",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "5",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "49",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "50",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "instances" : 0,
+    "union" : [ "21", "12" ],
+    "attributes" : [ "union", "anonymous" ],
+    "id" : "52"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "53",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Resource"
+    },
+    "subClasses" : [ "18", "21", "12", "2", "6" ],
+    "comment" : {
+      "undefined" : "A high-level class representing any resource entity associated with construction projects."
+    },
+    "id" : "7"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Role"
+    },
+    "comment" : {
+      "undefined" : "Defines roles played by ProjectPersonnel such as construction manager, structural engineer etc."
+    },
+    "id" : "44"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Trade"
+    },
+    "comment" : {
+      "undefined" : "Different trades involve in a construction project such as Eletricians, Carpenters, etc."
+    },
+    "id" : "36"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MaterialBatch"
+    },
+    "comment" : {
+      "undefined" : "A subclass of Resource representing a quantity of material or a batch delivery."
+    },
+    "id" : "14",
+    "superClasses" : [ "18" ]
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Crew"
+    },
+    "comment" : {
+      "undefined" : "Represent a team or group of workers that commonly work together"
+    },
+    "id" : "12",
+    "superClasses" : [ "7" ]
+  } ],
+  "property" : [ {
+    "id" : "1",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "4",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "8",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "9",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "11",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "13",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "16",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "17",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "20",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "22",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "24",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "25",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "26",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "28",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "35",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "38",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "42",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "43",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "45",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "47",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "51",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "54",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "55",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "56",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "57",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "58",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "60",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "62",
+    "type" : "owl:datatypeProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "equipmentType"
+    },
+    "domain" : "2",
+    "comment" : {
+      "undefined" : "Type of the Equipment Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "1"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "5",
+    "label" : {
+      "IRI-based" : "capacity"
+    },
+    "domain" : "2",
+    "comment" : {
+      "undefined" : "capacity of equipment"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "4"
+  }, {
+    "range" : "7",
+    "domain" : "2",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "8"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "10",
+    "label" : {
+      "IRI-based" : "availableQuantity"
+    },
+    "domain" : "7",
+    "comment" : {
+      "undefined" : "Availability of material at site."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "9"
+  }, {
+    "range" : "7",
+    "domain" : "12",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "11"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "batchSize"
+    },
+    "domain" : "14",
+    "comment" : {
+      "undefined" : "Quantity of material in that batch."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "13"
+  }, {
+    "range" : "7",
+    "domain" : "6",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "16"
+  }, {
+    "range" : "18",
+    "domain" : "14",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "17"
+  }, {
+    "range" : "7",
+    "domain" : "21",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "20"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "batchUnit"
+    },
+    "domain" : "14",
+    "comment" : {
+      "undefined" : "The unit of measure for the batch"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "22"
+  }, {
+    "range" : "7",
+    "domain" : "18",
+    "attributes" : [ "object", "anonymous" ],
+    "id" : "24"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "isMemberOf"
+    },
+    "domain" : "21",
+    "comment" : {
+      "undefined" : "This shows to what crew the each labourer belongs to."
+    },
+    "attributes" : [ "object" ],
+    "id" : "25"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "27",
+    "label" : {
+      "IRI-based" : "equipmentName"
+    },
+    "domain" : "2",
+    "comment" : {
+      "undefined" : "Name of the Equipment Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "26"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "18",
+    "label" : {
+      "IRI-based" : "batchOf"
+    },
+    "domain" : "14",
+    "comment" : {
+      "undefined" : "Material batch is of specific material type."
+    },
+    "attributes" : [ "object" ],
+    "id" : "28"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "7",
+    "label" : {
+      "IRI-based" : "allocatedResource"
+    },
+    "domain" : "0",
+    "comment" : {
+      "undefined" : "Links the allocation to the resource being allocated."
+    },
+    "attributes" : [ "object" ],
+    "id" : "29"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "31",
+    "label" : {
+      "IRI-based" : "resourceQuantity"
+    },
+    "domain" : "7",
+    "comment" : {
+      "undefined" : "Quantity of the Resource Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "19",
+    "label" : {
+      "IRI-based" : "tradeName"
+    },
+    "domain" : "36",
+    "comment" : {
+      "undefined" : "Human-readable name of a trade"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "35"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "crewType"
+    },
+    "domain" : "12",
+    "comment" : {
+      "undefined" : "Type of the crew involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "41",
+    "label" : {
+      "IRI-based" : "materialType"
+    },
+    "domain" : "18",
+    "comment" : {
+      "undefined" : "Type classification of the Material Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "42"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "32",
+    "label" : {
+      "IRI-based" : "roleName"
+    },
+    "domain" : "44",
+    "comment" : {
+      "undefined" : "Human-readable name of a role"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "43"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "34",
+    "label" : {
+      "IRI-based" : "materialQuantity"
+    },
+    "domain" : "18",
+    "comment" : {
+      "undefined" : "Quantity of the Material Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "45"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "40",
+    "label" : {
+      "IRI-based" : "resourceId"
+    },
+    "domain" : "7",
+    "comment" : {
+      "undefined" : "An identifier for a certain resource."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "48",
+    "label" : {
+      "IRI-based" : "batchDeliveryDate"
+    },
+    "domain" : "14",
+    "comment" : {
+      "undefined" : "The date this batch was delivered or available."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "51"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "30",
+    "label" : {
+      "IRI-based" : "resourceUnit"
+    },
+    "domain" : "7",
+    "comment" : {
+      "undefined" : "Unit of measurement of the Resource Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "54"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember",
+    "inverse" : "25",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "21",
+    "label" : {
+      "IRI-based" : "hasMember"
+    },
+    "domain" : "12",
+    "comment" : {
+      "undefined" : "This lists the individual members of a crew."
+    },
+    "attributes" : [ "object" ],
+    "id" : "55"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "53",
+    "label" : {
+      "IRI-based" : "allocatedDuration"
+    },
+    "domain" : "0",
+    "comment" : {
+      "undefined" : "Duration resource is needed."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "56"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "44",
+    "label" : {
+      "IRI-based" : "hasRole"
+    },
+    "domain" : "6",
+    "attributes" : [ "object" ],
+    "id" : "57"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "49",
+    "label" : {
+      "IRI-based" : "capacityUnit"
+    },
+    "domain" : "2",
+    "comment" : {
+      "undefined" : "Measuring unit for the capacity of the equipment."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "58"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "37",
+    "label" : {
+      "IRI-based" : "materialName"
+    },
+    "domain" : "18",
+    "comment" : {
+      "undefined" : "Name of the Material Involved."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "36",
+    "label" : {
+      "IRI-based" : "hasTrade"
+    },
+    "domain" : "52",
+    "attributes" : [ "object" ],
+    "id" : "60"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "50",
+    "label" : {
+      "IRI-based" : "crewSize"
+    },
+    "domain" : "12",
+    "comment" : {
+      "undefined" : "The number of labourers in the crew"
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "61"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource",
+    "range" : "46",
+    "label" : {
+      "IRI-based" : "allocatedQuantity"
+    },
+    "domain" : "0",
+    "comment" : {
+      "undefined" : "Indicates how many units of the resource are allocated to the task."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "62"
+  } ]
+}

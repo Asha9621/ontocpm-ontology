@@ -1,0 +1,611 @@
+@prefix : <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix CPM-Data: <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+@base <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> rdf:type owl:Ontology ;
+                                                             rdfs:comment "This module focuses on how data is captured, stored, organised, and linked across systems." .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy
+CPM-Data:capturedBy rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Data:DataContent ;
+                    rdfs:range CPM-Data:MonitoringAgent .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom
+CPM-Data:derivedFrom rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdf:type owl:TransitiveProperty ;
+                     rdfs:domain CPM-Data:DataContent ;
+                     rdfs:range CPM-Data:DataContent ;
+                     rdfs:comment "Indicates that one content object is derived from another." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem
+CPM-Data:fromSystem rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Data:IdentifierMapping ;
+                    rdfs:range CPM-Data:DataSource .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom
+CPM-Data:fusesDataFrom rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain CPM-Data:DataFusionRecord ;
+                       rdfs:range CPM-Data:Evidence .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent
+CPM-Data:hasContent rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Data:Evidence ;
+                    rdfs:range CPM-Data:DataContent .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext
+CPM-Data:hasContext rdf:type owl:ObjectProperty ;
+                    rdfs:domain [ rdf:type owl:Class ;
+                                  owl:unionOf ( CPM-Data:DataContent
+                                                CPM-Data:DataFusionRecord
+                                                CPM-Data:Dataset
+                                                CPM-Data:Evidence
+                                              )
+                                ] ;
+                    rdfs:range CPM-Data:DataContext .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource
+CPM-Data:hasDataSource rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain CPM-Data:DataContent ;
+                       rdfs:range CPM-Data:DataSource .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping
+CPM-Data:hasMapping rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Data:Linkset ;
+                    rdfs:range CPM-Data:IdentifierMapping .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation
+CPM-Data:hasVersionInformation rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain CPM-Data:File ;
+                               rdfs:range CPM-Data:VersionInformation .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes
+CPM-Data:includes rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain CPM-Data:DataContainer ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( CPM-Data:DataContent
+                                             CPM-Data:IdentifierMapping
+                                           )
+                             ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed
+CPM-Data:isProcessed rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain CPM-Data:DataContent ;
+                     rdfs:range CPM-Data:DataProcessing .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence
+CPM-Data:producesEvidence rdf:type owl:ObjectProperty ;
+                          rdfs:domain CPM-Data:DataProcessing ;
+                          rdfs:range CPM-Data:Evidence .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor
+CPM-Data:responsibleFor rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf owl:topObjectProperty ;
+                        rdfs:domain CPM-Data:MonitoringAgent ;
+                        rdfs:range CPM-Data:DataSource .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile
+CPM-Data:storedAsFile rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf owl:topObjectProperty ;
+                      rdfs:domain CPM-Data:DataContent ;
+                      rdfs:range CPM-Data:File .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia
+CPM-Data:streamedVia rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain CPM-Data:DataContent ;
+                     rdfs:range CPM-Data:DataStream .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy
+CPM-Data:supersededBy rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf owl:topObjectProperty ;
+                      owl:inverseOf CPM-Data:supersedes ;
+                      rdfs:domain CPM-Data:File ;
+                      rdfs:range CPM-Data:File .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes
+CPM-Data:supersedes rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain CPM-Data:File ;
+                    rdfs:range CPM-Data:File .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem
+CPM-Data:toSystem rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain CPM-Data:IdentifierMapping ;
+                  rdfs:range CPM-Data:DataSource .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor
+CPM-Data:versionAuthor rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain CPM-Data:VersionInformation ;
+                       rdfs:range CPM-Data:MonitoringAgent .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author
+CPM-Data:author rdf:type owl:DatatypeProperty ;
+                rdfs:domain CPM-Data:File ;
+                rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp
+CPM-Data:captureTimestamp rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Data:DataContent ;
+                          rdfs:range xsd:dateTime ;
+                          rdfs:comment "When the underlying content was captured/produced" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate
+CPM-Data:collectionEndDate rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Data:Dataset ;
+                           rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate
+CPM-Data:collectionStartDate rdf:type owl:DatatypeProperty ;
+                             rdfs:domain CPM-Data:Dataset ;
+                             rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore
+CPM-Data:confidenceScore rdf:type owl:DatatypeProperty ;
+                         rdfs:domain [ rdf:type owl:Class ;
+                                       owl:unionOf ( CPM-Data:DataFusionRecord
+                                                     CPM-Data:Evidence
+                                                   )
+                                     ] ;
+                         rdfs:range xsd:decimal ;
+                         rdfs:comment "Numeric confidence value (0–1) expressing how reliable an Evidence item or DataFusionRecord is considered." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected
+CPM-Data:conflictDetected rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Data:DataFusionRecord ;
+                          rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod
+CPM-Data:conflictResolutionMethod rdf:type owl:DatatypeProperty ;
+                                  rdfs:domain CPM-Data:DataFusionRecord ;
+                                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription
+CPM-Data:contentDescription rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Data:DataContent ;
+                            rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate
+CPM-Data:creationDate rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Data:File ;
+                      rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore
+CPM-Data:dataQualityScore rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Data:DataSource ;
+                          rdfs:range xsd:decimal ;
+                          rdfs:comment "Numeric confidence value (0–1) expressing how reliable an DataSource is considered." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName
+CPM-Data:datasetName rdf:type owl:DatatypeProperty ;
+                     rdfs:domain CPM-Data:Dataset ;
+                     rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp
+CPM-Data:evidenceTimestamp rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Data:Evidence ;
+                           rdfs:range xsd:dateTime ;
+                           rdfs:comment "When the evidence record was entered into the system" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat
+CPM-Data:fileFormat rdf:type owl:DatatypeProperty ;
+                    rdfs:domain CPM-Data:File ;
+                    rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName
+CPM-Data:fileName rdf:type owl:DatatypeProperty ;
+                  rdfs:domain CPM-Data:File ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize
+CPM-Data:fileSize rdf:type owl:DatatypeProperty ;
+                  rdfs:domain CPM-Data:File ;
+                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier
+CPM-Data:fromIdentifier rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Data:IdentifierMapping ;
+                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage
+CPM-Data:fusedPercentage rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Data:DataFusionRecord ;
+                         rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm
+CPM-Data:fusionAlgorithm rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Data:DataFusionRecord ;
+                         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp
+CPM-Data:fusionTimestamp rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Data:DataFusionRecord ;
+                         rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence
+CPM-Data:mappingConfidence rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Data:IdentifierMapping ;
+                           rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod
+CPM-Data:mappingMethod rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Data:IdentifierMapping ;
+                       rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage
+CPM-Data:observedPercentage rdf:type owl:DatatypeProperty ;
+                            rdfs:domain CPM-Data:Evidence ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm
+CPM-Data:processingAlgorithm rdf:type owl:DatatypeProperty ;
+                             rdfs:domain CPM-Data:DataProcessing ;
+                             rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol
+CPM-Data:protocol rdf:type owl:DatatypeProperty ;
+                  rdfs:domain CPM-Data:DataStream ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate
+CPM-Data:samplingRate rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Data:DataStream ;
+                      rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation
+CPM-Data:sourceLocation rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Data:DataSource ;
+                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem
+CPM-Data:sourceSystem rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Data:DataSource ;
+                      rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage
+CPM-Data:spatialCoverage rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Data:Evidence ;
+                         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd
+CPM-Data:temporalValidityEnd rdf:type owl:DatatypeProperty ;
+                             rdfs:domain CPM-Data:Evidence ;
+                             rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart
+CPM-Data:temporalValidityStart rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Data:Evidence ;
+                               rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier
+CPM-Data:toIdentifier rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Data:IdentifierMapping ;
+                      rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment
+CPM-Data:versionComment rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Data:VersionInformation ;
+                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate
+CPM-Data:versionDate rdf:type owl:DatatypeProperty ;
+                     rdfs:domain CPM-Data:VersionInformation ;
+                     rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber
+CPM-Data:versionNumber rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Data:VersionInformation ;
+                       rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent
+CPM-Data:AutomatedAgent rdf:type owl:Class ;
+                        rdfs:subClassOf CPM-Data:MonitoringAgent ;
+                        rdfs:comment "Non human agents such as software systems." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier
+CPM-Data:DataCarrier rdf:type owl:Class ;
+                     rdfs:subClassOf CPM-Data:DataEntity ;
+                     rdfs:comment "Represents technical carriers of data." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer
+CPM-Data:DataContainer rdf:type owl:Class ;
+                       rdfs:subClassOf CPM-Data:DataEntity ;
+                       rdfs:comment "Represents organizational structures for data, not the data itself." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent
+CPM-Data:DataContent rdf:type owl:Class ;
+                     rdfs:subClassOf CPM-Data:DataEntity ;
+                     rdfs:comment "Represents the information objects captured about the project. Each DataContent instance can be stored as files, streamed, and linked to sources." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext
+CPM-Data:DataContext rdf:type owl:Class ;
+                     owl:equivalentClass [ rdf:type owl:Class ;
+                                           owl:oneOf ( CPM-Data:AsBuiltContext
+                                                       CPM-Data:LookAheadContext
+                                                       CPM-Data:MonitoringContext
+                                                       CPM-Data:PlanningContext
+                                                     )
+                                         ] ;
+                     rdfs:subClassOf CPM-Data:DataEntity ;
+                     rdfs:comment "Enumerated class representing different contexts for distinguishing different realms or views of data (planned, as-built, monitoring, etc.)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity
+CPM-Data:DataEntity rdf:type owl:Class ;
+                    rdfs:comment "Abstract root for any data artefact or record about the project." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord
+CPM-Data:DataFusionRecord rdf:type owl:Class ;
+                          rdfs:subClassOf CPM-Data:DataEntity ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty CPM-Data:fusesDataFrom ;
+                                            owl:someValuesFrom CPM-Data:Evidence
+                                          ] ;
+                          rdfs:comment "Represents a consolidated view obtained by combining multiple Evidence items for the same real-world situation." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing
+CPM-Data:DataProcessing rdf:type owl:Class ;
+                        rdfs:subClassOf CPM-Data:DataEntity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource
+CPM-Data:DataSource rdf:type owl:Class ;
+                    rdfs:subClassOf CPM-Data:DataEntity ;
+                    rdfs:comment "Represents the origin or system producing data. Ex: Camera, Drone, IoT gateway etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream
+CPM-Data:DataStream rdf:type owl:Class ;
+                    rdfs:subClassOf CPM-Data:DataCarrier ;
+                    rdfs:comment "A streaming or periodically updated DataSource, e.g. sensor feed, telemetry or logging API." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset
+CPM-Data:Dataset rdf:type owl:Class ;
+                 rdfs:subClassOf CPM-Data:DataContainer ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty CPM-Data:includes ;
+                                   owl:someValuesFrom CPM-Data:DataContent
+                                 ] ;
+                 rdfs:comment "Represents a group of content objects collected for a particular purpose or period." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document
+CPM-Data:Document rdf:type owl:Class ;
+                  rdfs:subClassOf CPM-Data:DataContent ;
+                  rdfs:comment "Project documentation: PDFs, specifications, drawings, reports, inspection forms, RFIs." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence
+CPM-Data:Evidence rdf:type owl:Class ;
+                  rdfs:subClassOf CPM-Data:DataEntity ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty CPM-Data:hasContent ;
+                                    owl:someValuesFrom CPM-Data:DataContent
+                                  ] ;
+                  rdfs:comment "Represents an interpreted statement derived from one or more content objects." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File
+CPM-Data:File rdf:type owl:Class ;
+              rdfs:subClassOf CPM-Data:DataCarrier ;
+              rdfs:comment "Represents a static stored file, such as: JPEG, IFC, PDF etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent
+CPM-Data:HumanAgent rdf:type owl:Class ;
+                    rdfs:subClassOf CPM-Data:MonitoringAgent ;
+                    rdfs:comment "Human agents such as site engineers, supervisors etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping
+CPM-Data:IdentifierMapping rdf:type owl:Class ;
+                           rdfs:subClassOf CPM-Data:DataEntity ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty CPM-Data:fromSystem ;
+                                             owl:someValuesFrom CPM-Data:DataSource
+                                           ] ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty CPM-Data:toSystem ;
+                                             owl:someValuesFrom CPM-Data:DataSource
+                                           ] ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty CPM-Data:fromIdentifier ;
+                                             owl:someValuesFrom xsd:string
+                                           ] ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty CPM-Data:toIdentifier ;
+                                             owl:someValuesFrom xsd:string
+                                           ] ;
+                           rdfs:comment "Represents a mapping between identifiers in different systems." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset
+CPM-Data:Linkset rdf:type owl:Class ;
+                 rdfs:subClassOf CPM-Data:DataContainer ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty CPM-Data:hasMapping ;
+                                   owl:someValuesFrom CPM-Data:IdentifierMapping
+                                 ] ;
+                 rdfs:comment "Represents a set of cross-system identifier mappings." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D
+CPM-Data:Model3D rdf:type owl:Class ;
+                 rdfs:subClassOf CPM-Data:DataContent ;
+                 rdfs:comment "3D representations: IFC models, point clouds, scan-to-BIM models." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent
+CPM-Data:MonitoringAgent rdf:type owl:Class ;
+                         rdfs:subClassOf CPM-Data:DataEntity ;
+                         rdfs:comment "Represents a person or system responsible for capturing or preparing data." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData
+CPM-Data:ScheduleData rdf:type owl:Class ;
+                      rdfs:subClassOf CPM-Data:DataContent ;
+                      rdfs:comment "Representations of project schedules or look-ahead plans: XER files, XML, PDF snapshots." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent
+CPM-Data:SensorAgent rdf:type owl:Class ;
+                     rdfs:subClassOf CPM-Data:AutomatedAgent ;
+                     rdfs:comment "Sensor hardware units." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog
+CPM-Data:SensorLog rdf:type owl:Class ;
+                   rdfs:subClassOf CPM-Data:DataContent ;
+                   rdfs:comment "Readings from IoT sensors: temperature, humidity, vibration, strain, RFID, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent
+CPM-Data:SoftwareAgent rdf:type owl:Class ;
+                       rdfs:subClassOf CPM-Data:AutomatedAgent ;
+                       rdfs:comment "Background scripts, AI detectors, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation
+CPM-Data:VersionInformation rdf:type owl:Class ;
+                            rdfs:subClassOf CPM-Data:DataEntity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture
+CPM-Data:VisualCapture rdf:type owl:Class ;
+                       rdfs:subClassOf CPM-Data:DataContent ;
+                       rdfs:comment "Represents visual information such as photos, video, laser scans, or 360° imagery." .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext
+CPM-Data:AsBuiltContext rdf:type owl:NamedIndividual ,
+                                 CPM-Data:DataContext .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext
+CPM-Data:LookAheadContext rdf:type owl:NamedIndividual ,
+                                   CPM-Data:DataContext .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext
+CPM-Data:MonitoringContext rdf:type owl:NamedIndividual ,
+                                    CPM-Data:DataContext .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext
+CPM-Data:PlanningContext rdf:type owl:NamedIndividual ,
+                                  CPM-Data:DataContext .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    Ontology metadata (documentation annotations only)
+#################################################################
+
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#>
+    <http://purl.org/dc/terms/title> "OntoCPM Data module"@en ;
+    <http://purl.org/dc/terms/description> "This module focuses on how data is captured, stored, organised, and linked across systems."@en ;
+    <http://purl.org/dc/terms/creator> "Asha Palihakkara" ;
+    <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" ;
+    <http://purl.org/dc/terms/creator> "Walid Tizani" ;
+    <http://purl.org/dc/terms/creator> "Zigeng Fang" ;
+    <http://purl.org/dc/terms/publisher> "University of Nottingham" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+    <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" ;
+    <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Data" ;
+    <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#" ;
+    <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .

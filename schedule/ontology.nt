@@ -1,0 +1,371 @@
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/creator> "Asha Palihakkara" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/creator> "Walid Tizani" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/creator> "Zigeng Fang" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/description> "The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates)."@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/publisher> "University of Nottingham" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/dc/terms/title> "OntoCPM Schedule module"@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Schedule" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#" .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://www.w3.org/2000/01/rdf-schema#comment> "The Schedule module captures the planning and tracking of tasks over time, including planned dates, actual dates, and the structure of schedules (baseline, updates)." .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an ActivityDependency to the predecessor ScheduledActivity it depends on." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a ScheduledActivity to an ActivityDependency that expresses one of its predecessors." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType> <http://www.w3.org/2000/01/rdf-schema#comment> "Links an ActivityDependency to a DependencyType individual." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a Schedule to its Milestones." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a Schedule to a ScheduleType individual indicating whether it is baseline, actual, look-ahead, etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask> <http://www.w3.org/2000/01/rdf-schema#comment> "Links a Schedule to the ScheduledActivity instances (tasks) it contains." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#unionOf> _:genid3 .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid2 .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule> <http://www.w3.org/2000/01/rdf-schema#comment> "Links scheduled item to its schedule." .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Actual finish timestamp recorded for the ScheduledActivity." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Actual start timestamp recorded for the ScheduledActivity." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifier used to reference an ActivityDependency, typically mapped from scheduling software." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical> <http://www.w3.org/2000/01/rdf-schema#comment> "Boolean flag on a ScheduledActivity indicating whether it lies on the critical path in a given Schedule." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration> <http://www.w3.org/2000/01/rdf-schema#comment> "Numeric lag associated with an ActivityDependency." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Actual date for a Milestone." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Planned date for a Milestone." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Planned finish timestamp of the ScheduledActivity in that Schedule." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Planned start timestamp of the ScheduledActivity in that Schedule." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Date a Schedule version was issued or exported." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> <http://www.w3.org/2000/01/rdf-schema#comment> "Human-readable name for a Schedule instance." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> <http://www.w3.org/2000/01/rdf-schema#comment> "Human-readable version label for a Schedule instance." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat> <http://www.w3.org/2000/01/rdf-schema#comment> "Numeric float (typically in days) available for a ScheduledActivity; zero indicates critical." .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> <http://www.w3.org/2000/01/rdf-schema#comment> "Direct dependency between scheduled activities" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid4 .
+_:genid4 <http://www.w3.org/2002/07/owl#oneOf> _:genid8 .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid7 .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid6 .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid5 .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> <http://www.w3.org/2000/01/rdf-schema#comment> "An enumerated class to indicate the type of precedence relationship." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> <http://www.w3.org/2002/07/owl#disjointWith> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> <http://www.w3.org/2000/01/rdf-schema#comment> "A class for important zero-duration events" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid9 .
+_:genid9 <http://www.w3.org/2002/07/owl#onClass> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+_:genid9 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid9 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a project schedule or timeline as a whole." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid10 .
+_:genid10 <http://www.w3.org/2002/07/owl#oneOf> _:genid14 .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> <http://www.w3.org/2000/01/rdf-schema#comment> "Enumeration of schedule categories." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "This class represents occurrence an Activity in the context of a Schedule with its timings." .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    General axioms
+# #
+# #################################################################
+# 
+# 
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDifferent> .
+_:genid15 <http://www.w3.org/2002/07/owl#distinctMembers> _:genid19 .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid17 .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid16 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

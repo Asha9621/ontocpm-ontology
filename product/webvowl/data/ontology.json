@@ -1,0 +1,1019 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 0.3.5), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "https://w3id.org/bot", "http://www.w3.org/1999/02/22-rdf-syntax-ns", "https://pi.pauwel.be/voc/buildingelement", "http://www.w3.org/2002/07/owl", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/2001/XMLSchema", "http://www.semanticweb.org/ashad/ontologies/2025/8/Product" ],
+    "title" : {
+      "en" : "OntoCPM Product module"
+    },
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#",
+    "version" : "1.0.0",
+    "author" : [ "Walid Tizani", "Zigeng Fang", "Carlos Osorio-Sandoval", "Asha Palihakkara" ],
+    "description" : {
+      "en" : "Define physical entities in the project (spaces and elements) and their relationships."
+    },
+    "comments" : {
+      "undefined" : "Define physical entities in the project (spaces and elements) and their relationships."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Zigeng Fang",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Walid Tizani",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Carlos Osorio-Sandoval",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Asha Palihakkara",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "CPM-Product",
+        "type" : "label"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-07",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "University of Nottingham",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.0.0",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "OntoCPM Product module",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "26",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "13",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "31",
+    "type" : "owl:Class"
+  }, {
+    "id" : "37",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "12",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "39",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "40",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "41",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "29",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "42",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "35",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "43",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "2",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "45",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "47",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "48",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "49",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "51",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "9",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "4",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "23",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "56",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "1",
+    "type" : "owl:equivalentClass"
+  }, {
+    "id" : "11",
+    "type" : "owl:equivalentClass"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  }, {
+    "id" : "63",
+    "type" : "owl:equivalentClass"
+  }, {
+    "id" : "28",
+    "type" : "owl:equivalentClass"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "26",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "13",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Product"
+    },
+    "subClasses" : [ "11", "1" ],
+    "comment" : {
+      "undefined" : "High-level class (abstract) for any physical thing/entity in the project. This class will not be instantiated."
+    },
+    "id" : "31"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "37",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "12",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "39",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "40",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "41",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "29",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "42",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "35",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "43",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "2",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "45",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "47",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "48",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "49",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "51",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "9",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "4",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "23",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#double",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "56",
+    "label" : {
+      "IRI-based" : "double"
+    }
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement",
+    "equivalent" : [ "28" ],
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "BuildingElement"
+    },
+    "comment" : {
+      "undefined" : "A general class for any physical building element (walls, columns, etc)"
+    },
+    "attributes" : [ "equivalent" ],
+    "id" : "1",
+    "superClasses" : [ "25", "31" ]
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement",
+    "equivalent" : [ "63" ],
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SpatialElement"
+    },
+    "comment" : {
+      "undefined" : "A general class for any spatial location or volumetric spaces in the project. This acts as a unified concept for locations where work occurs."
+    },
+    "attributes" : [ "equivalent" ],
+    "id" : "11",
+    "superClasses" : [ "31" ]
+  }, {
+    "iri" : "https://w3id.org/bot#Element",
+    "baseIri" : "https://w3id.org/bot",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Element"
+    },
+    "subClasses" : [ "1" ],
+    "attributes" : [ "external" ],
+    "id" : "25"
+  }, {
+    "iri" : "https://w3id.org/bot#Zone",
+    "baseIri" : "https://w3id.org/bot",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Zone"
+    },
+    "attributes" : [ "equivalent", "external" ],
+    "id" : "63"
+  }, {
+    "iri" : "https://pi.pauwel.be/voc/buildingelement#BuildingElement",
+    "baseIri" : "https://pi.pauwel.be/voc/buildingelement",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "BuildingElement"
+    },
+    "attributes" : [ "equivalent", "external" ],
+    "id" : "28"
+  } ],
+  "property" : [ {
+    "id" : "0",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "3",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "5",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "8",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "10",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "7",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "14",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "16",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "21",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "22",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "24",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "27",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "30",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "32",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "33",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "34",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "17",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "18",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "19",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "44",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "46",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "50",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "52",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "6",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "53",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "54",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "55",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "57",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "58",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "20",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "60",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "62",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "36",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "64",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "65",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "38",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "66",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "67",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "15",
+    "type" : "owl:objectProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "2",
+    "label" : {
+      "IRI-based" : "designVolume"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "0"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "designHeight"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "3"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent",
+    "inverse" : "6",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "hasComponent"
+    },
+    "superproperty" : [ "7" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Part–whole relation linking a composite BuildingElement or system to its component elements."
+    },
+    "attributes" : [ "object" ],
+    "id" : "5"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "designArea"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "8"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "spaceId"
+    },
+    "domain" : "11",
+    "comment" : {
+      "undefined" : "Identifiers for SpatialElement instances."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "10"
+  }, {
+    "iri" : "https://w3id.org/bot#hasSubElement",
+    "baseIri" : "https://w3id.org/bot",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "hasSubElement"
+    },
+    "domain" : "13",
+    "subproperty" : [ "5" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "embeddedInStructural"
+    },
+    "superproperty" : [ "15" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Structural element embedded in another (e.g., anchor bolts in foundation."
+    },
+    "attributes" : [ "object" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#topObjectProperty",
+    "baseIri" : "http://www.w3.org/2002/07/owl",
+    "range" : "13",
+    "label" : {
+      "IRI-based" : "topObjectProperty"
+    },
+    "domain" : "13",
+    "subproperty" : [ "17", "18", "19", "20", "15" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "connectedTo"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Elements are functionally interconnected at a point or along one face. Symmetric relationship - both elements are mutually dependent."
+    },
+    "attributes" : [ "symmetric", "object" ],
+    "id" : "21"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "designLength"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "22"
+  }, {
+    "range" : "25",
+    "domain" : "1",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "24"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "29",
+    "label" : {
+      "IRI-based" : "nativeBimId"
+    },
+    "domain" : "28",
+    "comment" : {
+      "undefined" : "Identifier of the element in the native authoring tool (e.g. Revit ID)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "27"
+  }, {
+    "range" : "31",
+    "domain" : "1",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "30"
+  }, {
+    "range" : "31",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "32"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "supporting"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Element provides physical support to another element."
+    },
+    "attributes" : [ "object" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "35",
+    "label" : {
+      "IRI-based" : "designQuantity"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "34"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy",
+    "inverse" : "36",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "coveredBy"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links an element that is covered by another layer or finish (e.g. wall covered by waterproofing or cladding)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "17"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy",
+    "inverse" : "38",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "enclosedBy"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links an element or system that is enclosed by another spatial or physical element (e.g. MEP system enclosed by a floor or ceiling build-up)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "18"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy",
+    "inverse" : "33",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "supportedBy"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links an element to another element that structurally supports it (e.g. wall supported by footing)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "19"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "45",
+    "label" : {
+      "IRI-based" : "actualHeight"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "44"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "43",
+    "label" : {
+      "IRI-based" : "designWidth"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Designed dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "46"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "49",
+    "label" : {
+      "IRI-based" : "actualVolume"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "50"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "locatedIn"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links a BuildingElement to the SpatialElement (room, storey, building, site, zone) in which it is primarily located."
+    },
+    "attributes" : [ "object" ],
+    "id" : "52"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "isComponentOf"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Inverse of hasComponent; links a component element to the larger element or system it belongs to."
+    },
+    "attributes" : [ "object" ],
+    "id" : "6"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "42",
+    "label" : {
+      "IRI-based" : "ifcGuid"
+    },
+    "domain" : "28",
+    "comment" : {
+      "undefined" : "Stable GUID of the element in the IFC/BIM model."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "53"
+  }, {
+    "range" : "11",
+    "domain" : "1",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "54"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "unitOfMeasurement"
+    },
+    "domain" : "28",
+    "comment" : {
+      "undefined" : "Unit in which a numeric quantity (area, volume, length, count) is expressed (e.g. m², m³, m, number)."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "55"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "48",
+    "label" : {
+      "IRI-based" : "actualQuantity"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "57"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "37",
+    "label" : {
+      "IRI-based" : "spaceName"
+    },
+    "domain" : "11",
+    "comment" : {
+      "undefined" : "Names for SpatialElement instances."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "58"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo",
+    "inverse" : "59",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "attachedTo"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Links an element that is mechanically or physically attached to another (e.g. electrical box attached to wall).\n\nDirection indicates dependency, attached element requires supporting element to be complete first."
+    },
+    "attributes" : [ "object" ],
+    "id" : "20"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "51",
+    "label" : {
+      "IRI-based" : "actualWidth"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "60"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "embeddedInNonStructural"
+    },
+    "superproperty" : [ "15" ],
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Non-structural element embedded in another (e.g., conduit in wall)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "61"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "56",
+    "label" : {
+      "IRI-based" : "actualArea"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "62"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "covering"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Element covers or protects another element"
+    },
+    "attributes" : [ "object" ],
+    "id" : "36"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "41",
+    "label" : {
+      "IRI-based" : "elementId"
+    },
+    "domain" : "28",
+    "comment" : {
+      "undefined" : "Project-specific identifier of a BuildingElement."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "64"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "40",
+    "label" : {
+      "IRI-based" : "elementName"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Human-readable name or label of a BuildingElement."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "65"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "enclosing"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Element contains another element within its open space"
+    },
+    "attributes" : [ "object" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#topDataProperty",
+    "baseIri" : "http://www.w3.org/2002/07/owl",
+    "range" : "26",
+    "label" : {
+      "IRI-based" : "topDataProperty"
+    },
+    "domain" : "13",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "66"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "hasAttached"
+    },
+    "domain" : "1",
+    "attributes" : [ "object" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "47",
+    "label" : {
+      "IRI-based" : "actualLength"
+    },
+    "domain" : "1",
+    "comment" : {
+      "undefined" : "Measured or verified as-built dimensional or quantity attributes of an element."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "67"
+  }, {
+    "iri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn",
+    "baseIri" : "http://www.semanticweb.org/ashad/ontologies/2025/8/Product",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "embeddedIn"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "1",
+    "subproperty" : [ "14", "61" ],
+    "comment" : {
+      "undefined" : "Links an element that is cast into or placed inside another element (e.g. anchor bolt or conduit embedded in concrete wall)."
+    },
+    "attributes" : [ "object" ],
+    "id" : "15"
+  } ]
+}

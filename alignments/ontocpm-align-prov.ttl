@@ -1,0 +1,86 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix core:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix data:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> .
+
+# OntoCPM to PROV-O alignment (W3C PROV-O, 2013)
+# Pattern: rdfs:subClassOf / rdfs:subPropertyOf where OntoCPM is narrower and
+# domains and ranges are compatible; align:*Match annotations where meaning only overlaps.
+# No owl:equivalentClass is asserted. OntoCPM is not modified.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/prov>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - PROV-O alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Maps OntoCPM evidence, decisions, inferences, agents and processing to PROV-O so that OntoCPM provenance can be read by any PROV-aware tool. Checked for consistency with HermiT together with the six OntoCPM modules (PROV-O itself not loaded)." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+prov:Entity a owl:Class .  prov:Activity a owl:Class .  prov:Agent a owl:Class .
+prov:Collection a owl:Class .  prov:Plan a owl:Class .  prov:Person a owl:Class .
+prov:SoftwareAgent a owl:Class .
+prov:wasDerivedFrom a owl:ObjectProperty .  prov:wasAttributedTo a owl:ObjectProperty .
+prov:generated a owl:ObjectProperty .  prov:wasRevisionOf a owl:ObjectProperty .
+prov:hadMember a owl:ObjectProperty .  prov:hadPlan a owl:ObjectProperty .
+prov:generatedAtTime a owl:DatatypeProperty .
+
+# ---------- Classes ----------
+data:Evidence          rdfs:subClassOf prov:Entity ;
+    rdfs:comment "An observation record is a PROV entity: something whose origin we want to trace." .
+data:DataContent       rdfs:subClassOf prov:Entity .
+data:IdentifierMapping rdfs:subClassOf prov:Entity .
+data:File              rdfs:subClassOf prov:Entity .
+data:DataContainer     rdfs:subClassOf prov:Collection ;
+    rdfs:comment "A container groups data content items, as a PROV collection groups member entities." .
+core:ProgressInference rdfs:subClassOf prov:Entity ;
+    rdfs:comment "An inference record is the derived entity. The rule run that produced it is a prov:Activity that OntoCPM does not model separately; inferenceTimestamp and usesInferenceMethod summarise it." .
+data:DataFusionRecord  rdfs:subClassOf prov:Entity ;
+    rdfs:comment "Modelled as the record of a reconciliation decision (an entity), not as the act of reconciling." ;
+    align:relatedMatch prov:Activity .
+core:InferenceMethod   rdfs:subClassOf prov:Plan ;
+    rdfs:comment "A named rule or policy (for example TemporalPrecedenceRule) is the plan the rule run follows." .
+data:DataProcessing    rdfs:subClassOf prov:Activity .
+data:MonitoringAgent   rdfs:subClassOf prov:Agent .
+data:HumanAgent        rdfs:subClassOf prov:Person .
+data:SoftwareAgent     rdfs:subClassOf prov:SoftwareAgent .
+data:DataSource        align:relatedMatch prov:Agent .
+
+# ---------- Object properties ----------
+core:inferredFrom      rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:comment "Inference derived from a decision record or an evidence record." .
+core:latestEvidence    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:comment "Inference derived from the deciding observation." .
+data:fusesDataFrom     rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:comment "Decision record derived from each compared observation." .
+data:derivedFrom       rdfs:subPropertyOf prov:wasDerivedFrom .
+data:capturedBy        rdfs:subPropertyOf prov:wasAttributedTo .
+data:producesEvidence  rdfs:subPropertyOf prov:generated ;
+    rdfs:comment "Declared in the Data module with domain DataProcessing and range Evidence, so only processing steps are typed as prov:Activity." .
+data:supersedes        rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:comment "A newer file is a revision of the file it supersedes." .
+data:includes          rdfs:subPropertyOf prov:hadMember .
+core:usesInferenceMethod align:relatedMatch prov:hadPlan ;
+    rdfs:comment "PROV attaches plans through qualified association (prov:Association prov:hadPlan); OntoCPM uses a direct shortcut from the inference record." .
+
+# ---------- Datatype properties ----------
+core:inferenceTimestamp rdfs:subPropertyOf prov:generatedAtTime ;
+    rdfs:comment "Wall-clock time the inference record was created. Assessment time is core:assessmentWindow, which has no PROV counterpart." .
+data:captureTimestamp   rdfs:subPropertyOf prov:generatedAtTime .
+data:evidenceTimestamp  rdfs:subPropertyOf prov:generatedAtTime ;
+    rdfs:comment "Time the evidence record was created (ingested). The observation date is data:temporalValidityEnd." .

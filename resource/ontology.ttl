@@ -1,0 +1,287 @@
+@prefix : <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix CPM-Resource: <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@base <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> rdf:type owl:Ontology ;
+                                                                rdfs:comment "Defines resources associated with a construction project." .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource
+CPM-Resource:allocatedResource rdf:type owl:ObjectProperty ;
+                               rdfs:domain CPM-Resource:ResourceAllocation ;
+                               rdfs:range CPM-Resource:Resource ;
+                               rdfs:comment "Links the allocation to the resource being allocated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf
+CPM-Resource:batchOf rdf:type owl:ObjectProperty ;
+                     rdfs:domain CPM-Resource:MaterialBatch ;
+                     rdfs:range CPM-Resource:Material ;
+                     rdfs:comment "Material batch is of specific material type." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember
+CPM-Resource:hasMember rdf:type owl:ObjectProperty ;
+                       owl:inverseOf CPM-Resource:isMemberOf ;
+                       rdfs:domain CPM-Resource:Crew ;
+                       rdfs:range CPM-Resource:Labour ;
+                       rdfs:comment "This lists the individual members of a crew." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole
+CPM-Resource:hasRole rdf:type owl:ObjectProperty ;
+                     rdfs:domain CPM-Resource:ProjectPersonnel ;
+                     rdfs:range CPM-Resource:Role .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade
+CPM-Resource:hasTrade rdf:type owl:ObjectProperty ;
+                      rdfs:domain [ rdf:type owl:Class ;
+                                    owl:unionOf ( CPM-Resource:Crew
+                                                  CPM-Resource:Labour
+                                                )
+                                  ] ;
+                      rdfs:range CPM-Resource:Trade .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf
+CPM-Resource:isMemberOf rdf:type owl:ObjectProperty ;
+                        rdfs:domain CPM-Resource:Labour ;
+                        rdfs:range CPM-Resource:Crew ;
+                        rdfs:comment "This shows to what crew the each labourer belongs to." .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration
+CPM-Resource:allocatedDuration rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Resource:ResourceAllocation ;
+                               rdfs:range xsd:double ;
+                               rdfs:comment "Duration resource is needed." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity
+CPM-Resource:allocatedQuantity rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Resource:ResourceAllocation ;
+                               rdfs:range xsd:integer ;
+                               rdfs:comment "Indicates how many units of the resource are allocated to the task." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity
+CPM-Resource:availableQuantity rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Resource:Resource ;
+                               rdfs:range xsd:double ;
+                               rdfs:comment "Availability of material at site." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate
+CPM-Resource:batchDeliveryDate rdf:type owl:DatatypeProperty ;
+                               rdfs:domain CPM-Resource:MaterialBatch ;
+                               rdfs:range xsd:dateTime ;
+                               rdfs:comment "The date this batch was delivered or available." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize
+CPM-Resource:batchSize rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Resource:MaterialBatch ;
+                       rdfs:range xsd:integer ;
+                       rdfs:comment "Quantity of material in that batch." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit
+CPM-Resource:batchUnit rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Resource:MaterialBatch ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "The unit of measure for the batch" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity
+CPM-Resource:capacity rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Resource:Equipment ;
+                      rdfs:range xsd:double ;
+                      rdfs:comment "capacity of equipment" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit
+CPM-Resource:capacityUnit rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Resource:Equipment ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Measuring unit for the capacity of the equipment." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize
+CPM-Resource:crewSize rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Resource:Crew ;
+                      rdfs:range xsd:integer ;
+                      rdfs:comment "The number of labourers in the crew" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType
+CPM-Resource:crewType rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Resource:Crew ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "Type of the crew involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName
+CPM-Resource:equipmentName rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Resource:Equipment ;
+                           rdfs:range xsd:string ;
+                           rdfs:comment "Name of the Equipment Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType
+CPM-Resource:equipmentType rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Resource:Equipment ;
+                           rdfs:range xsd:string ;
+                           rdfs:comment "Type of the Equipment Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName
+CPM-Resource:materialName rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Resource:Material ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Name of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity
+CPM-Resource:materialQuantity rdf:type owl:DatatypeProperty ;
+                              rdfs:domain CPM-Resource:Material ;
+                              rdfs:range xsd:integer ;
+                              rdfs:comment "Quantity of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType
+CPM-Resource:materialType rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Resource:Material ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Type classification of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId
+CPM-Resource:resourceId rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Resource:Resource ;
+                        rdfs:range xsd:string ;
+                        rdfs:comment "An identifier for a certain resource." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity
+CPM-Resource:resourceQuantity rdf:type owl:DatatypeProperty ;
+                              rdfs:domain CPM-Resource:Resource ;
+                              rdfs:range xsd:decimal ;
+                              rdfs:comment "Quantity of the Resource Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit
+CPM-Resource:resourceUnit rdf:type owl:DatatypeProperty ;
+                          rdfs:domain CPM-Resource:Resource ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "Unit of measurement of the Resource Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName
+CPM-Resource:roleName rdf:type owl:DatatypeProperty ;
+                      rdfs:domain CPM-Resource:Role ;
+                      rdfs:range xsd:string ;
+                      rdfs:comment "Human-readable name of a role" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName
+CPM-Resource:tradeName rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Resource:Trade ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Human-readable name of a trade" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew
+CPM-Resource:Crew rdf:type owl:Class ;
+                  rdfs:subClassOf CPM-Resource:Resource ;
+                  rdfs:comment "Represent a team or group of workers that commonly work together" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment
+CPM-Resource:Equipment rdf:type owl:Class ;
+                       rdfs:subClassOf CPM-Resource:Resource ;
+                       rdfs:comment "A subclass of Resource for any machinery or equipment used in construction" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour
+CPM-Resource:Labour rdf:type owl:Class ;
+                    rdfs:subClassOf CPM-Resource:Resource ;
+                    rdfs:comment "Represents an individual worker as a resource unit. These are filed workers." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material
+CPM-Resource:Material rdf:type owl:Class ;
+                      rdfs:subClassOf CPM-Resource:Resource ;
+                      rdfs:comment "Represent different types of construction materials." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch
+CPM-Resource:MaterialBatch rdf:type owl:Class ;
+                           rdfs:subClassOf CPM-Resource:Material ;
+                           rdfs:comment "A subclass of Resource representing a quantity of material or a batch delivery." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel
+CPM-Resource:ProjectPersonnel rdf:type owl:Class ;
+                              rdfs:subClassOf CPM-Resource:Resource ;
+                              rdfs:comment "A subclass of Resource for human individuals who are part of the project in a professional capacity" ,
+                                           "Represents management staff within the project" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource
+CPM-Resource:Resource rdf:type owl:Class ;
+                      rdfs:comment "A high-level class representing any resource entity associated with construction projects." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation
+CPM-Resource:ResourceAllocation rdf:type owl:Class ;
+                                rdfs:comment "Represents the allocation of resources to an activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role
+CPM-Resource:Role rdf:type owl:Class ;
+                  rdfs:comment "Defines roles played by ProjectPersonnel such as construction manager, structural engineer etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade
+CPM-Resource:Trade rdf:type owl:Class ;
+                   rdfs:comment "Different trades involve in a construction project such as Eletricians, Carpenters, etc." .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    Ontology metadata (documentation annotations only)
+#################################################################
+
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#>
+    <http://purl.org/dc/terms/title> "OntoCPM Resource module"@en ;
+    <http://purl.org/dc/terms/description> "Defines resources associated with a construction project."@en ;
+    <http://purl.org/dc/terms/creator> "Asha Palihakkara" ;
+    <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" ;
+    <http://purl.org/dc/terms/creator> "Walid Tizani" ;
+    <http://purl.org/dc/terms/creator> "Zigeng Fang" ;
+    <http://purl.org/dc/terms/publisher> "University of Nottingham" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+    <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" ;
+    <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Resource" ;
+    <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#" ;
+    <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .

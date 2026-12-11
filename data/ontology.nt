@@ -1,0 +1,604 @@
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/creator> "Asha Palihakkara" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/creator> "Walid Tizani" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/creator> "Zigeng Fang" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/description> "This module focuses on how data is captured, stored, organised, and linked across systems."@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/publisher> "University of Nottingham" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/dc/terms/title> "OntoCPM Data module"@en .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Data" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/10/Data#" .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://www.w3.org/2000/01/rdf-schema#comment> "This module focuses on how data is captured, stored, organised, and linked across systems." .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#date
+<http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates that one content object is derived from another." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#unionOf> _:genid5 .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid4 .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid3 .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid2 .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> <http://www.w3.org/2000/01/rdf-schema#range> _:genid6 .
+_:genid6 <http://www.w3.org/2002/07/owl#unionOf> _:genid8 .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid7 .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp> <http://www.w3.org/2000/01/rdf-schema#comment> "When the underlying content was captured/produced" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid9 .
+_:genid9 <http://www.w3.org/2002/07/owl#unionOf> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid10 .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore> <http://www.w3.org/2000/01/rdf-schema#comment> "Numeric confidence value (0–1) expressing how reliable an Evidence item or DataFusionRecord is considered." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore> <http://www.w3.org/2000/01/rdf-schema#comment> "Numeric confidence value (0–1) expressing how reliable an DataSource is considered." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp> <http://www.w3.org/2000/01/rdf-schema#comment> "When the evidence record was entered into the system" .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Non human agents such as software systems." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents technical carriers of data." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents organizational structures for data, not the data itself." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents the information objects captured about the project. Each DataContent instance can be stored as files, streamed, and linked to sources." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid12 .
+_:genid12 <http://www.w3.org/2002/07/owl#oneOf> _:genid16 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid15 .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid14 .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> <http://www.w3.org/2000/01/rdf-schema#comment> "Enumerated class representing different contexts for distinguishing different realms or views of data (planned, as-built, monitoring, etc.)." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract root for any data artefact or record about the project." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid17 .
+_:genid17 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+_:genid17 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a consolidated view obtained by combining multiple Evidence items for the same real-world situation." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents the origin or system producing data. Ex: Camera, Drone, IoT gateway etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> <http://www.w3.org/2000/01/rdf-schema#comment> "A streaming or periodically updated DataSource, e.g. sensor feed, telemetry or logging API." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid18 .
+_:genid18 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+_:genid18 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a group of content objects collected for a particular purpose or period." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document> <http://www.w3.org/2000/01/rdf-schema#comment> "Project documentation: PDFs, specifications, drawings, reports, inspection forms, RFIs." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid19 .
+_:genid19 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+_:genid19 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents an interpreted statement derived from one or more content objects." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a static stored file, such as: JPEG, IFC, PDF etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Human agents such as site engineers, supervisors etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid20 .
+_:genid20 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+_:genid20 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid21 .
+_:genid21 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+_:genid21 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid22 .
+_:genid22 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#string> .
+_:genid22 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid23 .
+_:genid23 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#string> .
+_:genid23 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a mapping between identifiers in different systems." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid24 .
+_:genid24 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+_:genid24 <http://www.w3.org/2002/07/owl#onProperty> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a set of cross-system identifier mappings." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> <http://www.w3.org/2000/01/rdf-schema#comment> "3D representations: IFC models, point clouds, scan-to-BIM models." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents a person or system responsible for capturing or preparing data." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> <http://www.w3.org/2000/01/rdf-schema#comment> "Representations of project schedules or look-ahead plans: XER files, XML, PDF snapshots." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Sensor hardware units." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog> <http://www.w3.org/2000/01/rdf-schema#comment> "Readings from IoT sensors: temperature, humidity, vibration, strain, RFID, etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent> <http://www.w3.org/2000/01/rdf-schema#comment> "Background scripts, AI detectors, etc." .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture> <http://www.w3.org/2000/01/rdf-schema#comment> "Represents visual information such as photos, video, laser scans, or 360° imagery." .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+# 
+# http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

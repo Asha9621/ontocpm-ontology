@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Process module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/8/Process#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/8/Process#","name":"OntoCPM Process module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/8/Process#", "dateReleased":"Mon Dec 07 16:42:15 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Process module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Process module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Activity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">
+         <span>Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ConstructionActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity">
+         <span>Construction Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#LogisticPrerequisite"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite">
+         <span>Logistic Prerequisite</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ManagementActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity">
+         <span>Management Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Phase"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase">
+         <span>Phase</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrecedencePrerequisite"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">
+         <span>Precedence Prerequisite</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Prerequisite"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">
+         <span>Prerequisite</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PrerequisiteState"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">
+         <span>Prerequisite State</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Process"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process">
+         <span>Process</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ResourcePrerequisite"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite">
+         <span>Resource Prerequisite</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#hasActivities"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities">
+         <span>has Activities</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasPrerequisite"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite">
+         <span>has Prerequisite</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasPrerequisiteState"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState">
+         <span>has Prerequisite State</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasSubActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity">
+         <span>has Sub Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isInPhase"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase">
+         <span>is In Phase</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isSubActivityOf"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf">
+         <span>is Sub Activity Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#precedenceFromActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity">
+         <span>precedence From Activity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#precedenceToActivity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity">
+         <span>precedence To Activity</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#activityDescription"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription">
+         <span>activity Description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#activityID"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID">
+         <span>activity I D</span>
+      </a>
+   </li>
+   <li>
+      <a href="#activityName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName">
+         <span>activity Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#activityType"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType">
+         <span>activity Type</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isTrackable"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable">
+         <span>is Trackable</span>
+      </a>
+   </li>
+   <li>
+      <a href="#prerequisiteDescription"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription">
+         <span>prerequisite Description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#prerequisiteID"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID">
+         <span>prerequisite I D</span>
+      </a>
+   </li>
+   <li>
+      <a href="#wbsCode"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode">
+         <span>wbs Code</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#NotApplicable"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable">
+         <span>Not Applicable</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PartiallySatisfied"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied">
+         <span>Partially Satisfied</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Pending"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending">
+         <span>Pending</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Satisfied"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied">
+         <span>Satisfied</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Process module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">Define the processes involved in construction, and their logical relationships.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Process module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Process module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"> <span>Activity</span> </a></li>
+  <li><a href="#ConstructionActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity"> <span>Construction Activity</span> </a></li>
+  <li><a href="#LogisticPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite"> <span>Logistic Prerequisite</span> </a></li>
+  <li><a href="#ManagementActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity"> <span>Management Activity</span> </a></li>
+  <li><a href="#Phase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase"> <span>Phase</span> </a></li>
+  <li><a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite"> <span>Precedence Prerequisite</span> </a></li>
+  <li><a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"> <span>Prerequisite</span> </a></li>
+  <li><a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"> <span>Prerequisite State</span> </a></li>
+  <li><a href="#Process" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process"> <span>Process</span> </a></li>
+  <li><a href="#ResourcePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite"> <span>Resource Prerequisite</span> </a></li>
+ </ul>
+ <div class="entity" id="Activity">
+  <h3>Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity</p>
+  <div class="comment">
+   <span class="markdown">A central class representing a construction activity or tasks performed by an agent.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Process" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process">Process</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#ConstructionActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity">Construction Activity</a> <sup class="type-c" title="class">c</sup>, <a href="#ManagementActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity">Management Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#activityDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription">activity Description</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#activityID" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID">activity I D</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#activityName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName">activity Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#activityType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType">activity Type</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite">has Prerequisite</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSubActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity">has Sub Activity</a> <sup class="type-op" title="object property">op</sup>, <a href="#isInPhase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase">is In Phase</a> <sup class="type-op" title="object property">op</sup>, <a href="#isSubActivityOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf">is Sub Activity Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#isTrackable" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable">is Trackable</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#wbsCode" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode">wbs Code</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasActivities" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities">has Activities</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSubActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity">has Sub Activity</a> <sup class="type-op" title="object property">op</sup>, <a href="#isSubActivityOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf">is Sub Activity Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#precedenceFromActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity">precedence From Activity</a> <sup class="type-op" title="object property">op</sup>, <a href="#precedenceToActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity">precedence To Activity</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ConstructionActivity">
+  <h3>Construction Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity</p>
+  <div class="comment">
+   <span class="markdown">Activities involving physical construction work on site.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ManagementActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity">Management Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LogisticPrerequisite">
+  <h3>Logistic Prerequisite<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite</p>
+  <div class="comment">
+   <span class="markdown">Represents other requirements (permits, external conditions).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>, <a href="#ResourcePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite">Resource Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ManagementActivity">
+  <h3>Management Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity</p>
+  <div class="comment">
+   <span class="markdown">Activities that are administrative or inspection-oriented (non-construction).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ConstructionActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity">Construction Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Phase">
+  <h3>Phase<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase</p>
+  <div class="comment">
+   <span class="markdown">A higher-level grouping of activities.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Process" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process">Process</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasActivities" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities">has Activities</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#isInPhase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase">is In Phase</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrecedencePrerequisite">
+  <h3>Precedence Prerequisite<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite</p>
+  <div class="comment">
+   <span class="markdown">Represents a dependency on another Activity.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#precedenceFromActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity">precedence From Activity</a> <sup class="type-op" title="object property">op</sup>, <a href="#precedenceToActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity">precedence To Activity</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#LogisticPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite">Logistic Prerequisite</a> <sup class="type-c" title="class">c</sup>, <a href="#ResourcePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite">Resource Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Prerequisite">
+  <h3>Prerequisite<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite</p>
+  <div class="comment">
+   <span class="markdown">An abstract class for any condition or conditions that need to be satisfied before an acitvity can proceed.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#LogisticPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite">Logistic Prerequisite</a> <sup class="type-c" title="class">c</sup>, <a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>, <a href="#ResourcePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite">Resource Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasPrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState">has Prerequisite State</a> <sup class="type-op" title="object property">op</sup>, <a href="#prerequisiteDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription">prerequisite Description</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#prerequisiteID" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID">prerequisite I D</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite">has Prerequisite</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PrerequisiteState">
+  <h3>Prerequisite State<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState</p>
+  <div class="comment">
+   <span class="markdown">An enumerated class representing the value of possible states of a prerequisite.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#NotApplicable" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable">Not Applicable</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PartiallySatisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied">Partially Satisfied</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Pending" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending">Pending</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Satisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied">Satisfied</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasPrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState">has Prerequisite State</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#NotApplicable" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable">Not Applicable</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PartiallySatisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied">Partially Satisfied</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Pending" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending">Pending</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Satisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied">Satisfied</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Process">
+  <h3>Process<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process</p>
+  <div class="comment">
+   <span class="markdown">An abstract class for any process type.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>, <a href="#Phase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase">Phase</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ResourcePrerequisite">
+  <h3>Resource Prerequisite<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite</p>
+  <div class="comment">
+   <span class="markdown">Represents requirement of resource availability for activities to proceed.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#LogisticPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite">Logistic Prerequisite</a> <sup class="type-c" title="class">c</sup>, <a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#hasActivities" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities"> <span>has Activities</span> </a></li>
+  <li><a href="#hasPrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite"> <span>has Prerequisite</span> </a></li>
+  <li><a href="#hasPrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState"> <span>has Prerequisite State</span> </a></li>
+  <li><a href="#hasSubActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity"> <span>has Sub Activity</span> </a></li>
+  <li><a href="#isInPhase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase"> <span>is In Phase</span> </a></li>
+  <li><a href="#isSubActivityOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf"> <span>is Sub Activity Of</span> </a></li>
+  <li><a href="#precedenceFromActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity"> <span>precedence From Activity</span> </a></li>
+  <li><a href="#precedenceToActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity"> <span>precedence To Activity</span> </a></li>
+ </ul>
+ <div class="entity" id="hasActivities">
+  <h3>has Activities<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Phase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase">Phase</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isInPhase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase">is In Phase</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPrerequisite">
+  <h3>has Prerequisite<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite</p>
+  <div class="comment">
+   <span class="markdown">Links an Activity to a Prerequisite that must be fulfilled before or during execution.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPrerequisiteState">
+  <h3>has Prerequisite State<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState</p>
+  <div class="comment">
+   <span class="markdown">Links a Prerequisite to its current state.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">Prerequisite State</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSubActivity">
+  <h3>has Sub Activity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity</p>
+  <div class="comment">
+   <span class="markdown">Links an Activity to more detailed sub-activities in a work breakdown hierarchy.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> transitive</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isSubActivityOf" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf">is Sub Activity Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isInPhase">
+  <h3>is In Phase<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase</p>
+  <div class="comment">
+   <span class="markdown">A grouping of activities at a higher level.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Phase" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase">Phase</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasActivities" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities">has Activities</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isSubActivityOf">
+  <h3>is Sub Activity Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf</p>
+  <div class="description">
+   <p><strong>has characteristics: </strong> transitive</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasSubActivity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity">has Sub Activity</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="precedenceFromActivity">
+  <h3>precedence From Activity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity</p>
+  <div class="comment">
+   <span class="markdown">Links a PrecedencePrerequisite to the predecessor Activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="precedenceToActivity">
+  <h3>precedence To Activity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity</p>
+  <div class="comment">
+   <span class="markdown">Links a PrecedencePrerequisite to the successor Activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#PrecedencePrerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">Precedence Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#activityDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription"> <span>activity Description</span> </a></li>
+  <li><a href="#activityID" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID"> <span>activity I D</span> </a></li>
+  <li><a href="#activityName" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName"> <span>activity Name</span> </a></li>
+  <li><a href="#activityType" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType"> <span>activity Type</span> </a></li>
+  <li><a href="#isTrackable" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable"> <span>is Trackable</span> </a></li>
+  <li><a href="#prerequisiteDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription"> <span>prerequisite Description</span> </a></li>
+  <li><a href="#prerequisiteID" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID"> <span>prerequisite I D</span> </a></li>
+  <li><a href="#wbsCode" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode"> <span>wbs Code</span> </a></li>
+ </ul>
+ <div class="entity" id="activityDescription">
+  <h3>activity Description<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription</p>
+  <div class="comment">
+   <span class="markdown">Description on the scope of a certain activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="activityID">
+  <h3>activity I D<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID</p>
+  <div class="comment">
+   <span class="markdown">Identifier for a given Activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="activityName">
+  <h3>activity Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName</p>
+  <div class="comment">
+   <span class="markdown">Human readable name for a given Activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="activityType">
+  <h3>activity Type<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType</p>
+  <div class="comment">
+   <span class="markdown">A type of grouping a given activity belongs to.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isTrackable">
+  <h3>is Trackable<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="prerequisiteDescription">
+  <h3>prerequisite Description<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription</p>
+  <div class="comment">
+   <span class="markdown">A human-readable text on the prerequisite.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="prerequisiteID">
+  <h3>prerequisite I D<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID</p>
+  <div class="comment">
+   <span class="markdown">Identifier for a specific prerequisite.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Prerequisite" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">Prerequisite</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="wbsCode">
+  <h3>wbs Code<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode</p>
+  <div class="comment">
+   <span class="markdown">Work break down code for a certain activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Activity" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#NotApplicable" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable"> <span>Not Applicable</span> </a></li>
+  <li><a href="#PartiallySatisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied"> <span>Partially Satisfied</span> </a></li>
+  <li><a href="#Pending" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending"> <span>Pending</span> </a></li>
+  <li><a href="#Satisfied" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied"> <span>Satisfied</span> </a></li>
+ </ul>
+ <div class="entity" id="NotApplicable">
+  <h3>Not Applicable<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">Prerequisite State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PartiallySatisfied">
+  <h3>Partially Satisfied<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">Prerequisite State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Pending">
+  <h3>Pending<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">Prerequisite State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Satisfied">
+  <h3>Satisfied<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#PrerequisiteState" title="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">Prerequisite State</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

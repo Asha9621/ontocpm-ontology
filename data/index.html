@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OntoCPM Data module</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/ashad/ontologies/2025/10/Data#","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/ashad/ontologies/2025/10/Data#","name":"OntoCPM Data module", "headline":"Document describing the ontology http://www.semanticweb.org/ashad/ontologies/2025/10/Data#", "dateReleased":"Mon Dec 07 16:42:12 GMT 2026", "dateModified":"2026-12-07", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Asha Palihakkara"},{"@type":"Person","name":"Carlos Osorio-Sandoval"},{"@type":"Person","name":"Walid Tizani"},{"@type":"Person","name":"Zigeng Fang"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div style="position:fixed;top:10px;right:120px;z-index:999;font:14px Arial,sans-serif;background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:4px"><a href="../index.html">&larr; OntoCPM home</a></div>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>OntoCPM Data module</h1>
+
+
+<dl>
+<dt>Modified on: 2026-12-07</dt>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Asha Palihakkara</dd><dd>Carlos Osorio-Sandoval</dd><dd>Walid Tizani</dd><dd>Zigeng Fang</dd>
+
+<dt>Publisher:</dt>
+<dd>University of Nottingham</dd>
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div><div id="toc"></div>  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OntoCPM Data module: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#AutomatedAgent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent">
+         <span>Automated Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataCarrier"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier">
+         <span>Data Carrier</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataContainer"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer">
+         <span>Data Container</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataContent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">
+         <span>Data Content</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">
+         <span>Data Context</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataEntity"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">
+         <span>Data Entity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataFusionRecord"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">
+         <span>Data Fusion Record</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataProcessing"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing">
+         <span>Data Processing</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataSource"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">
+         <span>Data Source</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DataStream"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream">
+         <span>Data Stream</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Dataset"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">
+         <span>Dataset</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Document"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document">
+         <span>Document</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Evidence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">
+         <span>Evidence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#File"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">
+         <span>File</span>
+      </a>
+   </li>
+   <li>
+      <a href="#HumanAgent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent">
+         <span>Human Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#IdentifierMapping"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">
+         <span>Identifier Mapping</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Linkset"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset">
+         <span>Linkset</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Model3D"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D">
+         <span>Model3 D</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MonitoringAgent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">
+         <span>Monitoring Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ScheduleData"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData">
+         <span>Schedule Data</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SensorAgent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent">
+         <span>Sensor Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SensorLog"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog">
+         <span>Sensor Log</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SoftwareAgent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent">
+         <span>Software Agent</span>
+      </a>
+   </li>
+   <li>
+      <a href="#VersionInformation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">
+         <span>Version Information</span>
+      </a>
+   </li>
+   <li>
+      <a href="#VisualCapture"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture">
+         <span>Visual Capture</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#capturedBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy">
+         <span>captured By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#derivedFrom"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom">
+         <span>derived From</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fromSystem"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem">
+         <span>from System</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fusesDataFrom"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom">
+         <span>fuses Data From</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasContent"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent">
+         <span>has Content</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">
+         <span>has Context</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasDataSource"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource">
+         <span>has Data Source</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasMapping"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping">
+         <span>has Mapping</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasVersionInformation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation">
+         <span>has Version Information</span>
+      </a>
+   </li>
+   <li>
+      <a href="#includes"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes">
+         <span>includes</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isProcessed"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed">
+         <span>is Processed</span>
+      </a>
+   </li>
+   <li>
+      <a href="#producesEvidence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence">
+         <span>produces Evidence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#responsibleFor"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor">
+         <span>responsible For</span>
+      </a>
+   </li>
+   <li>
+      <a href="#storedAsFile"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile">
+         <span>stored As File</span>
+      </a>
+   </li>
+   <li>
+      <a href="#streamedVia"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia">
+         <span>streamed Via</span>
+      </a>
+   </li>
+   <li>
+      <a href="#supersededBy"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy">
+         <span>superseded By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#supersedes"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes">
+         <span>supersedes</span>
+      </a>
+   </li>
+   <li>
+      <a href="#toSystem"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem">
+         <span>to System</span>
+      </a>
+   </li>
+   <li>
+      <a href="#versionAuthor"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor">
+         <span>version Author</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#author"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author">
+         <span>author</span>
+      </a>
+   </li>
+   <li>
+      <a href="#captureTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp">
+         <span>capture Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#collectionEndDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate">
+         <span>collection End Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#collectionStartDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate">
+         <span>collection Start Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#confidenceScore"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore">
+         <span>confidence Score</span>
+      </a>
+   </li>
+   <li>
+      <a href="#conflictDetected"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected">
+         <span>conflict Detected</span>
+      </a>
+   </li>
+   <li>
+      <a href="#conflictResolutionMethod"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod">
+         <span>conflict Resolution Method</span>
+      </a>
+   </li>
+   <li>
+      <a href="#contentDescription"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription">
+         <span>content Description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#creationDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate">
+         <span>creation Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#dataQualityScore"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore">
+         <span>data Quality Score</span>
+      </a>
+   </li>
+   <li>
+      <a href="#datasetName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName">
+         <span>dataset Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#evidenceTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp">
+         <span>evidence Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fileFormat"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat">
+         <span>file Format</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fileName"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName">
+         <span>file Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fileSize"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize">
+         <span>file Size</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fromIdentifier"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier">
+         <span>from Identifier</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fusedPercentage"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage">
+         <span>fused Percentage</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fusionAlgorithm"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm">
+         <span>fusion Algorithm</span>
+      </a>
+   </li>
+   <li>
+      <a href="#fusionTimestamp"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp">
+         <span>fusion Timestamp</span>
+      </a>
+   </li>
+   <li>
+      <a href="#mappingConfidence"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence">
+         <span>mapping Confidence</span>
+      </a>
+   </li>
+   <li>
+      <a href="#mappingMethod"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod">
+         <span>mapping Method</span>
+      </a>
+   </li>
+   <li>
+      <a href="#observedPercentage"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage">
+         <span>observed Percentage</span>
+      </a>
+   </li>
+   <li>
+      <a href="#processingAlgorithm"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm">
+         <span>processing Algorithm</span>
+      </a>
+   </li>
+   <li>
+      <a href="#protocol"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol">
+         <span>protocol</span>
+      </a>
+   </li>
+   <li>
+      <a href="#samplingRate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate">
+         <span>sampling Rate</span>
+      </a>
+   </li>
+   <li>
+      <a href="#sourceLocation"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation">
+         <span>source Location</span>
+      </a>
+   </li>
+   <li>
+      <a href="#sourceSystem"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem">
+         <span>source System</span>
+      </a>
+   </li>
+   <li>
+      <a href="#spatialCoverage"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage">
+         <span>spatial Coverage</span>
+      </a>
+   </li>
+   <li>
+      <a href="#temporalValidityEnd"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd">
+         <span>temporal Validity End</span>
+      </a>
+   </li>
+   <li>
+      <a href="#temporalValidityStart"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart">
+         <span>temporal Validity Start</span>
+      </a>
+   </li>
+   <li>
+      <a href="#toIdentifier"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier">
+         <span>to Identifier</span>
+      </a>
+   </li>
+   <li>
+      <a href="#versionComment"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment">
+         <span>version Comment</span>
+      </a>
+   </li>
+   <li>
+      <a href="#versionDate"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate">
+         <span>version Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#versionNumber"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber">
+         <span>version Number</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#AsBuiltContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext">
+         <span>As Built Context</span>
+      </a>
+   </li>
+   <li>
+      <a href="#LookAheadContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext">
+         <span>Look Ahead Context</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MonitoringContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext">
+         <span>Monitoring Context</span>
+      </a>
+   </li>
+   <li>
+      <a href="#PlanningContext"
+         title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext">
+         <span>Planning Context</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OntoCPM Data module: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">This module focuses on how data is captured, stored, organised, and linked across systems.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OntoCPM Data module classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OntoCPM Data module.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#AutomatedAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent"> <span>Automated Agent</span> </a></li>
+  <li><a href="#DataCarrier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier"> <span>Data Carrier</span> </a></li>
+  <li><a href="#DataContainer" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer"> <span>Data Container</span> </a></li>
+  <li><a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent"> <span>Data Content</span> </a></li>
+  <li><a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext"> <span>Data Context</span> </a></li>
+  <li><a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity"> <span>Data Entity</span> </a></li>
+  <li><a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord"> <span>Data Fusion Record</span> </a></li>
+  <li><a href="#DataProcessing" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing"> <span>Data Processing</span> </a></li>
+  <li><a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource"> <span>Data Source</span> </a></li>
+  <li><a href="#DataStream" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream"> <span>Data Stream</span> </a></li>
+  <li><a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset"> <span>Dataset</span> </a></li>
+  <li><a href="#Document" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document"> <span>Document</span> </a></li>
+  <li><a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence"> <span>Evidence</span> </a></li>
+  <li><a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File"> <span>File</span> </a></li>
+  <li><a href="#HumanAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent"> <span>Human Agent</span> </a></li>
+  <li><a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping"> <span>Identifier Mapping</span> </a></li>
+  <li><a href="#Linkset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset"> <span>Linkset</span> </a></li>
+  <li><a href="#Model3D" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D"> <span>Model3 D</span> </a></li>
+  <li><a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent"> <span>Monitoring Agent</span> </a></li>
+  <li><a href="#ScheduleData" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData"> <span>Schedule Data</span> </a></li>
+  <li><a href="#SensorAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent"> <span>Sensor Agent</span> </a></li>
+  <li><a href="#SensorLog" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog"> <span>Sensor Log</span> </a></li>
+  <li><a href="#SoftwareAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent"> <span>Software Agent</span> </a></li>
+  <li><a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation"> <span>Version Information</span> </a></li>
+  <li><a href="#VisualCapture" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture"> <span>Visual Capture</span> </a></li>
+ </ul>
+ <div class="entity" id="AutomatedAgent">
+  <h3>Automated Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent</p>
+  <div class="comment">
+   <span class="markdown">Non human agents such as software systems.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#SensorAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent">Sensor Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent">Software Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataCarrier">
+  <h3>Data Carrier<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier</p>
+  <div class="comment">
+   <span class="markdown">Represents technical carriers of data.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#DataStream" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream">Data Stream</a> <sup class="type-c" title="class">c</sup>, <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataContainer">
+  <h3>Data Container<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer</p>
+  <div class="comment">
+   <span class="markdown">Represents organizational structures for data, not the data itself.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>, <a href="#Linkset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset">Linkset</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#includes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes">includes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataContent">
+  <h3>Data Content<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent</p>
+  <div class="comment">
+   <span class="markdown">Represents the information objects captured about the project. Each DataContent instance can be stored as files, streamed, and linked to sources.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#Document" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document">Document</a> <sup class="type-c" title="class">c</sup>, <a href="#Model3D" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D">Model3 D</a> <sup class="type-c" title="class">c</sup>, <a href="#ScheduleData" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData">Schedule Data</a> <sup class="type-c" title="class">c</sup>, <a href="#SensorLog" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog">Sensor Log</a> <sup class="type-c" title="class">c</sup>, <a href="#VisualCapture" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture">Visual Capture</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#captureTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp">capture Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#capturedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy">captured By</a> <sup class="type-op" title="object property">op</sup>, <a href="#contentDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription">content Description</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#derivedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom">derived From</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">has Context</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource">has Data Source</a> <sup class="type-op" title="object property">op</sup>, <a href="#isProcessed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed">is Processed</a> <sup class="type-op" title="object property">op</sup>, <a href="#storedAsFile" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile">stored As File</a> <sup class="type-op" title="object property">op</sup>, <a href="#streamedVia" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia">streamed Via</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#derivedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom">derived From</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent">has Content</a> <sup class="type-op" title="object property">op</sup>, <a href="#includes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes">includes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataContext">
+  <h3>Data Context<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext</p>
+  <div class="comment">
+   <span class="markdown">Enumerated class representing different contexts for distinguishing different realms or views of data (planned, as-built, monitoring, etc.).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    { <a href="#AsBuiltContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext">As Built Context</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#LookAheadContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext">Look Ahead Context</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#MonitoringContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext">Monitoring Context</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PlanningContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext">Planning Context</a> <sup class="type-ni" title="named individual">ni</sup> }
+   </dd>
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">has Context</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#AsBuiltContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext">As Built Context</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#LookAheadContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext">Look Ahead Context</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MonitoringContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext">Monitoring Context</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PlanningContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext">Planning Context</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataEntity">
+  <h3>Data Entity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity</p>
+  <div class="comment">
+   <span class="markdown">Abstract root for any data artefact or record about the project.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#DataCarrier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier">Data Carrier</a> <sup class="type-c" title="class">c</sup>, <a href="#DataContainer" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer">Data Container</a> <sup class="type-c" title="class">c</sup>, <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>, <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>, <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>, <a href="#DataProcessing" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing">Data Processing</a> <sup class="type-c" title="class">c</sup>, <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>, <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>, <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>, <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataFusionRecord">
+  <h3>Data Fusion Record<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord</p>
+  <div class="comment">
+   <span class="markdown">Represents a consolidated view obtained by combining multiple Evidence items for the same real-world situation.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#confidenceScore" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore">confidence Score</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#conflictDetected" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected">conflict Detected</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#conflictResolutionMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod">conflict Resolution Method</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fusedPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage">fused Percentage</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fusesDataFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom">fuses Data From</a> <sup class="type-op" title="object property">op</sup>, <a href="#fusionAlgorithm" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm">fusion Algorithm</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fusionTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp">fusion Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">has Context</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataProcessing">
+  <h3>Data Processing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing</p>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#processingAlgorithm" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm">processing Algorithm</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#producesEvidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence">produces Evidence</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#isProcessed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed">is Processed</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataSource">
+  <h3>Data Source<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource</p>
+  <div class="comment">
+   <span class="markdown">Represents the origin or system producing data. Ex: Camera, Drone, IoT gateway etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#dataQualityScore" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore">data Quality Score</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#sourceLocation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation">source Location</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#sourceSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem">source System</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#fromSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem">from System</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource">has Data Source</a> <sup class="type-op" title="object property">op</sup>, <a href="#responsibleFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor">responsible For</a> <sup class="type-op" title="object property">op</sup>, <a href="#toSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem">to System</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DataStream">
+  <h3>Data Stream<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream</p>
+  <div class="comment">
+   <span class="markdown">A streaming or periodically updated DataSource, e.g. sensor feed, telemetry or logging API.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataCarrier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier">Data Carrier</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#protocol" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol">protocol</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#samplingRate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate">sampling Rate</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#streamedVia" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia">streamed Via</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Dataset">
+  <h3>Dataset<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset</p>
+  <div class="comment">
+   <span class="markdown">Represents a group of content objects collected for a particular purpose or period.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContainer" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer">Data Container</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#collectionEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate">collection End Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#collectionStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate">collection Start Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#datasetName" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName">dataset Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">has Context</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Document">
+  <h3>Document<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document</p>
+  <div class="comment">
+   <span class="markdown">Project documentation: PDFs, specifications, drawings, reports, inspection forms, RFIs.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Evidence">
+  <h3>Evidence<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence</p>
+  <div class="comment">
+   <span class="markdown">Represents an interpreted statement derived from one or more content objects.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#confidenceScore" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore">confidence Score</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#evidenceTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp">evidence Timestamp</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent">has Content</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext">has Context</a> <sup class="type-op" title="object property">op</sup>, <a href="#observedPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage">observed Percentage</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#spatialCoverage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage">spatial Coverage</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#temporalValidityEnd" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd">temporal Validity End</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#temporalValidityStart" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart">temporal Validity Start</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#fusesDataFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom">fuses Data From</a> <sup class="type-op" title="object property">op</sup>, <a href="#producesEvidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence">produces Evidence</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="File">
+  <h3>File<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File</p>
+  <div class="comment">
+   <span class="markdown">Represents a static stored file, such as: JPEG, IFC, PDF etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataCarrier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier">Data Carrier</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#author" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author">author</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#creationDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate">creation Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fileFormat" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat">file Format</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fileName" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName">file Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fileSize" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize">file Size</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasVersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation">has Version Information</a> <sup class="type-op" title="object property">op</sup>, <a href="#supersededBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy">superseded By</a> <sup class="type-op" title="object property">op</sup>, <a href="#supersedes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes">supersedes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#storedAsFile" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile">stored As File</a> <sup class="type-op" title="object property">op</sup>, <a href="#supersededBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy">superseded By</a> <sup class="type-op" title="object property">op</sup>, <a href="#supersedes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes">supersedes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HumanAgent">
+  <h3>Human Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent</p>
+  <div class="comment">
+   <span class="markdown">Human agents such as site engineers, supervisors etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="IdentifierMapping">
+  <h3>Identifier Mapping<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping</p>
+  <div class="comment">
+   <span class="markdown">Represents a mapping between identifiers in different systems.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#fromIdentifier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier">from Identifier</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#fromSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem">from System</a> <sup class="type-op" title="object property">op</sup>, <a href="#mappingConfidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence">mapping Confidence</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#mappingMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod">mapping Method</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#toIdentifier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier">to Identifier</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#toSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem">to System</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping">has Mapping</a> <sup class="type-op" title="object property">op</sup>, <a href="#includes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes">includes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Linkset">
+  <h3>Linkset<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset</p>
+  <div class="comment">
+   <span class="markdown">Represents a set of cross-system identifier mappings.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContainer" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer">Data Container</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping">has Mapping</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Model3D">
+  <h3>Model3 D<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D</p>
+  <div class="comment">
+   <span class="markdown">3D representations: IFC models, point clouds, scan-to-BIM models.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MonitoringAgent">
+  <h3>Monitoring Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent</p>
+  <div class="comment">
+   <span class="markdown">Represents a person or system responsible for capturing or preparing data.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#AutomatedAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent">Automated Agent</a> <sup class="type-c" title="class">c</sup>, <a href="#HumanAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent">Human Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#responsibleFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor">responsible For</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#capturedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy">captured By</a> <sup class="type-op" title="object property">op</sup>, <a href="#versionAuthor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor">version Author</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ScheduleData">
+  <h3>Schedule Data<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData</p>
+  <div class="comment">
+   <span class="markdown">Representations of project schedules or look-ahead plans: XER files, XML, PDF snapshots.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SensorAgent">
+  <h3>Sensor Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent</p>
+  <div class="comment">
+   <span class="markdown">Sensor hardware units.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#AutomatedAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent">Automated Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SensorLog">
+  <h3>Sensor Log<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog</p>
+  <div class="comment">
+   <span class="markdown">Readings from IoT sensors: temperature, humidity, vibration, strain, RFID, etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SoftwareAgent">
+  <h3>Software Agent<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent</p>
+  <div class="comment">
+   <span class="markdown">Background scripts, AI detectors, etc.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#AutomatedAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent">Automated Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VersionInformation">
+  <h3>Version Information<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation</p>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataEntity" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity">Data Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#versionAuthor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor">version Author</a> <sup class="type-op" title="object property">op</sup>, <a href="#versionComment" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment">version Comment</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#versionDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate">version Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#versionNumber" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber">version Number</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasVersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation">has Version Information</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VisualCapture">
+  <h3>Visual Capture<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture</p>
+  <div class="comment">
+   <span class="markdown">Represents visual information such as photos, video, laser scans, or 360° imagery.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#capturedBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy"> <span>captured By</span> </a></li>
+  <li><a href="#derivedFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom"> <span>derived From</span> </a></li>
+  <li><a href="#fromSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem"> <span>from System</span> </a></li>
+  <li><a href="#fusesDataFrom" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom"> <span>fuses Data From</span> </a></li>
+  <li><a href="#hasContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent"> <span>has Content</span> </a></li>
+  <li><a href="#hasContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext"> <span>has Context</span> </a></li>
+  <li><a href="#hasDataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource"> <span>has Data Source</span> </a></li>
+  <li><a href="#hasMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping"> <span>has Mapping</span> </a></li>
+  <li><a href="#hasVersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation"> <span>has Version Information</span> </a></li>
+  <li><a href="#includes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes"> <span>includes</span> </a></li>
+  <li><a href="#isProcessed" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed"> <span>is Processed</span> </a></li>
+  <li><a href="#producesEvidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence"> <span>produces Evidence</span> </a></li>
+  <li><a href="#responsibleFor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor"> <span>responsible For</span> </a></li>
+  <li><a href="#storedAsFile" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile"> <span>stored As File</span> </a></li>
+  <li><a href="#streamedVia" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia"> <span>streamed Via</span> </a></li>
+  <li><a href="#supersededBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy"> <span>superseded By</span> </a></li>
+  <li><a href="#supersedes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes"> <span>supersedes</span> </a></li>
+  <li><a href="#toSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem"> <span>to System</span> </a></li>
+  <li><a href="#versionAuthor" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor"> <span>version Author</span> </a></li>
+ </ul>
+ <div class="entity" id="capturedBy">
+  <h3>captured By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="derivedFrom">
+  <h3>derived From<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom</p>
+  <div class="comment">
+   <span class="markdown">Indicates that one content object is derived from another.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> transitive</p>
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fromSystem">
+  <h3>from System<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fusesDataFrom">
+  <h3>fuses Data From<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasContent">
+  <h3>has Content<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasContext">
+  <h3>has Context<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDataSource">
+  <h3>has Data Source<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasMapping">
+  <h3>has Mapping<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Linkset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset">Linkset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasVersionInformation">
+  <h3>has Version Information<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="includes">
+  <h3>includes<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContainer" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer">Data Container</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isProcessed">
+  <h3>is Processed<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataProcessing" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing">Data Processing</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="producesEvidence">
+  <h3>produces Evidence<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataProcessing" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing">Data Processing</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="responsibleFor">
+  <h3>responsible For<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="storedAsFile">
+  <h3>stored As File<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="streamedVia">
+  <h3>streamed Via<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataStream" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream">Data Stream</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="supersededBy">
+  <h3>superseded By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#supersedes" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes">supersedes</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="supersedes">
+  <h3>supersedes<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#supersededBy" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy">superseded By</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="toSystem">
+  <h3>to System<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="versionAuthor">
+  <h3>version Author<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#MonitoringAgent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent">Monitoring Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#author" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author"> <span>author</span> </a></li>
+  <li><a href="#captureTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp"> <span>capture Timestamp</span> </a></li>
+  <li><a href="#collectionEndDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate"> <span>collection End Date</span> </a></li>
+  <li><a href="#collectionStartDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate"> <span>collection Start Date</span> </a></li>
+  <li><a href="#confidenceScore" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore"> <span>confidence Score</span> </a></li>
+  <li><a href="#conflictDetected" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected"> <span>conflict Detected</span> </a></li>
+  <li><a href="#conflictResolutionMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod"> <span>conflict Resolution Method</span> </a></li>
+  <li><a href="#contentDescription" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription"> <span>content Description</span> </a></li>
+  <li><a href="#creationDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate"> <span>creation Date</span> </a></li>
+  <li><a href="#dataQualityScore" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore"> <span>data Quality Score</span> </a></li>
+  <li><a href="#datasetName" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName"> <span>dataset Name</span> </a></li>
+  <li><a href="#evidenceTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp"> <span>evidence Timestamp</span> </a></li>
+  <li><a href="#fileFormat" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat"> <span>file Format</span> </a></li>
+  <li><a href="#fileName" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName"> <span>file Name</span> </a></li>
+  <li><a href="#fileSize" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize"> <span>file Size</span> </a></li>
+  <li><a href="#fromIdentifier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier"> <span>from Identifier</span> </a></li>
+  <li><a href="#fusedPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage"> <span>fused Percentage</span> </a></li>
+  <li><a href="#fusionAlgorithm" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm"> <span>fusion Algorithm</span> </a></li>
+  <li><a href="#fusionTimestamp" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp"> <span>fusion Timestamp</span> </a></li>
+  <li><a href="#mappingConfidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence"> <span>mapping Confidence</span> </a></li>
+  <li><a href="#mappingMethod" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod"> <span>mapping Method</span> </a></li>
+  <li><a href="#observedPercentage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage"> <span>observed Percentage</span> </a></li>
+  <li><a href="#processingAlgorithm" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm"> <span>processing Algorithm</span> </a></li>
+  <li><a href="#protocol" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol"> <span>protocol</span> </a></li>
+  <li><a href="#samplingRate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate"> <span>sampling Rate</span> </a></li>
+  <li><a href="#sourceLocation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation"> <span>source Location</span> </a></li>
+  <li><a href="#sourceSystem" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem"> <span>source System</span> </a></li>
+  <li><a href="#spatialCoverage" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage"> <span>spatial Coverage</span> </a></li>
+  <li><a href="#temporalValidityEnd" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd"> <span>temporal Validity End</span> </a></li>
+  <li><a href="#temporalValidityStart" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart"> <span>temporal Validity Start</span> </a></li>
+  <li><a href="#toIdentifier" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier"> <span>to Identifier</span> </a></li>
+  <li><a href="#versionComment" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment"> <span>version Comment</span> </a></li>
+  <li><a href="#versionDate" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate"> <span>version Date</span> </a></li>
+  <li><a href="#versionNumber" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber"> <span>version Number</span> </a></li>
+ </ul>
+ <div class="entity" id="author">
+  <h3>author<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="captureTimestamp">
+  <h3>capture Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp</p>
+  <div class="comment">
+   <span class="markdown">When the underlying content was captured/produced</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="collectionEndDate">
+  <h3>collection End Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="collectionStartDate">
+  <h3>collection Start Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="confidenceScore">
+  <h3>confidence Score<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore</p>
+  <div class="comment">
+   <span class="markdown">Numeric confidence value (0–1) expressing how reliable an Evidence item or DataFusionRecord is considered.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="conflictDetected">
+  <h3>conflict Detected<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#boolean" target="_blank" title="http://www.w3.org/2001/XMLSchema#boolean">boolean</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="conflictResolutionMethod">
+  <h3>conflict Resolution Method<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="contentDescription">
+  <h3>content Description<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataContent" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent">Data Content</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="creationDate">
+  <h3>creation Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="dataQualityScore">
+  <h3>data Quality Score<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore</p>
+  <div class="comment">
+   <span class="markdown">Numeric confidence value (0–1) expressing how reliable an DataSource is considered.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="datasetName">
+  <h3>dataset Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Dataset" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="evidenceTimestamp">
+  <h3>evidence Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp</p>
+  <div class="comment">
+   <span class="markdown">When the evidence record was entered into the system</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fileFormat">
+  <h3>file Format<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fileName">
+  <h3>file Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fileSize">
+  <h3>file Size<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#File" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File">File</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fromIdentifier">
+  <h3>from Identifier<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fusedPercentage">
+  <h3>fused Percentage<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fusionAlgorithm">
+  <h3>fusion Algorithm<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="fusionTimestamp">
+  <h3>fusion Timestamp<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataFusionRecord" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord">Data Fusion Record</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mappingConfidence">
+  <h3>mapping Confidence<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mappingMethod">
+  <h3>mapping Method<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="observedPercentage">
+  <h3>observed Percentage<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="processingAlgorithm">
+  <h3>processing Algorithm<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataProcessing" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing">Data Processing</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="protocol">
+  <h3>protocol<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataStream" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream">Data Stream</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="samplingRate">
+  <h3>sampling Rate<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataStream" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream">Data Stream</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="sourceLocation">
+  <h3>source Location<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="sourceSystem">
+  <h3>source System<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataSource" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource">Data Source</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="spatialCoverage">
+  <h3>spatial Coverage<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="temporalValidityEnd">
+  <h3>temporal Validity End<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="temporalValidityStart">
+  <h3>temporal Validity Start<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Evidence" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence">Evidence</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="toIdentifier">
+  <h3>to Identifier<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#IdentifierMapping" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping">Identifier Mapping</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="versionComment">
+  <h3>version Comment<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="versionDate">
+  <h3>version Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="versionNumber">
+  <h3>version Number<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber</p>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#VersionInformation" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation">Version Information</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#AsBuiltContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext"> <span>As Built Context</span> </a></li>
+  <li><a href="#LookAheadContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext"> <span>Look Ahead Context</span> </a></li>
+  <li><a href="#MonitoringContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext"> <span>Monitoring Context</span> </a></li>
+  <li><a href="#PlanningContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext"> <span>Planning Context</span> </a></li>
+ </ul>
+ <div class="entity" id="AsBuiltContext">
+  <h3>As Built Context<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LookAheadContext">
+  <h3>Look Ahead Context<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MonitoringContext">
+  <h3>Monitoring Context<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PlanningContext">
+  <h3>Planning Context<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DataContext" title="http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext">Data Context</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

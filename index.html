@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OntoCPM: an ontology for automated construction progress monitoring</title>
+<meta name="description" content="OntoCPM is a modular OWL 2 ontology for automated construction progress monitoring, linking BIM, schedules, site data and progress inference.">
+<style>
+:root{--ink:#1d2433;--muted:#5a6475;--line:#dfe3ea;--accent:#1f5f8b;--bg:#fbfbf9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#14324a;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header .wrap{padding:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:2.6rem;margin:0 0 6px}
+header p{margin:4px 0;color:#d6e2ec;max-width:760px}
+.meta{margin-top:18px;font-size:.92rem;color:#b8cad8}
+.meta span{margin-right:18px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;padding:12px 24px;flex-wrap:wrap}
+nav a{color:var(--accent);text-decoration:none;font-size:.95rem}
+section{padding:36px 0 8px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:1.7rem;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card.core{border-left:4px solid var(--accent)}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0 0 10px}
+.stats{color:var(--muted);font-size:.88rem}
+.links a{display:inline-block;margin:0 12px 4px 0;font-size:.92rem}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4f7}
+code{font-family:Consolas,Menlo,monospace;font-size:.86rem;word-break:break-all}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid #b8860b;padding:12px 16px;border-radius:4px;font-size:.94rem}
+.cite{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:4px}
+.arch{display:block;margin:8px auto 4px;max-width:100%}
+footer{margin-top:40px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>OntoCPM</h1>
+  <p><strong>An ontology for automated construction progress monitoring</strong></p>
+  <p>OntoCPM is a modular OWL 2 ontology that links BIM elements, construction schedules, site data and resources, so that progress can be inferred, checked and traced back to its evidence.</p>
+  <div class="meta"><span>Version 1.0.0</span><span>Modified 7 December 2026</span><span>Licence: CC BY 4.0</span></div>
+</div></header>
+<nav><div class="wrap">
+  <a href="#modules">Modules</a><a href="#structure">Structure</a><a href="#namespaces">Namespaces</a><a href="#alignments">Alignments</a><a href="#cite">How to cite</a><a href="#authors">Authors</a>
+</div></nav>
+<main class="wrap">
+
+<section id="modules">
+  <h2>Modules</h2>
+  <p>OntoCPM has six modules. The Core module imports the other five, so loading Core loads the whole ontology. Each module has its own documentation page, an interactive diagram and downloadable files.</p>
+  <div class="grid">
+    <article class="card core">
+      <h3>Core</h3>
+      <p>Brings the other five modules together and defines the progress monitoring concepts: progress inference, progress and readiness states, deviations, alerts and KPIs.</p>
+      <p class="stats">10 classes &middot; 35 object properties &middot; 13 data properties &middot; 34 individuals</p>
+      <p class="links"><a href="core/index-en.html">Documentation</a><a href="core/webvowl/index.html">Diagram (WebVOWL)</a><a href="core/ontology.ttl" download="OntoCPM-Core.ttl">Turtle</a><a href="core/ontology.owl" download="OntoCPM-Core.owl">RDF/XML</a></p>
+    </article>
+    <article class="card">
+      <h3>Product</h3>
+      <p>Physical entities in the project (spaces and building elements) and their relationships. Reuses BOT and BEO.</p>
+      <p class="stats">3 classes &middot; 15 object properties &middot; 19 data properties</p>
+      <p class="links"><a href="product/index-en.html">Documentation</a><a href="product/webvowl/index.html">Diagram (WebVOWL)</a><a href="product/ontology.ttl" download="OntoCPM-Product.ttl">Turtle</a><a href="product/ontology.owl" download="OntoCPM-Product.owl">RDF/XML</a></p>
+    </article>
+    <article class="card">
+      <h3>Process</h3>
+      <p>Construction processes: phases, activities and their prerequisites (precedence, resource and logistic), with prerequisite states.</p>
+      <p class="stats">10 classes &middot; 8 object properties &middot; 8 data properties &middot; 4 individuals</p>
+      <p class="links"><a href="process/index-en.html">Documentation</a><a href="process/webvowl/index.html">Diagram (WebVOWL)</a><a href="process/ontology.ttl" download="OntoCPM-Process.ttl">Turtle</a><a href="process/ontology.owl" download="OntoCPM-Process.owl">RDF/XML</a></p>
+    </article>
+    <article class="card">
+      <h3>Schedule</h3>
+      <p>Planning and tracking of activities over time: scheduled activities, milestones, dependencies, planned and actual dates, baselines and updates.</p>
+      <p class="stats">6 classes &middot; 8 object properties &middot; 16 data properties &middot; 8 individuals</p>
+      <p class="links"><a href="schedule/index-en.html">Documentation</a><a href="schedule/webvowl/index.html">Diagram (WebVOWL)</a><a href="schedule/ontology.ttl" download="OntoCPM-Schedule.ttl">Turtle</a><a href="schedule/ontology.owl" download="OntoCPM-Schedule.owl">RDF/XML</a></p>
+    </article>
+    <article class="card">
+      <h3>Resource</h3>
+      <p>Resources associated with a construction project: labour, crews, trades, equipment, materials and material batches, and their allocation.</p>
+      <p class="stats">10 classes &middot; 6 object properties &middot; 20 data properties</p>
+      <p class="links"><a href="resource/index-en.html">Documentation</a><a href="resource/webvowl/index.html">Diagram (WebVOWL)</a><a href="resource/ontology.ttl" download="OntoCPM-Resource.ttl">Turtle</a><a href="resource/ontology.owl" download="OntoCPM-Resource.owl">RDF/XML</a></p>
+    </article>
+    <article class="card">
+      <h3>Data</h3>
+      <p>How progress data is captured, stored, organised and linked across systems: data sources, agents, evidence, datasets, linksets and identifier mappings.</p>
+      <p class="stats">25 classes &middot; 19 object properties &middot; 34 data properties &middot; 4 individuals</p>
+      <p class="links"><a href="data/index-en.html">Documentation</a><a href="data/webvowl/index.html">Diagram (WebVOWL)</a><a href="data/ontology.ttl" download="OntoCPM-Data.ttl">Turtle</a><a href="data/ontology.owl" download="OntoCPM-Data.owl">RDF/XML</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>Structure</h2>
+  <svg class="arch" viewBox="0 0 760 250" width="760" role="img" aria-label="Core imports Product, Process, Schedule, Resource and Data. Product reuses BOT and BEO.">
+    <style>text{font:14px -apple-system,Segoe UI,Arial,sans-serif;fill:#1d2433} .b{fill:#fff;stroke:#9fb3c8} .c{fill:#e6eff6;stroke:#1f5f8b;stroke-width:1.5} .x{fill:#f6f3ea;stroke:#c9b98b;stroke-dasharray:4 3} line{stroke:#7b8ca0;stroke-width:1.2} .s{font-size:12px;fill:#5a6475}</style>
+    <rect class="c" x="300" y="14" width="160" height="44" rx="6"/><text x="380" y="41" text-anchor="middle">Core</text>
+    <text x="474" y="40" class="s">imports</text>
+    <line x1="380" y1="58" x2="80" y2="118"/><rect class="b" x="20" y="118" width="120" height="40" rx="6"/><text x="80" y="143" text-anchor="middle">Product</text><line x1="380" y1="58" x2="230" y2="118"/><rect class="b" x="170" y="118" width="120" height="40" rx="6"/><text x="230" y="143" text-anchor="middle">Process</text><line x1="380" y1="58" x2="380" y2="118"/><rect class="b" x="320" y="118" width="120" height="40" rx="6"/><text x="380" y="143" text-anchor="middle">Schedule</text><line x1="380" y1="58" x2="530" y2="118"/><rect class="b" x="470" y="118" width="120" height="40" rx="6"/><text x="530" y="143" text-anchor="middle">Resource</text><line x1="380" y1="58" x2="680" y2="118"/><rect class="b" x="620" y="118" width="120" height="40" rx="6"/><text x="680" y="143" text-anchor="middle">Data</text>
+    <line x1="80" y1="158" x2="60" y2="196"/><line x1="80" y1="158" x2="170" y2="196"/>
+    <rect class="x" x="10" y="196" width="100" height="36" rx="6"/><text x="60" y="219" text-anchor="middle">BOT</text>
+    <rect class="x" x="120" y="196" width="100" height="36" rx="6"/><text x="170" y="219" text-anchor="middle">BEO</text>
+    <text x="236" y="219" class="s">reused external ontologies</text>
+  </svg>
+  <p>The Product module reuses the Building Topology Ontology (BOT) and the Building Element Ontology (BEO): <code>CPM-Product:BuildingElement</code> is equivalent to <code>beo:BuildingElement</code> and a subclass of <code>bot:Element</code>, <code>CPM-Product:SpatialElement</code> is equivalent to <code>bot:Zone</code>, and <code>CPM-Product:hasComponent</code> is a subproperty of <code>bot:hasSubElement</code>.</p>
+</section>
+
+<section id="namespaces">
+  <h2>Namespaces</h2>
+  <table><tr><th>Prefix</th><th>Namespace</th></tr><tr><td><code>CPM-Core</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/10/Core#</code></td></tr><tr><td><code>CPM-Product</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/8/Product#</code></td></tr><tr><td><code>CPM-Process</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/8/Process#</code></td></tr><tr><td><code>CPM-Schedule</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#</code></td></tr><tr><td><code>CPM-Resource</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#</code></td></tr><tr><td><code>CPM-Data</code></td><td><code>http://www.semanticweb.org/ashad/ontologies/2025/10/Data#</code></td></tr></table>
+  <p class="note">These namespace addresses identify the terms; they are not web pages. To use OntoCPM, download the Turtle or RDF/XML files from the module cards above, or load <code>core/ontology.ttl</code> together with the five module files in Protégé or a triple store such as GraphDB.</p>
+</section>
+
+<section id="alignments">
+  <h2>Alignments to other ontologies</h2>
+  <p>Six separate bridging files relate OntoCPM to widely used vocabularies. They are proposed alignments and do not change OntoCPM itself. They use <code>rdfs:subClassOf</code> and <code>rdfs:subPropertyOf</code> only (no equivalence), plus annotation matches where meanings only overlap. See the <a href="alignments/README.md">alignment notes</a> for the principles and checks.</p>
+  <table><tr><th>Target</th><th>Domain</th><th>Kind of alignment</th><th>File</th></tr><tr><td>PROV-O</td><td>W3C provenance</td><td>Logical plus mapping annotations</td><td><a href="alignments/ontocpm-align-prov.ttl" download>ontocpm-align-prov.ttl</a></td></tr><tr><td>DCAT 3</td><td>W3C data catalogues</td><td>Logical for Dataset and Linkset, annotations otherwise</td><td><a href="alignments/ontocpm-align-dcat.ttl" download>ontocpm-align-dcat.ttl</a></td></tr><tr><td>BFO 2020 and IAO</td><td>Upper ontology (ISO/IEC 21838-2)</td><td>Logical, mixed-category classes left unmapped</td><td><a href="alignments/ontocpm-align-bfo.ttl" download>ontocpm-align-bfo.ttl</a></td></tr><tr><td>DiCon 0.5</td><td>Digital construction</td><td>Logical plus annotations</td><td><a href="alignments/ontocpm-align-dicon.ttl" download>ontocpm-align-dicon.ttl</a></td></tr><tr><td>DTC</td><td>Digital twin construction (TUM)</td><td>Logical plus annotations</td><td><a href="alignments/ontocpm-align-dtc.ttl" download>ontocpm-align-dtc.ttl</a></td></tr><tr><td>ifcOWL IFC4 ADD2 TC1</td><td>BIM schema</td><td>Annotations and documented transformation paths only</td><td><a href="alignments/ontocpm-align-ifcowl.ttl" download>ontocpm-align-ifcowl.ttl</a></td></tr></table>
+</section>
+
+<section id="cite">
+  <h2>How to cite</h2>
+  <div class="cite">Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) <i>OntoCPM: an ontology for automated construction progress monitoring</i>, version 1.0.0. University of Nottingham.</div>
+</section>
+
+<section id="authors">
+  <h2>Authors</h2>
+  <p>Asha Palihakkara, Carlos Osorio-Sandoval, Walid Tizani and Zigeng Fang<br>
+  University of Nottingham, UK</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+  OntoCPM is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it with appropriate credit.
+  Module pages were generated with <a href="https://github.com/dgarijo/Widoco">WIDOCO</a>.
+</div></footer>
+</body>
+</html>

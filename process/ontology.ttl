@@ -1,0 +1,260 @@
+@prefix : <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix CPM-Process: <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@base <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> rdf:type owl:Ontology ;
+                                                               rdfs:comment "Define the processes involved in construction, and their logical relationships." .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities
+CPM-Process:hasActivities rdf:type owl:ObjectProperty ;
+                          owl:inverseOf CPM-Process:isInPhase ;
+                          rdfs:domain CPM-Process:Phase ;
+                          rdfs:range CPM-Process:Activity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite
+CPM-Process:hasPrerequisite rdf:type owl:ObjectProperty ;
+                            rdfs:domain CPM-Process:Activity ;
+                            rdfs:range CPM-Process:Prerequisite ;
+                            rdfs:comment "Links an Activity to a Prerequisite that must be fulfilled before or during execution." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState
+CPM-Process:hasPrerequisiteState rdf:type owl:ObjectProperty ,
+                                          owl:FunctionalProperty ;
+                                 rdfs:domain CPM-Process:Prerequisite ;
+                                 rdfs:range CPM-Process:PrerequisiteState ;
+                                 rdfs:comment "Links a Prerequisite to its current state." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity
+CPM-Process:hasSubActivity rdf:type owl:ObjectProperty ;
+                           owl:inverseOf CPM-Process:isSubActivityOf ;
+                           rdf:type owl:TransitiveProperty ;
+                           rdfs:domain CPM-Process:Activity ;
+                           rdfs:range CPM-Process:Activity ;
+                           rdfs:comment "Links an Activity to more detailed sub-activities in a work breakdown hierarchy." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase
+CPM-Process:isInPhase rdf:type owl:ObjectProperty ;
+                      rdfs:domain CPM-Process:Activity ;
+                      rdfs:range CPM-Process:Phase ;
+                      rdfs:comment "A grouping of activities at a higher level." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf
+CPM-Process:isSubActivityOf rdf:type owl:ObjectProperty ,
+                                     owl:TransitiveProperty ;
+                            rdfs:domain CPM-Process:Activity ;
+                            rdfs:range CPM-Process:Activity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity
+CPM-Process:precedenceFromActivity rdf:type owl:ObjectProperty ;
+                                   rdfs:domain CPM-Process:PrecedencePrerequisite ;
+                                   rdfs:range CPM-Process:Activity ;
+                                   rdfs:comment "Links a PrecedencePrerequisite to the predecessor Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity
+CPM-Process:precedenceToActivity rdf:type owl:ObjectProperty ;
+                                 rdfs:domain CPM-Process:PrecedencePrerequisite ;
+                                 rdfs:range CPM-Process:Activity ;
+                                 rdfs:comment "Links a PrecedencePrerequisite to the successor Activity." .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription
+CPM-Process:activityDescription rdf:type owl:DatatypeProperty ;
+                                rdfs:domain CPM-Process:Activity ;
+                                rdfs:range xsd:string ;
+                                rdfs:comment "Description on the scope of a certain activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID
+CPM-Process:activityID rdf:type owl:DatatypeProperty ;
+                       rdfs:domain CPM-Process:Activity ;
+                       rdfs:range xsd:string ;
+                       rdfs:comment "Identifier for a given Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName
+CPM-Process:activityName rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Process:Activity ;
+                         rdfs:range xsd:string ;
+                         rdfs:comment "Human readable name for a given Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType
+CPM-Process:activityType rdf:type owl:DatatypeProperty ;
+                         rdfs:domain CPM-Process:Activity ;
+                         rdfs:range xsd:string ;
+                         rdfs:comment "A type of grouping a given activity belongs to." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable
+CPM-Process:isTrackable rdf:type owl:DatatypeProperty ;
+                        rdfs:domain CPM-Process:Activity ;
+                        rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription
+CPM-Process:prerequisiteDescription rdf:type owl:DatatypeProperty ;
+                                    rdfs:domain CPM-Process:Prerequisite ;
+                                    rdfs:range xsd:string ;
+                                    rdfs:comment "A human-readable text on the prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID
+CPM-Process:prerequisiteID rdf:type owl:DatatypeProperty ;
+                           rdfs:domain CPM-Process:Prerequisite ;
+                           rdfs:range xsd:string ;
+                           rdfs:comment "Identifier for a specific prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode
+CPM-Process:wbsCode rdf:type owl:DatatypeProperty ;
+                    rdfs:domain CPM-Process:Activity ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Work break down code for a certain activity." .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity
+CPM-Process:Activity rdf:type owl:Class ;
+                     rdfs:subClassOf CPM-Process:Process ;
+                     rdfs:comment "A central class representing a construction activity or tasks performed by an agent." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity
+CPM-Process:ConstructionActivity rdf:type owl:Class ;
+                                 rdfs:subClassOf CPM-Process:Activity ;
+                                 owl:disjointWith CPM-Process:ManagementActivity ;
+                                 rdfs:comment "Activities involving physical construction work on site." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite
+CPM-Process:LogisticPrerequisite rdf:type owl:Class ;
+                                 rdfs:subClassOf CPM-Process:Prerequisite ;
+                                 rdfs:comment "Represents other requirements (permits, external conditions)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity
+CPM-Process:ManagementActivity rdf:type owl:Class ;
+                               rdfs:subClassOf CPM-Process:Activity ;
+                               rdfs:comment "Activities that are administrative or inspection-oriented (non-construction)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase
+CPM-Process:Phase rdf:type owl:Class ;
+                  rdfs:subClassOf CPM-Process:Process ;
+                  rdfs:comment "A higher-level grouping of activities." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite
+CPM-Process:PrecedencePrerequisite rdf:type owl:Class ;
+                                   rdfs:subClassOf CPM-Process:Prerequisite ;
+                                   rdfs:comment "Represents a dependency on another Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite
+CPM-Process:Prerequisite rdf:type owl:Class ;
+                         rdfs:comment "An abstract class for any condition or conditions that need to be satisfied before an acitvity can proceed." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState
+CPM-Process:PrerequisiteState rdf:type owl:Class ;
+                              owl:equivalentClass [ rdf:type owl:Class ;
+                                                    owl:oneOf ( CPM-Process:NotApplicable
+                                                                CPM-Process:PartiallySatisfied
+                                                                CPM-Process:Pending
+                                                                CPM-Process:Satisfied
+                                                              )
+                                                  ] ;
+                              rdfs:comment "An enumerated class representing the value of possible states of a prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process
+CPM-Process:Process rdf:type owl:Class ;
+                    rdfs:comment "An abstract class for any process type." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite
+CPM-Process:ResourcePrerequisite rdf:type owl:Class ;
+                                 rdfs:subClassOf CPM-Process:Prerequisite ;
+                                 rdfs:comment "Represents requirement of resource availability for activities to proceed." .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable
+CPM-Process:NotApplicable rdf:type owl:NamedIndividual ,
+                                   CPM-Process:PrerequisiteState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied
+CPM-Process:PartiallySatisfied rdf:type owl:NamedIndividual ,
+                                        CPM-Process:PrerequisiteState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending
+CPM-Process:Pending rdf:type owl:NamedIndividual ,
+                             CPM-Process:PrerequisiteState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied
+CPM-Process:Satisfied rdf:type owl:NamedIndividual ,
+                               CPM-Process:PrerequisiteState .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( CPM-Process:LogisticPrerequisite
+                CPM-Process:PrecedencePrerequisite
+                CPM-Process:ResourcePrerequisite
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    Ontology metadata (documentation annotations only)
+#################################################################
+
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#>
+    <http://purl.org/dc/terms/title> "OntoCPM Process module"@en ;
+    <http://purl.org/dc/terms/description> "Define the processes involved in construction, and their logical relationships."@en ;
+    <http://purl.org/dc/terms/creator> "Asha Palihakkara" ;
+    <http://purl.org/dc/terms/creator> "Carlos Osorio-Sandoval" ;
+    <http://purl.org/dc/terms/creator> "Walid Tizani" ;
+    <http://purl.org/dc/terms/creator> "Zigeng Fang" ;
+    <http://purl.org/dc/terms/publisher> "University of Nottingham" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+    <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" ;
+    <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Process" ;
+    <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/8/Process#" ;
+    <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." .

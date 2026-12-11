@@ -1,0 +1,106 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix align: <http://www.semanticweb.org/ashad/ontologies/2025/align/schema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix ifc:   <https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD2_TC1/OWL#> .
+@prefix core:  <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix proc:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#> .
+@prefix prod:  <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#> .
+@prefix res:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#> .
+@prefix sch:   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#> .
+
+# OntoCPM to ifcOWL (IFC4 ADD2 TC1) alignment.
+# ifcOWL is a direct translation of the IFC EXPRESS schema: its classes carry
+# EXPRESS-derived restrictions and its attributes are reified objects
+# (for example IfcGloballyUniqueId, IfcLagTime). Subclassing would import those
+# constraints and the whole ifcOWL TBox, so this file uses non-entailing
+# annotation matches and documented ETL paths only. OntoCPM's product layer is instead logically aligned to BOT and BEO,
+# which the Product module already imports.
+
+<http://www.semanticweb.org/ashad/ontologies/2025/align/ifcowl>
+    a owl:Ontology ;
+    rdfs:label "OntoCPM - ifcOWL (IFC4 ADD2 TC1) alignment" ;
+    dct:created "2026-11-04"^^xsd:date ;
+    rdfs:comment "Annotation-level correspondences that document where OntoCPM terms come from in IFC 4 (ISO 16739). Usable to drive an IFC-to-OntoCPM ETL." .
+
+# Mapping annotations. SKOS defines skos:closeMatch etc. as object properties
+# between concepts, so using them as OWL annotation properties would clash if
+# SKOS were loaded. These local annotation properties carry the same intended
+# meaning without that clash.
+align:closeMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#closeMatch> ;
+    rdfs:comment "Close correspondence in meaning; no logical commitment." .
+align:broadMatch   a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#broadMatch> ;
+    rdfs:comment "The target is broader; no logical commitment." .
+align:relatedMatch a owl:AnnotationProperty ; rdfs:seeAlso <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    rdfs:comment "Related concepts with different scope, subject or value model; no logical commitment." .
+
+
+# ---------- Product ----------
+prod:Product         align:closeMatch ifc:IfcProduct .
+prod:BuildingElement align:closeMatch ifc:IfcBuildingElement ;
+                     align:broadMatch ifc:IfcElement .
+prod:SpatialElement  align:closeMatch ifc:IfcSpatialElement .
+prod:ifcGuid         align:relatedMatch ifc:globalId_IfcRoot ;
+    rdfs:comment "ETL path: the GlobalId value is wrapped in an IfcGloballyUniqueId object in ifcOWL." .
+# ETL paths (an OntoCPM property corresponds to an objectified IFC relationship,
+# so these are documented, not asserted):
+#   prod:locatedIn    <- IfcRelContainedInSpatialStructure (RelatedElements -> RelatingStructure)
+#   prod:hasComponent <- IfcRelAggregates (RelatingObject -> RelatedObjects)
+
+# ---------- Process and schedule ----------
+proc:Process         align:closeMatch ifc:IfcProcess .
+proc:Activity        align:relatedMatch ifc:IfcTask ;
+    rdfs:comment "IFC does not separate the work from its schedule entry; the IfcTask corresponds most closely to ScheduledActivity." .
+# ETL path: core:constructs <- IfcRelAssignsToProcess (RelatingProcess IfcTask, RelatedObjects products),
+# as exported by Synchro and other 4D tools.
+sch:Schedule          align:closeMatch ifc:IfcWorkSchedule .
+sch:ScheduledActivity align:closeMatch ifc:IfcTask ;
+                      align:relatedMatch ifc:IfcTaskTime ;
+    rdfs:comment "The schedule entry corresponds to IfcTask; its dates come from the IfcTaskTime attached through taskTime_IfcTask." .
+sch:Milestone         align:relatedMatch ifc:IfcTask ;
+    rdfs:comment "ETL path: an IfcTask with isMilestone_IfcTask = TRUE." .
+sch:ActivityDependency align:closeMatch ifc:IfcRelSequence .
+# Attribute correspondences below are ETL paths, not equivalences: ifcOWL wraps
+# values in EXPRESS objects (for example IfcDateTime, IfcLagTime), and the
+# task dates are reached through IfcTask -> taskTime_IfcTask -> IfcTaskTime.
+sch:dependsOn         align:relatedMatch ifc:relatingProcess_IfcRelSequence .
+sch:hasDependencyType align:relatedMatch ifc:sequenceType_IfcRelSequence .
+sch:lagDuration       align:relatedMatch ifc:timeLag_IfcRelSequence .
+sch:plannedStartDate  align:relatedMatch ifc:scheduleStart_IfcTaskTime .
+sch:plannedEndDate    align:relatedMatch ifc:scheduleFinish_IfcTaskTime .
+sch:actualStartDate   align:relatedMatch ifc:actualStart_IfcTaskTime .
+sch:actualEndDate     align:relatedMatch ifc:actualFinish_IfcTaskTime .
+sch:scheduledDuration align:relatedMatch ifc:scheduleDuration_IfcTaskTime .
+sch:totalFloat        align:relatedMatch ifc:totalFloat_IfcTaskTime .
+sch:isCritical        align:relatedMatch ifc:isCritical_IfcTaskTime .
+
+# Dependency types = IfcSequenceEnum values
+sch:Finish-Start  align:closeMatch ifc:FINISH_START .
+sch:Start-Start   align:closeMatch ifc:START_START .
+sch:Finish-Finish align:closeMatch ifc:FINISH_FINISH .
+sch:Start-Finish  align:closeMatch ifc:START_FINISH .
+
+# Schedule types = IfcWorkScheduleTypeEnum values
+sch:BaselineSchedule  align:closeMatch ifc:BASELINE .
+sch:ActualSchedule    align:closeMatch ifc:ACTUAL .
+sch:RevisedSchedule   align:broadMatch ifc:PLANNED .
+sch:LookAheadSchedule align:broadMatch ifc:PLANNED .
+
+# ---------- Resources ----------
+res:Resource          align:closeMatch ifc:IfcConstructionResource .
+res:Crew              align:closeMatch ifc:IfcCrewResource .
+res:Labour            align:closeMatch ifc:IfcLaborResource .
+res:Equipment         align:closeMatch ifc:IfcConstructionEquipmentResource .
+res:Material          align:closeMatch ifc:IfcConstructionMaterialResource .
+res:Role              align:closeMatch ifc:IfcActorRole .
+res:ProjectPersonnel  align:relatedMatch ifc:IfcPerson , ifc:IfcActor .
+res:ResourceAllocation align:relatedMatch ifc:IfcRelAssignsToProcess ;
+    rdfs:comment "Resources used by a task are assigned to the process. IfcRelAssignsToResource is the reverse situation (objects such as actors assigned to a resource)." .
+
+# ---------- Not in IFC ----------
+# Evidence, ProgressInference, DataFusionRecord, statuses, readiness,
+# prerequisite state, deviations and KPIs have no IFC counterpart. IFC records
+# planned and actual dates but not observations, conclusions or their provenance.

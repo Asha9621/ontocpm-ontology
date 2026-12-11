@@ -1,0 +1,517 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#"
+     xml:base="http://www.semanticweb.org/ashad/ontologies/2025/8/Process"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#">
+        <terms:bibliographicCitation>Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham.</terms:bibliographicCitation>
+        <terms:creator>Asha Palihakkara</terms:creator>
+        <terms:creator>Carlos Osorio-Sandoval</terms:creator>
+        <terms:creator>Walid Tizani</terms:creator>
+        <terms:creator>Zigeng Fang</terms:creator>
+        <terms:description xml:lang="en">Define the processes involved in construction, and their logical relationships.</terms:description>
+        <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-07</terms:modified>
+        <terms:publisher>University of Nottingham</terms:publisher>
+        <terms:title xml:lang="en">OntoCPM Process module</terms:title>
+        <vann:preferredNamespacePrefix>CPM-Process</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>http://www.semanticweb.org/ashad/ontologies/2025/8/Process#</vann:preferredNamespaceUri>
+        <rdfs:comment>Define the processes involved in construction, and their logical relationships.</rdfs:comment>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:comment>Links an Activity to a Prerequisite that must be fulfilled before or during execution.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"/>
+        <rdfs:comment>Links a Prerequisite to its current state.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:comment>Links an Activity to more detailed sub-activities in a work breakdown hierarchy.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase"/>
+        <rdfs:comment>A grouping of activities at a higher level.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:comment>Links a PrecedencePrerequisite to the predecessor Activity.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:comment>Links a PrecedencePrerequisite to the successor Activity.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Description on the scope of a certain activity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Identifier for a given Activity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Human readable name for a given Activity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A type of grouping a given activity belongs to.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A human-readable text on the prerequisite.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Identifier for a specific prerequisite.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Work break down code for a certain activity.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process"/>
+        <rdfs:comment>A central class representing a construction activity or tasks performed by an agent.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity"/>
+        <rdfs:comment>Activities involving physical construction work on site.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:comment>Represents other requirements (permits, external conditions).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity"/>
+        <rdfs:comment>Activities that are administrative or inspection-oriented (non-construction).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process"/>
+        <rdfs:comment>A higher-level grouping of activities.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:comment>Represents a dependency on another Activity.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite">
+        <rdfs:comment>An abstract class for any condition or conditions that need to be satisfied before an acitvity can proceed.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>An enumerated class representing the value of possible states of a prerequisite.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process">
+        <rdfs:comment>An abstract class for any process type.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite"/>
+        <rdfs:comment>Represents requirement of resource availability for activities to proceed.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+
