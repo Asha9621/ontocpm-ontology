@@ -4,7 +4,7 @@ An ontology for automated construction progress monitoring.
 
 OntoCPM is a modular OWL 2 ontology that links BIM elements, construction schedules, site data and resources, so that progress can be inferred, checked and traced back to its evidence.
 
-Documentation website: https://YOUR-USERNAME.github.io/ontocpm/
+Documentation website: https://asha9621.github.io/ontocpm-ontology/
 
 ## Modules
 

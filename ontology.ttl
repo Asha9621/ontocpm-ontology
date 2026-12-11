@@ -1,0 +1,2419 @@
+@prefix : <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/ashad/ontologies/2025/10/Core#> .
+
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Core> rdf:type owl:Ontology ;
+                                                            owl:imports <https://pi.pauwel.be/voc/buildingelement> ,
+                                                                        <https://w3id.org/bot-0.3.2> ;
+                                                            <http://purl.org/dc/terms/abstract> "OntoCPM is a modular OWL 2 ontology for automated construction progress monitoring. It links BIM elements, construction schedules, site data and resources, so that the progress of activities and elements can be inferred from evidence, compared with the plan, and traced back to the data it came from."@en ;
+                                                            <http://purl.org/dc/terms/bibliographicCitation> "Palihakkara, A., Osorio-Sandoval, C., Tizani, W. and Fang, Z. (2026) OntoCPM: an ontology for automated construction progress monitoring, version 1.0.0. University of Nottingham." ;
+                                                            <http://purl.org/dc/terms/creator> "Asha Palihakkara" ,
+                                                                                               "Carlos Osorio-Sandoval" ,
+                                                                                               "Walid Tizani" ,
+                                                                                               "Zigeng Fang" ;
+                                                            <http://purl.org/dc/terms/description> "OntoCPM is a modular OWL 2 ontology for automated construction progress monitoring. It links BIM elements, construction schedules, site data and resources, so that the progress of activities and elements can be inferred from evidence, compared with the plan, and traced back to the data it came from."@en ;
+                                                            <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                                                            <http://purl.org/dc/terms/modified> "2026-12-11"^^xsd:date ;
+                                                            <http://purl.org/dc/terms/publisher> "University of Nottingham" ;
+                                                            <http://purl.org/dc/terms/title> "OntoCPM"@en ;
+                                                            <http://purl.org/vocab/vann/preferredNamespacePrefix> "CPM-Core" ;
+                                                            <http://purl.org/vocab/vann/preferredNamespaceUri> "http://www.semanticweb.org/ashad/ontologies/2025/10/Core#" ;
+                                                            rdfs:comment "OntoCPM (Ontology for Automated Construction Progress Monitoring). This file merges all six modules (Core, Product, Process, Schedule, Resource, Data) for documentation; the modules are also published separately."@en ;
+                                                            owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertAbout
+:alertAbout rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf owl:topObjectProperty ;
+            rdfs:domain :Alert ;
+            rdfs:range [ rdf:type owl:Class ;
+                         owl:unionOf ( :Deviation
+                                       :KPI
+                                       :ProgressInference
+                                       <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                     )
+                       ] ;
+            rdfs:comment "What the alert concerns or was triggered by." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertedTo
+:alertedTo rdf:type owl:ObjectProperty ;
+           rdfs:domain :Alert ;
+           rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> ;
+           rdfs:comment "Person responsible for responding to the alert." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#allocatedToActivity
+:allocatedToActivity rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     owl:inverseOf :hasResourceAllocation ;
+                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> ;
+                     rdfs:range [ rdf:type owl:Class ;
+                                  owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                              )
+                                ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#calculatedFrom
+:calculatedFrom rdf:type owl:ObjectProperty ;
+                rdfs:domain :KPI ;
+                rdfs:range :ProgressInference ;
+                rdfs:comment "Links a KPI to the underlying data it is computed from." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#capturedInLocation
+:capturedInLocation rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain [ rdf:type owl:Class ;
+                                  owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog>
+                                                <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture>
+                                              )
+                                ] ;
+                    rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#constructs
+:constructs rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf owl:topObjectProperty ;
+            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+            rdfs:range [ rdf:type owl:Class ;
+                         owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                       <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                     )
+                       ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationIn
+:hasDeviationIn rdf:type owl:ObjectProperty ;
+                rdfs:domain :Deviation ;
+                rdfs:range [ rdf:type owl:Class ;
+                             owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                           <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                         )
+                           ] ;
+                rdfs:comment "The entity about which the deviation has been detected." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasDeviationType
+:hasDeviationType rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Deviation ;
+                  rdfs:range :DeviationType ;
+                  rdfs:comment "Specifies the type of deviation: schedule, quantity, spatial, quality, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasInferredStatus
+:hasInferredStatus rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain :ProgressInference ;
+                   rdfs:range :ProgressStatus ;
+                   rdfs:comment "Specifies the progress status resulting from the inference." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasModelRepresentation
+:hasModelRepresentation rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf owl:topObjectProperty ;
+                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> ;
+                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasObservedStatus
+:hasObservedStatus rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                   rdfs:range :ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasProgressStatus
+:hasProgressStatus rdf:type owl:ObjectProperty ;
+                   rdfs:domain [ rdf:type owl:Class ;
+                                 owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                             )
+                               ] ;
+                   rdfs:range :ProgressStatus ;
+                   rdfs:comment "Assigns the current progress status to any monitored entity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasReadinessState
+:hasReadinessState rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                   rdfs:range :ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasResourceAllocation
+:hasResourceAllocation rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain [ rdf:type owl:Class ;
+                                     owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                 )
+                                   ] ;
+                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleData
+:hasScheduleData rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 owl:inverseOf :representsSchedule ;
+                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                 rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasScheduleStatus
+:hasScheduleStatus rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                   rdfs:range :ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#hasSeverity
+:hasSeverity rdf:type owl:ObjectProperty ;
+             rdfs:domain :Alert ;
+             rdfs:range :AlertSeverity ;
+             rdfs:comment "Links an Alert to an AlertSeverity level." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferProgressFor
+:inferProgressFor rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain :ProgressInference ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                           )
+                             ] ;
+                  rdfs:comment "Links a ProgressInference to the Activity or BuildingElement whose progress state is being inferred." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFrom
+:inferredFrom rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty ;
+              rdfs:domain :ProgressInference ;
+              rdfs:range [ rdf:type owl:Class ;
+                           owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                         <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                       )
+                         ] ;
+              rdfs:comment "Links a ProgressInference to the Evidence or DataFusionRecord it is based on." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferredFromRelated
+:inferredFromRelated rdf:type owl:ObjectProperty ;
+                     rdfs:domain :ProgressInference ;
+                     rdfs:range [ rdf:type owl:Class ;
+                                  owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                                <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                              )
+                                ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#isReferring
+:isReferring rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty ;
+             owl:inverseOf :refersTo ;
+             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidence
+:latestEvidence rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :ProgressInference ;
+                rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#latestEvidenceFor
+:latestEvidenceFor rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain :ProgressInference ;
+                   rdfs:range [ rdf:type owl:Class ;
+                                owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                              <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                              <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                            )
+                              ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsFrom
+:mapsFrom rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+          rdfs:range [ rdf:type owl:Class ;
+                       owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                   )
+                     ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#mapsTo
+:mapsTo rdf:type owl:ObjectProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+        rdfs:range [ rdf:type owl:Class ;
+                     owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                 )
+                   ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#measures
+:measures rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain :KPI ;
+          rdfs:range [ rdf:type owl:Class ;
+                       owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule>
+                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                   )
+                     ] ;
+          rdfs:comment "The entity for which the KPI is calculated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesActivity
+:observesActivity rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity>
+                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                           )
+                             ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#observesElement
+:observesElement rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                 rdfs:range [ rdf:type owl:Class ;
+                              owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement>
+                                            <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement>
+                                          )
+                            ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#occursAt
+:occursAt rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+          rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#refersTo
+:refersTo rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+          rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsAsset
+:representsAsset rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> ;
+                 rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsPersonnel
+:representsPersonnel rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> ;
+                     rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#representsSchedule
+:representsSchedule rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> ;
+                    rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#scheduledPrecedence
+:scheduledPrecedence rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite> ;
+                     rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                     rdfs:comment "Connects a logical precedence constraint to the schedule dependency instance that materialises it in a specific schedule, preserving dependency type and lag semantics." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesInferenceMethod
+:usesInferenceMethod rdf:type owl:ObjectProperty ;
+                     rdfs:domain :ProgressInference ;
+                     rdfs:range :InferenceMethod ;
+                     rdfs:comment "Links a ProgressInference to the InferenceMethod (rule type) used to derive it." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#capturedBy> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#derivedFrom> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                       rdf:type owl:TransitiveProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                       rdfs:comment "Indicates that one content object is derived from another." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContext> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain [ rdf:type owl:Class ;
+                                                                                    owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent>
+                                                                                                  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                                                                                  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset>
+                                                                                                  <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                                                                                )
+                                                                                  ] ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasDataSource> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasVersionInformation> rdf:type owl:ObjectProperty ;
+                                                                                 rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                                 rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> ;
+                                                                    rdfs:range [ rdf:type owl:Class ;
+                                                                                 owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent>
+                                                                                               <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping>
+                                                                                             )
+                                                                               ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#isProcessed> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#producesEvidence> rdf:type owl:ObjectProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> ;
+                                                                            rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#responsibleFor> rdf:type owl:ObjectProperty ;
+                                                                          rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> ;
+                                                                          rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#storedAsFile> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#streamedVia> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersededBy> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                        owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#supersedes> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                    rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionAuthor> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasActivities> rdf:type owl:ObjectProperty ;
+                                                                           owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase> ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase> ;
+                                                                           rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisite> rdf:type owl:ObjectProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                             rdfs:comment "Links an Activity to a Prerequisite that must be fulfilled before or during execution." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasPrerequisiteState> rdf:type owl:ObjectProperty ,
+                                                                                           owl:FunctionalProperty ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> ;
+                                                                                  rdfs:comment "Links a Prerequisite to its current state." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#hasSubActivity> rdf:type owl:ObjectProperty ;
+                                                                            owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf> ;
+                                                                            rdf:type owl:TransitiveProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                            rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                            rdfs:comment "Links an Activity to more detailed sub-activities in a work breakdown hierarchy." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isInPhase> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase> ;
+                                                                       rdfs:comment "A grouping of activities at a higher level." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isSubActivityOf> rdf:type owl:ObjectProperty ,
+                                                                                      owl:TransitiveProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceFromActivity> rdf:type owl:ObjectProperty ;
+                                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite> ;
+                                                                                    rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                                    rdfs:comment "Links a PrecedencePrerequisite to the predecessor Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#precedenceToActivity> rdf:type owl:ObjectProperty ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite> ;
+                                                                                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                                  rdfs:comment "Links a PrecedencePrerequisite to the successor Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#attachedTo> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                        owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached> ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:comment """Links an element that is mechanically or physically attached to another (e.g. electrical box attached to wall).
+
+Direction indicates dependency, attached element requires supporting element to be complete first.""" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#connectedTo> rdf:type owl:ObjectProperty ,
+                                                                                  owl:SymmetricProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:comment "Elements are functionally interconnected at a point or along one face. Symmetric relationship - both elements are mutually dependent." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#coveredBy> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                       owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering> ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                       rdfs:comment "Links an element that is covered by another layer or finish (e.g. wall covered by waterproofing or cladding)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#covering> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                      rdfs:comment "Element covers or protects another element" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:comment "Links an element that is cast into or placed inside another element (e.g. anchor bolt or conduit embedded in concrete wall)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInNonStructural> rdf:type owl:ObjectProperty ;
+                                                                                     rdfs:subPropertyOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn> ;
+                                                                                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                                     rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                                     rdfs:comment "Non-structural element embedded in another (e.g., conduit in wall)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedInStructural> rdf:type owl:ObjectProperty ;
+                                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#embeddedIn> ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                                  rdfs:comment "Structural element embedded in another (e.g., anchor bolts in foundation." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosedBy> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                        owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing> ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:comment "Links an element or system that is enclosed by another spatial or physical element (e.g. MEP system enclosed by a floor or ceiling build-up)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#enclosing> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                       rdfs:comment "Element contains another element within its open space" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasAttached> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#hasComponent> rdf:type owl:ObjectProperty ;
+                                                                          rdfs:subPropertyOf <https://w3id.org/bot#hasSubElement> ;
+                                                                          owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf> ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:comment "Part–whole relation linking a composite BuildingElement or system to its component elements." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#isComponentOf> rdf:type owl:ObjectProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                           rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                           rdfs:comment "Inverse of hasComponent; links a component element to the larger element or system it belongs to." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#locatedIn> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> ;
+                                                                       rdfs:comment "Links a BuildingElement to the SpatialElement (room, storey, building, site, zone) in which it is primarily located." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supportedBy> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:subPropertyOf owl:topObjectProperty ;
+                                                                         owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting> ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:comment "Links an element to another element that structurally supports it (e.g. wall supported by footing)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#supporting> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:comment "Element provides physical support to another element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedResource> rdf:type owl:ObjectProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> ;
+                                                                                rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                                rdfs:comment "Links the allocation to the resource being allocated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchOf> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> ;
+                                                                      rdfs:comment "Material batch is of specific material type." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasMember> rdf:type owl:ObjectProperty ;
+                                                                        owl:inverseOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> ;
+                                                                        rdfs:comment "This lists the individual members of a crew." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasRole> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> ;
+                                                                      rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#hasTrade> rdf:type owl:ObjectProperty ;
+                                                                       rdfs:domain [ rdf:type owl:Class ;
+                                                                                     owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew>
+                                                                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour>
+                                                                                                 )
+                                                                                   ] ;
+                                                                       rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#isMemberOf> rdf:type owl:ObjectProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> ;
+                                                                         rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> ;
+                                                                         rdfs:comment "This shows to what crew the each labourer belongs to." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependsOn> rdf:type owl:ObjectProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                                                                        rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                        rdfs:comment "Links an ActivityDependency to the predecessor ScheduledActivity it depends on." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependency> rdf:type owl:ObjectProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                            rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                                                                            rdfs:comment "Links a ScheduledActivity to an ActivityDependency that expresses one of its predecessors." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasDependencyType> rdf:type owl:ObjectProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                                                                                rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> ;
+                                                                                rdfs:comment "Links an ActivityDependency to a DependencyType individual." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasMilestone> rdf:type owl:ObjectProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                           rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> ;
+                                                                           rdfs:comment "Links a Schedule to its Milestones." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> rdf:type owl:ObjectProperty ;
+                                                                              rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                              rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> ;
+                                                                              rdfs:comment "Links a Schedule to a ScheduleType individual indicating whether it is baseline, actual, look-ahead, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduledTask> rdf:type owl:ObjectProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                               rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                               rdfs:comment "Links a Schedule to the ScheduledActivity instances (tasks) it contains." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedBy> rdf:type owl:ObjectProperty ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> ;
+                                                                                  rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#partOfSchedule> rdf:type owl:ObjectProperty ;
+                                                                             rdfs:domain [ rdf:type owl:Class ;
+                                                                                           owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone>
+                                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity>
+                                                                                                       )
+                                                                                         ] ;
+                                                                             rdfs:range <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                             rdfs:comment "Links scheduled item to its schedule." .
+
+
+###  https://w3id.org/bot#hasSubElement
+<https://w3id.org/bot#hasSubElement> rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#acknowledgementStatus
+:acknowledgementStatus rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :Alert ;
+                       rdfs:range xsd:boolean ;
+                       rdfs:comment "Boolean flag indicating whether the Alert has been acknowledged by a responsible person/system." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#alertTimestamp
+:alertTimestamp rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Alert ;
+                rdfs:range xsd:dateTime ;
+                rdfs:comment "Timestamp when an Alert was generated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#assessmentWindow
+:assessmentWindow rdf:type owl:DatatypeProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( :ProgressInference
+                                              <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                              <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                            )
+                              ] ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Identifies the monitoring assessment cycle to which an observation or inference relates" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationMagnitude
+:deviationMagnitude rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Deviation ;
+                    rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationTimestamp
+:deviationTimestamp rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Deviation ;
+                    rdfs:range xsd:dateTime ;
+                    rdfs:comment "Timestamp when the Deviation was identified or recorded." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#deviationUnit
+:deviationUnit rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Deviation ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Unit used for deviationMagnitude (days, %, m³, etc.)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceConfidence
+:inferenceConfidence rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :ProgressInference ;
+                     rdfs:range xsd:decimal ;
+                     rdfs:comment "Numeric confidence (0–1) in a ProgressInference, after considering evidence quality and fusion rules." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#inferenceTimestamp
+:inferenceTimestamp rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :ProgressInference ;
+                    rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTarget
+:kpiTarget rdf:type owl:DatatypeProperty ;
+           rdfs:domain :KPI ;
+           rdfs:range xsd:decimal ;
+           rdfs:comment "get or benchmark value a KPI is expected to reach." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiTimestamp
+:kpiTimestamp rdf:type owl:DatatypeProperty ;
+              rdfs:domain :KPI ;
+              rdfs:range xsd:dateTime ;
+              rdfs:comment "Timestamp when the KPI value was calculated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#kpiValue
+:kpiValue rdf:type owl:DatatypeProperty ;
+          rdfs:domain :KPI ;
+          rdfs:range xsd:decimal ;
+          rdfs:comment "Current numeric value of a KPI." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#progressPercentage
+:progressPercentage rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :ProgressInference ;
+                    rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#usesRelationship
+:usesRelationship rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :ProgressInference ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#author> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#captureTimestamp> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                            rdfs:range xsd:dateTime ;
+                                                                            rdfs:comment "When the underlying content was captured/produced" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionEndDate> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> ;
+                                                                             rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#collectionStartDate> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> ;
+                                                                               rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#confidenceScore> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain [ rdf:type owl:Class ;
+                                                                                         owl:unionOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord>
+                                                                                                       <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                                                                                     )
+                                                                                       ] ;
+                                                                           rdfs:range xsd:decimal ;
+                                                                           rdfs:comment "Numeric confidence value (0–1) expressing how reliable an Evidence item or DataFusionRecord is considered." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictDetected> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                            rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#conflictResolutionMethod> rdf:type owl:DatatypeProperty ;
+                                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                                    rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#contentDescription> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                              rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#creationDate> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                        rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#dataQualityScore> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> ;
+                                                                            rdfs:range xsd:decimal ;
+                                                                            rdfs:comment "Numeric confidence value (0–1) expressing how reliable an DataSource is considered." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#datasetName> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> ;
+                                                                       rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#evidenceTimestamp> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                             rdfs:range xsd:dateTime ;
+                                                                             rdfs:comment "When the evidence record was entered into the system" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileFormat> rdf:type owl:DatatypeProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                      rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileName> rdf:type owl:DatatypeProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                    rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fileSize> rdf:type owl:DatatypeProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> ;
+                                                                    rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                          rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusedPercentage> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                           rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionAlgorithm> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                           rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusionTimestamp> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> ;
+                                                                           rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingConfidence> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                             rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#mappingMethod> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#observedPercentage> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                              rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#processingAlgorithm> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> ;
+                                                                               rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#protocol> rdf:type owl:DatatypeProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> ;
+                                                                    rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#samplingRate> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> ;
+                                                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceLocation> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> ;
+                                                                          rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#sourceSystem> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> ;
+                                                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#spatialCoverage> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                           rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityEnd> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                               rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#temporalValidityStart> rdf:type owl:DatatypeProperty ;
+                                                                                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> ;
+                                                                                 rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> ;
+                                                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionComment> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> ;
+                                                                          rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionDate> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> ;
+                                                                       rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#versionNumber> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> ;
+                                                                         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityDescription> rdf:type owl:DatatypeProperty ;
+                                                                                 rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                                 rdfs:range xsd:string ;
+                                                                                 rdfs:comment "Description on the scope of a certain activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityID> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                        rdfs:range xsd:string ;
+                                                                        rdfs:comment "Identifier for a given Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityName> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                          rdfs:range xsd:string ;
+                                                                          rdfs:comment "Human readable name for a given Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#activityType> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                          rdfs:range xsd:string ;
+                                                                          rdfs:comment "A type of grouping a given activity belongs to." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#isTrackable> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                         rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteDescription> rdf:type owl:DatatypeProperty ;
+                                                                                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                                     rdfs:range xsd:string ;
+                                                                                     rdfs:comment "A human-readable text on the prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#prerequisiteID> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                            rdfs:range xsd:string ;
+                                                                            rdfs:comment "Identifier for a specific prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#wbsCode> rdf:type owl:DatatypeProperty ;
+                                                                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                     rdfs:range xsd:string ;
+                                                                     rdfs:comment "Work break down code for a certain activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualArea> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:subPropertyOf owl:topDataProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range xsd:double ;
+                                                                        rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualHeight> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualLength> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualQuantity> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:subPropertyOf owl:topDataProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                            rdfs:range xsd:double ;
+                                                                            rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualVolume> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#actualWidth> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:subPropertyOf owl:topDataProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range xsd:double ;
+                                                                         rdfs:comment "Measured or verified as-built dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designArea> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:subPropertyOf owl:topDataProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                        rdfs:range xsd:double ;
+                                                                        rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designHeight> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designLength> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designQuantity> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:subPropertyOf owl:topDataProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                            rdfs:range xsd:double ;
+                                                                            rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designVolume> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf owl:topDataProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#designWidth> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:subPropertyOf owl:topDataProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range xsd:double ;
+                                                                         rdfs:comment "Designed dimensional or quantity attributes of an element." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementId> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <https://pi.pauwel.be/voc/buildingelement#BuildingElement> ;
+                                                                       rdfs:range xsd:string ;
+                                                                       rdfs:comment "Project-specific identifier of a BuildingElement." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#elementName> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> ;
+                                                                         rdfs:range xsd:string ;
+                                                                         rdfs:comment "Human-readable name or label of a BuildingElement." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#ifcGuid> rdf:type owl:DatatypeProperty ;
+                                                                     rdfs:domain <https://pi.pauwel.be/voc/buildingelement#BuildingElement> ;
+                                                                     rdfs:range xsd:string ;
+                                                                     rdfs:comment "Stable GUID of the element in the IFC/BIM model." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#nativeBimId> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <https://pi.pauwel.be/voc/buildingelement#BuildingElement> ;
+                                                                         rdfs:range xsd:string ;
+                                                                         rdfs:comment "Identifier of the element in the native authoring tool (e.g. Revit ID)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceId> rdf:type owl:DatatypeProperty ;
+                                                                     rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> ;
+                                                                     rdfs:range xsd:string ;
+                                                                     rdfs:comment "Identifiers for SpatialElement instances." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#spaceName> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> ;
+                                                                       rdfs:range xsd:string ;
+                                                                       rdfs:comment "Names for SpatialElement instances." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#unitOfMeasurement> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <https://pi.pauwel.be/voc/buildingelement#BuildingElement> ;
+                                                                               rdfs:range xsd:string ;
+                                                                               rdfs:comment "Unit in which a numeric quantity (area, volume, length, count) is expressed (e.g. m², m³, m, number)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedDuration> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> ;
+                                                                                rdfs:range xsd:double ;
+                                                                                rdfs:comment "Duration resource is needed." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#allocatedQuantity> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> ;
+                                                                                rdfs:range xsd:integer ;
+                                                                                rdfs:comment "Indicates how many units of the resource are allocated to the task." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#availableQuantity> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                                rdfs:range xsd:double ;
+                                                                                rdfs:comment "Availability of material at site." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchDeliveryDate> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> ;
+                                                                                rdfs:range xsd:dateTime ;
+                                                                                rdfs:comment "The date this batch was delivered or available." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchSize> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> ;
+                                                                        rdfs:range xsd:integer ;
+                                                                        rdfs:comment "Quantity of material in that batch." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#batchUnit> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> ;
+                                                                        rdfs:range xsd:string ;
+                                                                        rdfs:comment "The unit of measure for the batch" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacity> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> ;
+                                                                       rdfs:range xsd:double ;
+                                                                       rdfs:comment "capacity of equipment" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#capacityUnit> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Measuring unit for the capacity of the equipment." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewSize> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> ;
+                                                                       rdfs:range xsd:integer ;
+                                                                       rdfs:comment "The number of labourers in the crew" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#crewType> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> ;
+                                                                       rdfs:range xsd:string ;
+                                                                       rdfs:comment "Type of the crew involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentName> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> ;
+                                                                            rdfs:range xsd:string ;
+                                                                            rdfs:comment "Name of the Equipment Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#equipmentType> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> ;
+                                                                            rdfs:range xsd:string ;
+                                                                            rdfs:comment "Type of the Equipment Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialName> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Name of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialQuantity> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> ;
+                                                                               rdfs:range xsd:integer ;
+                                                                               rdfs:comment "Quantity of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#materialType> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Type classification of the Material Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceId> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                         rdfs:range xsd:string ;
+                                                                         rdfs:comment "An identifier for a certain resource." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceQuantity> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                               rdfs:range xsd:decimal ;
+                                                                               rdfs:comment "Quantity of the Resource Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#resourceUnit> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Unit of measurement of the Resource Involved." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#roleName> rdf:type owl:DatatypeProperty ;
+                                                                       rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> ;
+                                                                       rdfs:range xsd:string ;
+                                                                       rdfs:comment "Human-readable name of a role" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#tradeName> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> ;
+                                                                        rdfs:range xsd:string ;
+                                                                        rdfs:comment "Human-readable name of a trade" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualEndDate> rdf:type owl:DatatypeProperty ;
+                                                                            rdfs:subPropertyOf owl:topDataProperty ;
+                                                                            rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                            rdfs:range xsd:dateTime ;
+                                                                            rdfs:comment "Actual finish timestamp recorded for the ScheduledActivity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#actualStartDate> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:subPropertyOf owl:topDataProperty ;
+                                                                              rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                              rdfs:range xsd:dateTime ;
+                                                                              rdfs:comment "Actual start timestamp recorded for the ScheduledActivity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#dependencyId> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Identifier used to reference an ActivityDependency, typically mapped from scheduling software." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#isCritical> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                         rdfs:range xsd:boolean ;
+                                                                         rdfs:comment "Boolean flag on a ScheduledActivity indicating whether it lies on the critical path in a given Schedule." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#lagDuration> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> ;
+                                                                          rdfs:range xsd:double ;
+                                                                          rdfs:comment "Numeric lag associated with an ActivityDependency." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestoneAchievedDate> rdf:type owl:DatatypeProperty ;
+                                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> ;
+                                                                                    rdfs:range xsd:dateTime ;
+                                                                                    rdfs:comment "Actual date for a Milestone." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#milestonePlannedDate> rdf:type owl:DatatypeProperty ;
+                                                                                   rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> ;
+                                                                                   rdfs:range xsd:dateTime ;
+                                                                                   rdfs:comment "Planned date for a Milestone." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedEndDate> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:subPropertyOf owl:topDataProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                             rdfs:range xsd:dateTime ;
+                                                                             rdfs:comment "Planned finish timestamp of the ScheduledActivity in that Schedule." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#plannedStartDate> rdf:type owl:DatatypeProperty ;
+                                                                               rdfs:subPropertyOf owl:topDataProperty ;
+                                                                               rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                               rdfs:range xsd:dateTime ;
+                                                                               rdfs:comment "Planned start timestamp of the ScheduledActivity in that Schedule." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleIssueDate> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:subPropertyOf owl:topDataProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                                rdfs:range xsd:dateTime ;
+                                                                                rdfs:comment "Date a Schedule version was issued or exported." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleName> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:subPropertyOf owl:topDataProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                           rdfs:range xsd:string ;
+                                                                           rdfs:comment "Human-readable name for a Schedule instance." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduleVersion> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:subPropertyOf owl:topDataProperty ;
+                                                                              rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> ;
+                                                                              rdfs:range xsd:string ;
+                                                                              rdfs:comment "Human-readable version label for a Schedule instance." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityId> rdf:type owl:DatatypeProperty ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledActivityName> rdf:type owl:DatatypeProperty ;
+                                                                                    rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                                    rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#scheduledDuration> rdf:type owl:DatatypeProperty ;
+                                                                                rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                                rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#totalFloat> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:domain <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                         rdfs:range xsd:decimal ;
+                                                                         rdfs:comment "Numeric float (typically in days) available for a ScheduledActivity; zero indicates critical." .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Alert
+:Alert rdf:type owl:Class ;
+       rdfs:comment "A notification raised to stakeholders when a significant condition occurs (e.g. critical delay, missing inspection, quality issue)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AlertSeverity
+:AlertSeverity rdf:type owl:Class ;
+               owl:equivalentClass [ rdf:type owl:Class ;
+                                     owl:oneOf ( :CriticalAlert
+                                                 :InfoAlert
+                                                 :WarningAlert
+                                               )
+                                   ] ;
+               rdfs:comment "Enumeration of alert severity levels." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Deviation
+:Deviation rdf:type owl:Class ;
+           rdfs:comment "Represents a deviation between planned and actual states (schedule, quantity, quality, spatial, resource, dependency)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DeviationType
+:DeviationType rdf:type owl:Class ;
+               owl:equivalentClass [ rdf:type owl:Class ;
+                                     owl:oneOf ( :DependencyDeviation
+                                                 :DurationDeviation
+                                                 :FinishDeviation
+                                                 :QualityDeviation
+                                                 :QuantityDeviation
+                                                 :ResourceDeviation
+                                                 :SpatialDeviation
+                                                 :StartDeviation
+                                               )
+                                   ] ;
+               rdfs:comment "Enumeration of deviation categories." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InferenceMethod
+:InferenceMethod rdf:type owl:Class ;
+                 owl:equivalentClass [ rdf:type owl:Class ;
+                                       owl:oneOf ( :ActivityProgressRule
+                                                   :ActivityToElementRule
+                                                   :ConservativeDefaultRule
+                                                   :ElementRelationRule
+                                                   :IndustrySequenceRule
+                                                   :MultiActivityCompletionRule
+                                                   :MultiSourceAgreementRule
+                                                   :MultiSourceFusionRule
+                                                   :PrecedenceRule
+                                                   :PrerequisitePendingRule
+                                                   :PrerequisiteSatisfactionRule
+                                                   :SingleSourceRule
+                                                   :TemporalPrecedenceRule
+                                                 )
+                                     ] ;
+                 rdfs:comment "Enumeration of rule / reasoning mechanisms used to derive a ProgressInference." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#KPI
+:KPI rdf:type owl:Class ;
+     rdfs:comment "Performance measurement for project monitoring and decision-making." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressInference
+:ProgressInference rdf:type owl:Class ;
+                   rdfs:comment "Represents an inferred progress statement derived from evidence and rules." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ProgressStatus
+:ProgressStatus rdf:type owl:Class ;
+                owl:equivalentClass [ rdf:type owl:Class ;
+                                      owl:oneOf ( :Accepted
+                                                  :Completed
+                                                  :InProgress
+                                                  :NotStarted
+                                                )
+                                    ] ;
+                rdfs:comment "Enumeration of progress states for activities or elements." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadinessState
+:ReadinessState rdf:type owl:Class ;
+                owl:equivalentClass [ rdf:type owl:Class ;
+                                      owl:oneOf ( :AtRisk
+                                                  :Blocked
+                                                  :ReadyToStart
+                                                )
+                                    ] ;
+                rdfs:comment "A forward-looking classification indicating whether an activity is ready to proceed, expressing its execution readiness based on prerequisite completion rather than its physical progress or schedule performance." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ScheduleAdherenceStatus
+:ScheduleAdherenceStatus rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:oneOf ( :AheadOfSchedule
+                                                           :BehindSchedule
+                                                           :OnTrack
+                                                         )
+                                             ] .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> rdf:type owl:Class ;
+                                                                          rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> ;
+                                                                          rdfs:comment "Non human agents such as software systems." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                       rdfs:comment "Represents technical carriers of data." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> rdf:type owl:Class ;
+                                                                         rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                         rdfs:comment "Represents organizational structures for data, not the data itself." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                       rdfs:comment "Represents the information objects captured about the project. Each DataContent instance can be stored as files, streamed, and linked to sources." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> rdf:type owl:Class ;
+                                                                       owl:equivalentClass [ rdf:type owl:Class ;
+                                                                                             owl:oneOf ( <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext>
+                                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext>
+                                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext>
+                                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext>
+                                                                                                       )
+                                                                                           ] ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                       rdfs:comment "Enumerated class representing different contexts for distinguishing different realms or views of data (planned, as-built, monitoring, etc.)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> rdf:type owl:Class ;
+                                                                      rdfs:comment "Abstract root for any data artefact or record about the project." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataFusionRecord> rdf:type owl:Class ;
+                                                                            rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ,
+                                                                                            [ rdf:type owl:Restriction ;
+                                                                                              owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fusesDataFrom> ;
+                                                                                              owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence>
+                                                                                            ] ;
+                                                                            rdfs:comment "Represents a consolidated view obtained by combining multiple Evidence items for the same real-world situation." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataProcessing> rdf:type owl:Class ;
+                                                                          rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                      rdfs:comment "Represents the origin or system producing data. Ex: Camera, Drone, IoT gateway etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataStream> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> ;
+                                                                      rdfs:comment "A streaming or periodically updated DataSource, e.g. sensor feed, telemetry or logging API." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Dataset> rdf:type owl:Class ;
+                                                                   rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> ,
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#includes> ;
+                                                                                     owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent>
+                                                                                   ] ;
+                                                                   rdfs:comment "Represents a group of content objects collected for a particular purpose or period." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Document> rdf:type owl:Class ;
+                                                                    rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                    rdfs:comment "Project documentation: PDFs, specifications, drawings, reports, inspection forms, RFIs." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Evidence> rdf:type owl:Class ;
+                                                                    rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ,
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasContent> ;
+                                                                                      owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent>
+                                                                                    ] ;
+                                                                    rdfs:comment "Represents an interpreted statement derived from one or more content objects." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#File> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataCarrier> ;
+                                                                rdfs:comment "Represents a static stored file, such as: JPEG, IFC, PDF etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#HumanAgent> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> ;
+                                                                      rdfs:comment "Human agents such as site engineers, supervisors etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping> rdf:type owl:Class ;
+                                                                             rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ,
+                                                                                             [ rdf:type owl:Restriction ;
+                                                                                               owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromSystem> ;
+                                                                                               owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource>
+                                                                                             ] ,
+                                                                                             [ rdf:type owl:Restriction ;
+                                                                                               owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toSystem> ;
+                                                                                               owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataSource>
+                                                                                             ] ,
+                                                                                             [ rdf:type owl:Restriction ;
+                                                                                               owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#fromIdentifier> ;
+                                                                                               owl:someValuesFrom xsd:string
+                                                                                             ] ,
+                                                                                             [ rdf:type owl:Restriction ;
+                                                                                               owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#toIdentifier> ;
+                                                                                               owl:someValuesFrom xsd:string
+                                                                                             ] ;
+                                                                             rdfs:comment "Represents a mapping between identifiers in different systems." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Linkset> rdf:type owl:Class ;
+                                                                   rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContainer> ,
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#hasMapping> ;
+                                                                                     owl:someValuesFrom <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#IdentifierMapping>
+                                                                                   ] ;
+                                                                   rdfs:comment "Represents a set of cross-system identifier mappings." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#Model3D> rdf:type owl:Class ;
+                                                                   rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                   rdfs:comment "3D representations: IFC models, point clouds, scan-to-BIM models." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringAgent> rdf:type owl:Class ;
+                                                                           rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> ;
+                                                                           rdfs:comment "Represents a person or system responsible for capturing or preparing data." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#ScheduleData> rdf:type owl:Class ;
+                                                                        rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                        rdfs:comment "Representations of project schedules or look-ahead plans: XER files, XML, PDF snapshots." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorAgent> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> ;
+                                                                       rdfs:comment "Sensor hardware units." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SensorLog> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                     rdfs:comment "Readings from IoT sensors: temperature, humidity, vibration, strain, RFID, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#SoftwareAgent> rdf:type owl:Class ;
+                                                                         rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AutomatedAgent> ;
+                                                                         rdfs:comment "Background scripts, AI detectors, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VersionInformation> rdf:type owl:Class ;
+                                                                              rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataEntity> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#VisualCapture> rdf:type owl:Class ;
+                                                                         rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContent> ;
+                                                                         rdfs:comment "Represents visual information such as photos, video, laser scans, or 360° imagery." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process> ;
+                                                                      rdfs:comment "A central class representing a construction activity or tasks performed by an agent." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ConstructionActivity> rdf:type owl:Class ;
+                                                                                  rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                                  owl:disjointWith <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity> ;
+                                                                                  rdfs:comment "Activities involving physical construction work on site." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite> rdf:type owl:Class ;
+                                                                                  rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                                  rdfs:comment "Represents other requirements (permits, external conditions)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ManagementActivity> rdf:type owl:Class ;
+                                                                                rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Activity> ;
+                                                                                rdfs:comment "Activities that are administrative or inspection-oriented (non-construction)." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Phase> rdf:type owl:Class ;
+                                                                   rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process> ;
+                                                                   rdfs:comment "A higher-level grouping of activities." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite> rdf:type owl:Class ;
+                                                                                    rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                                    rdfs:comment "Represents a dependency on another Activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> rdf:type owl:Class ;
+                                                                          rdfs:comment "An abstract class for any condition or conditions that need to be satisfied before an acitvity can proceed." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> rdf:type owl:Class ;
+                                                                               owl:equivalentClass [ rdf:type owl:Class ;
+                                                                                                     owl:oneOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable>
+                                                                                                                 <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied>
+                                                                                                                 <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending>
+                                                                                                                 <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied>
+                                                                                                               )
+                                                                                                   ] ;
+                                                                               rdfs:comment "An enumerated class representing the value of possible states of a prerequisite." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Process> rdf:type owl:Class ;
+                                                                     rdfs:comment "An abstract class for any process type." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite> rdf:type owl:Class ;
+                                                                                  rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Prerequisite> ;
+                                                                                  rdfs:comment "Represents requirement of resource availability for activities to proceed." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#BuildingElement> rdf:type owl:Class ;
+                                                                             owl:equivalentClass <https://pi.pauwel.be/voc/buildingelement#BuildingElement> ;
+                                                                             rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> ,
+                                                                                             <https://w3id.org/bot#Element> ;
+                                                                             owl:disjointWith <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> ;
+                                                                             rdfs:comment "A general class for any physical building element (walls, columns, etc)" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> rdf:type owl:Class ;
+                                                                     rdfs:comment "High-level class (abstract) for any physical thing/entity in the project. This class will not be instantiated." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Product#SpatialElement> rdf:type owl:Class ;
+                                                                            owl:equivalentClass <https://w3id.org/bot#Zone> ;
+                                                                            rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Product#Product> ;
+                                                                            rdfs:comment "A general class for any spatial location or volumetric spaces in the project. This acts as a unified concept for locations where work occurs." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Crew> rdf:type owl:Class ;
+                                                                   rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                   rdfs:comment "Represent a team or group of workers that commonly work together" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Equipment> rdf:type owl:Class ;
+                                                                        rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                        rdfs:comment "A subclass of Resource for any machinery or equipment used in construction" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Labour> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                     rdfs:comment "Represents an individual worker as a resource unit. These are filed workers." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                       rdfs:comment "Represent different types of construction materials." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#MaterialBatch> rdf:type owl:Class ;
+                                                                            rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Material> ;
+                                                                            rdfs:comment "A subclass of Resource representing a quantity of material or a batch delivery." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ProjectPersonnel> rdf:type owl:Class ;
+                                                                               rdfs:subClassOf <http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> ;
+                                                                               rdfs:comment "A subclass of Resource for human individuals who are part of the project in a professional capacity" ,
+                                                                                            "Represents management staff within the project" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Resource> rdf:type owl:Class ;
+                                                                       rdfs:comment "A high-level class representing any resource entity associated with construction projects." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#ResourceAllocation> rdf:type owl:Class ;
+                                                                                 rdfs:comment "Represents the allocation of resources to an activity." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Role> rdf:type owl:Class ;
+                                                                   rdfs:comment "Defines roles played by ProjectPersonnel such as construction manager, structural engineer etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Resource#Trade> rdf:type owl:Class ;
+                                                                    rdfs:comment "Different trades involve in a construction project such as Eletricians, Carpenters, etc." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActivityDependency> rdf:type owl:Class ;
+                                                                                 rdfs:comment "Direct dependency between scheduled activities" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> rdf:type owl:Class ;
+                                                                             owl:equivalentClass [ rdf:type owl:Class ;
+                                                                                                   owl:oneOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish>
+                                                                                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start>
+                                                                                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish>
+                                                                                                               <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start>
+                                                                                                             )
+                                                                                                 ] ;
+                                                                             rdfs:comment "An enumerated class to indicate the type of precedence relationship." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Milestone> rdf:type owl:Class ;
+                                                                        owl:disjointWith <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> ;
+                                                                        rdfs:comment "A class for important zero-duration events" .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Schedule> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#hasScheduleType> ;
+                                                                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                         owl:onClass <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType>
+                                                                                       ] ;
+                                                                       rdfs:comment "Represents a project schedule or timeline as a whole." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> rdf:type owl:Class ;
+                                                                           owl:equivalentClass [ rdf:type owl:Class ;
+                                                                                                 owl:oneOf ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule>
+                                                                                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule>
+                                                                                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule>
+                                                                                                             <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule>
+                                                                                                           )
+                                                                                               ] ;
+                                                                           rdfs:comment "Enumeration of schedule categories." .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduledActivity> rdf:type owl:Class ;
+                                                                                rdfs:comment "This class represents occurrence an Activity in the context of a Schedule with its timings." .
+
+
+###  https://pi.pauwel.be/voc/buildingelement#BuildingElement
+<https://pi.pauwel.be/voc/buildingelement#BuildingElement> rdf:type owl:Class .
+
+
+###  https://w3id.org/bot#Element
+<https://w3id.org/bot#Element> rdf:type owl:Class .
+
+
+###  https://w3id.org/bot#Zone
+<https://w3id.org/bot#Zone> rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Accepted
+:Accepted rdf:type owl:NamedIndividual ,
+                   :ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityProgressRule
+:ActivityProgressRule rdf:type owl:NamedIndividual ,
+                               :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ActivityToElementRule
+:ActivityToElementRule rdf:type owl:NamedIndividual ,
+                                :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AheadOfSchedule
+:AheadOfSchedule rdf:type owl:NamedIndividual ,
+                          :ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#AtRisk
+:AtRisk rdf:type owl:NamedIndividual ,
+                 :ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#BehindSchedule
+:BehindSchedule rdf:type owl:NamedIndividual ,
+                         :ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Blocked
+:Blocked rdf:type owl:NamedIndividual ,
+                  :ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#Completed
+:Completed rdf:type owl:NamedIndividual ,
+                    :ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ConservativeDefaultRule
+:ConservativeDefaultRule rdf:type owl:NamedIndividual ,
+                                  :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#CriticalAlert
+:CriticalAlert rdf:type owl:NamedIndividual ,
+                        :AlertSeverity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DependencyDeviation
+:DependencyDeviation rdf:type owl:NamedIndividual ,
+                              :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#DurationDeviation
+:DurationDeviation rdf:type owl:NamedIndividual ,
+                            :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ElementRelationRule
+:ElementRelationRule rdf:type owl:NamedIndividual ,
+                              :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#FinishDeviation
+:FinishDeviation rdf:type owl:NamedIndividual ,
+                          :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InProgress
+:InProgress rdf:type owl:NamedIndividual ,
+                     :ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#IndustrySequenceRule
+:IndustrySequenceRule rdf:type owl:NamedIndividual ,
+                               :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#InfoAlert
+:InfoAlert rdf:type owl:NamedIndividual ,
+                    :AlertSeverity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiActivityCompletionRule
+:MultiActivityCompletionRule rdf:type owl:NamedIndividual ,
+                                      :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceAgreementRule
+:MultiSourceAgreementRule rdf:type owl:NamedIndividual ,
+                                   :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#MultiSourceFusionRule
+:MultiSourceFusionRule rdf:type owl:NamedIndividual ,
+                                :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#NotStarted
+:NotStarted rdf:type owl:NamedIndividual ,
+                     :ProgressStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#OnTrack
+:OnTrack rdf:type owl:NamedIndividual ,
+                  :ScheduleAdherenceStatus .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrecedenceRule
+:PrecedenceRule rdf:type owl:NamedIndividual ,
+                         :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisitePendingRule
+:PrerequisitePendingRule rdf:type owl:NamedIndividual ,
+                                  :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#PrerequisiteSatisfactionRule
+:PrerequisiteSatisfactionRule rdf:type owl:NamedIndividual ,
+                                       :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QualityDeviation
+:QualityDeviation rdf:type owl:NamedIndividual ,
+                           :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#QuantityDeviation
+:QuantityDeviation rdf:type owl:NamedIndividual ,
+                            :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ReadyToStart
+:ReadyToStart rdf:type owl:NamedIndividual ,
+                       :ReadinessState .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#ResourceDeviation
+:ResourceDeviation rdf:type owl:NamedIndividual ,
+                            :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SingleSourceRule
+:SingleSourceRule rdf:type owl:NamedIndividual ,
+                           :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#SpatialDeviation
+:SpatialDeviation rdf:type owl:NamedIndividual ,
+                           :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#StartDeviation
+:StartDeviation rdf:type owl:NamedIndividual ,
+                         :DeviationType .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#TemporalPrecedenceRule
+:TemporalPrecedenceRule rdf:type owl:NamedIndividual ,
+                                 :InferenceMethod .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Core#WarningAlert
+:WarningAlert rdf:type owl:NamedIndividual ,
+                       :AlertSeverity .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#AsBuiltContext> rdf:type owl:NamedIndividual ,
+                                                                                   <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#LookAheadContext> rdf:type owl:NamedIndividual ,
+                                                                                     <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#MonitoringContext> rdf:type owl:NamedIndividual ,
+                                                                                      <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext
+<http://www.semanticweb.org/ashad/ontologies/2025/10/Data#PlanningContext> rdf:type owl:NamedIndividual ,
+                                                                                    <http://www.semanticweb.org/ashad/ontologies/2025/10/Data#DataContext> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#NotApplicable> rdf:type owl:NamedIndividual ,
+                                                                                    <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PartiallySatisfied> rdf:type owl:NamedIndividual ,
+                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Pending> rdf:type owl:NamedIndividual ,
+                                                                              <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Process#Satisfied> rdf:type owl:NamedIndividual ,
+                                                                                <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrerequisiteState> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ActualSchedule> rdf:type owl:NamedIndividual ,
+                                                                                      <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#BaselineSchedule> rdf:type owl:NamedIndividual ,
+                                                                                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish> rdf:type owl:NamedIndividual ,
+                                                                                     <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start> rdf:type owl:NamedIndividual ,
+                                                                                    <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#LookAheadSchedule> rdf:type owl:NamedIndividual ,
+                                                                                         <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#RevisedSchedule> rdf:type owl:NamedIndividual ,
+                                                                                       <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#ScheduleType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish> rdf:type owl:NamedIndividual ,
+                                                                                    <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+
+
+###  http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start
+<http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start> rdf:type owl:NamedIndividual ,
+                                                                                   <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#DependencyType> .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Alert
+                :Deviation
+                :KPI
+                :ProgressInference
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#LogisticPrerequisite>
+                <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#PrecedencePrerequisite>
+                <http://www.semanticweb.org/ashad/ontologies/2025/8/Process#ResourcePrerequisite>
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Accepted
+                        :Completed
+                        :InProgress
+                        :NotStarted
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :AheadOfSchedule
+                        :BehindSchedule
+                        :OnTrack
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :AtRisk
+                        :Blocked
+                        :ReadyToStart
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :CriticalAlert
+                        :InfoAlert
+                        :WarningAlert
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Finish>
+                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Finish-Start>
+                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Finish>
+                        <http://www.semanticweb.org/ashad/ontologies/2025/8/Schedule#Start-Start>
+                      )
+] .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
